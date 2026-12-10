@@ -59,6 +59,7 @@ export function GuestWorkspace() {
       "Guest data could not be loaded. Existing data has not been overwritten.";
   }
   const stats = summarizeTasks(tasks);
+  const remainingLabel = `${stats.remaining} remaining`;
 
   function change(update: (tasks: GuestTask[]) => GuestTask[]) {
     try {
@@ -119,9 +120,7 @@ export function GuestWorkspace() {
               max={100}
               className="mt-4 h-2 w-full accent-primary"
             />
-            <p className="mt-3 text-sm text-muted">
-              {stats.remaining} remaining
-            </p>
+            <p className="mt-3 text-sm text-muted">{remainingLabel}</p>
           </section>
           <section className="rounded-2xl border border-line bg-surface p-5 sm:p-7">
             <h2 className="text-xl font-semibold">Task list</h2>
@@ -162,15 +161,12 @@ export function GuestWorkspace() {
                       <input
                         type="checkbox"
                         checked={task.completed}
-                        onChange={(event) =>
+                        onChange={(event) => {
+                          const checked = event.target.checked;
                           change((current) =>
-                            setCompleted(
-                              current,
-                              task.id,
-                              event.target.checked,
-                            ),
-                          )
-                        }
+                            setCompleted(current, task.id, checked),
+                          );
+                        }}
                         className="size-5 shrink-0 accent-primary"
                       />
                       <span

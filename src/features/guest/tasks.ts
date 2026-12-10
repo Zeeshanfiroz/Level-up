@@ -44,8 +44,9 @@ export function addTask(
   if (!normalized || normalized.length > MAX_TASK_TITLE) {
     throw new Error(`Enter a title between 1 and ${MAX_TASK_TITLE} characters.`);
   }
-  if (tasks.length >= MAX_GUEST_TASKS)
+  if (tasks.length >= MAX_GUEST_TASKS) {
     throw new Error("Guest task limit reached.");
+  }
   if (!id || tasks.some((task) => task.id === id)) {
     throw new Error("Task identifier already exists or is invalid.");
   }
@@ -60,10 +61,7 @@ export function setCompleted(
   return tasks.map((task) => (task.id === id ? { ...task, completed } : task));
 }
 
-export function removeTask(
-  tasks: readonly GuestTask[],
-  id: string,
-): GuestTask[] {
+export function removeTask(tasks: readonly GuestTask[], id: string) {
   return tasks.filter((task) => task.id !== id);
 }
 

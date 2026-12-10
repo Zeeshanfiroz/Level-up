@@ -27,3 +27,5 @@ The subsequent verification outcomes are recorded below and in TEST_REPORT.md.
 - Recorded product requirements and implemented limited guest task workflows and landing page without changing dependencies or migrations.
 - Standalone task domain tests for the prepared patch: five passed; strict domain TypeScript check passed. Full branch verification awaits hosted CI.
 - Local clone and registry DNS are unavailable; local Node 22 does not meet the repository engine requirement. Main branch and production deployment remain untouched.
+
+- First M01 hosted verification stopped at formatting. Corrected the flagged files without disabling or changing verification gates. Awaiting a fresh run.
