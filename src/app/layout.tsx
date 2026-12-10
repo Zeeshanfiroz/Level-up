@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "LevelUp",
-  description: "LevelUp development environment",
+  description: "Turn your goals into daily missions.",
   robots: { index: false, follow: false },
 };
 
