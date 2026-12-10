@@ -1,0 +1,42 @@
+# LevelUp engineering instructions
+
+## Scope and progress
+
+- Read docs/PRODUCT_SPEC.md and docs/PROGRESS.md before changing the application.
+- The complete product specification is pending. Implement only the development foundation until the user supplies and approves product requirements.
+- Follow inspect, plan, configure, execute, test, debug, fix, retest, verify, document.
+- Keep docs/PROGRESS.md and docs/TEST_REPORT.md accurate. Record commands, outcomes, unresolved blockers, and next steps. Never claim a check passed without execution evidence.
+- Continue independent authorized work when blocked. After three materially different unsuccessful repairs, document the blocker and proceed with independent work.
+
+## Code and architecture
+
+- Use strict TypeScript. Avoid any, unsafe casts, unchecked assertions, and suppressed compiler errors.
+- Keep App Router pages and route handlers thin. Place privileged database and authentication logic in src/server and reusable UI in src/components/ui.
+- Add business modules under src/features when the approved specification establishes their boundaries. Keep module APIs small and dependencies explicit.
+- Prefer simple, readable code and reuse existing behavior. Install dependencies only for a concrete requirement.
+- Run Prettier, ESLint, and TypeScript checks. Use the committed npm lockfile and npm ci in CI.
+
+## Security and data integrity
+
+- Validate untrusted input with Zod at server boundaries. Authorize every privileged operation on the server.
+- Keep server secrets and database code behind server-only imports. Never log credentials, cookies, tokens, or personal data.
+- Keep .env files, credentials, database files, and generated artifacts out of Git. Commit only placeholder .env.example values.
+- Use Prisma parameterization, reviewed migrations, database constraints, and transactions for related writes. Preserve existing data and backward compatibility.
+- Do not run destructive migrations or resets without explicit approval. Review production migration safety and recovery before release.
+- Delegate password and session security to the authentication library. Confirm email verification, recovery, provider, and tenancy requirements before enabling sign-up.
+- Keep sandboxing and approval checks enabled. Request permission for system-level installations and privileged actions.
+
+## Performance and user experience
+
+- Prefer Server Components. Use client components only for interactive behavior.
+- Bound database queries, add indexes for actual access patterns, and measure performance before optimizing.
+- Use semantic HTML, accessible names, visible focus, keyboard access, sufficient contrast, and reduced-motion support where animation exists.
+- Verify responsive behavior at mobile and desktop sizes. Surface useful loading and error states for actual workflows.
+
+## Verification and Git safety
+
+- Run npm run verify and npm run verify:security before declaring the foundation ready. Start the local database first.
+- Add meaningful unit, database integration, and browser tests for new behavior and regressions.
+- Preserve all existing user changes. Never force-push, discard work, rewrite shared history, or delete database volumes without explicit permission.
+- Do not commit or push this initial setup unless the user requests it. The GitHub workflow is being prepared locally.
+- Require explicit human approval before public deployment, production migrations, paid resources, or external publishing.
