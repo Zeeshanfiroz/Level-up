@@ -1,6 +1,6 @@
 # LevelUp
 
-Development foundation for LevelUp. Product requirements are pending in docs/PRODUCT_SPEC.md.
+Personal Growth OS. See docs/PRODUCT_SPEC.md for the approved product scope. The guest workspace is a limited development preview.
 
 ## Local development
 

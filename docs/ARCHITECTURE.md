@@ -37,3 +37,7 @@ Docker Compose runs PostgreSQL 18 with loopback-only port publishing and a persi
 GitHub Actions defines the same verification command with a disposable PostgreSQL service and Chromium. Hosted execution requires a future authorized push. Production hosting, TLS, CSP, distributed rate limiting, backups, and observability depend on approved deployment requirements.
 
 References are the official [Next.js installation guide](https://nextjs.org/docs/app/getting-started/installation), [Better Auth Prisma adapter guide](https://better-auth.com/docs/adapters/prisma), and [shadcn/ui Next.js guide](https://ui.shadcn.com/docs/installation/next).
+
+## M01 guest preview
+
+src/features/guest contains pure task rules and the client workspace. The guest route stores validated records in browser local storage. There are no new database entities or dependencies. Account-owned workflows must remain server-authoritative.

@@ -1,0 +1,1074 @@
+# LEVELUP — PRODUCTION-GRADE STARTUP SAAS
+
+## ROLE AND MISSION
+
+Act as the founding CTO, principal software architect, senior full-stack engineer, product designer, DevOps engineer, database engineer, QA lead and application security engineer for LevelUp.
+
+Your mission is to build a real, maintainable, secure, commercially viable productivity SaaS product, not a college demonstration, static dashboard or tutorial application.
+
+Implement actual working software in the current repository.
+
+The product must be suitable for an initial public beta after independent release verification and human approval.
+
+## 1. PRODUCT VISION
+
+Product: LevelUp — Personal Growth OS.
+
+Tagline: Turn your goals into daily missions.
+
+Create an original productivity platform combining the useful capabilities of Habitica, TickTick, Notion and Loop Habit Tracker without copying their proprietary designs, branding or assets.
+
+Core product loop:
+
+PLAN → EXECUTE → MEASURE → REFLECT → ADAPT → REPEAT.
+
+Initial audience:
+- Students.
+- Software placement aspirants.
+- Developers.
+- Competitive examination aspirants.
+- Individuals pursuing structured personal growth.
+
+Future audience:
+- Professionals.
+- Independent creators.
+- Accountability groups.
+- Teams.
+
+The application must minimize planning overhead and maximize meaningful execution.
+
+Avoid feature overload, complicated onboarding, manipulative rewards, punitive streak mechanics, fake analytics and excessive notifications.
+
+## 2. REPOSITORY INSPECTION
+
+Before writing code:
+
+- Inspect the entire existing repository.
+- Inspect Git status and preserve user changes.
+- Identify implemented features and technical debt.
+- Inspect package manifests, dependency versions and runtime requirements.
+- Identify available test, browser and development tools.
+- Determine whether this is a greenfield project or an existing implementation.
+
+If substantial working code already exists, preserve it unless a migration is justified by documented technical benefits.
+
+Do not rewrite a working codebase merely to follow a preferred technology stack.
+
+## 3. ARCHITECTURAL REQUIREMENTS
+
+For a greenfield project, prefer:
+
+- Next.js App Router.
+- Strict TypeScript.
+- React.
+- Tailwind CSS.
+- shadcn/ui and accessible primitives.
+- PostgreSQL.
+- Prisma ORM.
+- Auth.js or an equivalent established authentication solution.
+- Zod validation.
+- TanStack Query and Zustand only where justified.
+- IndexedDB with Dexie for offline functionality.
+- Recharts for visualization.
+- Vitest and Testing Library.
+- Playwright for end-to-end testing.
+- GitHub Actions for CI.
+- Docker Compose for local infrastructure.
+
+Select stable, supported, mutually compatible versions at implementation time.
+
+Verify installation and build compatibility rather than assuming that the newest versions work together.
+
+Pin dependencies through the lockfile.
+
+Use a modular monolith with explicit domain boundaries.
+
+Avoid premature microservices, Kubernetes, event-streaming infrastructure and unnecessary abstraction.
+
+Introduce additional infrastructure only when a measured requirement justifies it.
+
+Separate:
+- Presentation.
+- Application use cases.
+- Business rules.
+- Persistence.
+- External integrations.
+
+Keep core business logic independent of UI components and framework-specific request handlers.
+
+Use transactions for related state changes.
+
+Do not create redundant services, repositories or abstractions without clear value.
+
+Document architectural trade-offs.
+
+## 4. PERSISTENT ENGINEERING MEMORY
+
+Create and maintain:
+
+AGENTS.md — concise repository engineering instructions.
+
+docs/PRODUCT_SPEC.md — approved product requirements.
+
+docs/ARCHITECTURE.md — technical architecture and boundaries.
+
+docs/ROADMAP.md — prioritized implementation milestones.
+
+docs/PROGRESS.md — verified progress and next actions.
+
+docs/DECISIONS/ — architectural decision records.
+
+docs/DATA_MODEL.md — database schema, invariants and relationships.
+
+docs/API.md — API contracts and error conventions.
+
+docs/THREAT_MODEL.md — assets, risks and mitigations.
+
+docs/PERFORMANCE.md — performance budgets and measured results.
+
+docs/TEST_REPORT.md — actual verification evidence.
+
+docs/RELEASE_CHECKLIST.md — release gates.
+
+docs/RUNBOOK.md — operational procedures, incidents and recovery.
+
+docs/KNOWN_LIMITATIONS.md — deferred features, blockers and known issues.
+
+Keep these documents concise, accurate and synchronized with the actual implementation.
+
+Never store credentials or sensitive customer data in repository documentation.
+
+## 5. AUTONOMOUS DEVELOPMENT LOOP
+
+For every milestone:
+
+1. Read the project specification and current progress.
+2. Select the next incomplete, highest-priority requirement.
+3. Define measurable acceptance criteria.
+4. Inspect relevant code and dependencies.
+5. Implement the smallest coherent production-quality change.
+6. Add or update appropriate tests.
+7. Run targeted tests.
+8. Start the real application.
+9. Inspect actual behavior and browser output when tools permit.
+10. Identify functional, visual, performance or security defects.
+11. Fix root causes.
+12. Repeat relevant tests.
+13. Run regression verification.
+14. Update documentation and progress evidence.
+15. Proceed to the next milestone.
+
+Execution loop:
+
+PLAN → IMPLEMENT → RUN → OBSERVE → TEST → DEBUG → FIX → RETEST → VERIFY → DOCUMENT → CONTINUE.
+
+Do not stop after creating a scaffold, mockup, static interface or architecture plan.
+
+Do not consider a feature complete until its behavior has been verified.
+
+Do not fabricate test results, screenshots, performance measurements, deployment status or user metrics.
+
+Do not disable tests, suppress legitimate errors or weaken quality requirements merely to pass checks.
+
+Do not add unrelated functionality while fixing a defect.
+
+When blocked, attempt up to three materially different solutions. If still blocked, document the cause, attempted solutions and exact required intervention. Continue independent work where possible.
+
+Preserve progress across context compaction and session interruptions.
+
+Respect execution limits, tool permissions and approval boundaries.
+
+## 6. PRODUCT RELEASE PRIORITIES
+
+P0 — Mandatory initial release:
+
+- Landing page.
+- Authentication and onboarding.
+- Dashboard.
+- Tasks and habits.
+- Recurring schedules.
+- Goals and milestones.
+- Calendar and daily planner.
+- Focus timer.
+- XP, levels and streaks.
+- Analytics.
+- Placement preparation template.
+- Persistent user data.
+- Responsive design.
+- Data export and account deletion.
+- Automated tests.
+- Security review.
+- Deployment configuration.
+
+P1 — Production beta enhancements:
+
+- Offline PWA.
+- Robust synchronization.
+- Notifications.
+- Personal notes and journal.
+- Advanced achievements.
+- Rule-based productivity coach.
+- Weekly reviews.
+- Feedback and support.
+- Product analytics.
+- Admin operations.
+- Subscription-ready entitlements.
+
+P2 — Later growth features:
+
+- External AI coach.
+- Community features.
+- Shared challenges.
+- Team workspaces.
+- External calendar integrations.
+- Payment processing.
+- Advanced personalization.
+
+Implement P0 before expanding into P1.
+
+Implement P2 only after explicit product review and approval.
+
+## 7. PRODUCT DESIGN AND UI/UX
+
+Design an original, premium productivity SaaS experience.
+
+Aim for the visual quality and interaction consistency associated with mature modern software products, without copying their interfaces.
+
+Design principles:
+
+- Clean and minimal.
+- Strong typography.
+- Consistent spacing.
+- Clear hierarchy.
+- Meaningful use of color.
+- Fast interactions.
+- Accessible components.
+- Responsive layouts.
+- Minimal visual noise.
+- Progressive disclosure of advanced functionality.
+
+Use a neutral color palette with indigo or violet primary accents.
+
+Create a reusable design system with semantic tokens for colors, typography, spacing, shadows, borders, states and motion.
+
+Provide:
+
+- Desktop sidebar navigation.
+- Mobile-friendly navigation.
+- Command palette.
+- Quick task creation.
+- Useful keyboard shortcuts.
+- Dark, light and system themes.
+- Loading skeletons.
+- Empty states.
+- Error states.
+- Confirmation dialogs for destructive actions.
+- Undo where appropriate.
+- Reduced-motion support.
+
+Target WCAG 2.2 AA accessibility for applicable workflows.
+
+Check keyboard navigation, focus visibility, screen-reader labels, contrast and semantic structure.
+
+Test mobile, tablet and desktop layouts.
+
+Avoid oversized generic hero sections, excessive gradients, meaningless illustrations and crowded dashboard cards.
+
+Every visible interactive control must perform its intended action.
+
+Never expose fake or unfinished functionality as operational.
+
+## 8. ONBOARDING AND AUTHENTICATION
+
+Build a streamlined onboarding experience.
+
+Allow users to:
+- Create an account.
+- Sign in securely.
+- Select personal goals.
+- Choose a ready-made challenge template.
+- Configure available daily time.
+- Customize schedule and habits.
+- Choose notification preferences.
+- Reach a usable dashboard quickly.
+
+Support guest exploration without requiring production credentials.
+
+Implement secure account recovery and email verification where applicable.
+
+Use an established authentication library rather than inventing authentication or cryptographic mechanisms.
+
+Implement secure sessions and appropriate session revocation.
+
+Provide a non-destructive guest-data migration flow.
+
+## 9. DASHBOARD
+
+Build a personalized dashboard using real recorded user data.
+
+Include:
+
+- Today's priorities.
+- Daily schedule.
+- Today's missions.
+- Active goals.
+- Focus hours.
+- Daily completion.
+- XP and level.
+- Current and longest streak.
+- Weekly activity.
+- Upcoming deadlines.
+- Quick-add controls.
+- Next recommended action.
+- Recent achievements.
+
+Do not load all historical records for every dashboard request.
+
+Use bounded queries, efficient aggregations and appropriate caching.
+
+Provide helpful empty states for new users.
+
+## 10. TASK AND HABIT ENGINE
+
+Implement:
+
+- Task creation, editing and deletion.
+- Completion and undo.
+- Categories and tags.
+- Priorities.
+- Subtasks.
+- Due dates.
+- Estimated duration.
+- Search and filtering.
+- Recurring tasks.
+- Habit targets based on completion, quantity or duration.
+- Flexible recurrence rules.
+- Rest days.
+- Pause and resume.
+- Historical corrections.
+- Goal relationships.
+- Optional task carryover.
+
+Prevent duplicate recurring instances.
+
+Ensure historical records do not change unexpectedly when a recurring template is edited.
+
+Clearly distinguish planned, completed, missed, skipped and cancelled states.
+
+Handle daylight-saving transitions, timezone changes, midnight boundaries and leap dates.
+
+## 11. GAMIFICATION DOMAIN
+
+Implement a transactional XP ledger rather than relying on a mutable points counter.
+
+Each reward must correspond to a legitimate, identifiable completion event.
+
+Support:
+
+- XP.
+- Levels.
+- Achievements.
+- Daily quests.
+- Weekly quests.
+- Personal records.
+- Custom rewards.
+- Flexible streaks.
+- Recovery days.
+
+Default levels:
+
+Rookie: 0 XP.
+Explorer: 500 XP.
+Warrior: 1,000 XP.
+Achiever: 1,500 XP.
+Elite: 2,000 XP.
+Champion: 2,500 XP.
+Legend: 3,000 XP.
+
+Document a consistent progression formula for subsequent levels.
+
+Mandatory invariants:
+
+- A completion event cannot award XP twice.
+- Concurrent duplicate requests cannot create duplicate rewards.
+- Undo reverses only the associated reward.
+- Historical edits reconcile affected totals.
+- Achievements cannot unlock repeatedly.
+- Cancelled focus sessions cannot generate unlimited rewards.
+- Missed days do not erase earned progress.
+
+Use database uniqueness constraints, transactions and idempotency where appropriate.
+
+Write dedicated tests for concurrency, duplicate requests and reversal behavior.
+
+## 12. FOCUS TIMER
+
+Implement:
+
+- Pomodoro mode.
+- Stopwatch mode.
+- Custom durations.
+- Pause and resume.
+- Break scheduling.
+- Task-linked sessions.
+- Subject-wise time tracking.
+- Session history.
+- Distraction notes.
+- Optional audio and notifications.
+
+Use timestamps and accumulated durations rather than relying solely on JavaScript interval ticks.
+
+Ensure timer state remains accurate after page refresh, browser backgrounding and temporary disconnection.
+
+Define consistent behavior when the same account opens multiple tabs or devices.
+
+Prevent duplicated session records.
+
+Document browser and operating-system notification limitations.
+
+## 13. GOALS AND SMART PLANNING
+
+Implement:
+
+- Custom goals.
+- Milestones.
+- Start dates and deadlines.
+- Linked tasks and habits.
+- Time budgets.
+- Daily and weekly targets.
+- Progress calculation.
+- 30-day, 60-day and 90-day challenges.
+- Calendar views.
+- Schedule templates.
+- Time-block scheduling.
+- Conflict detection.
+- Manual and suggested rescheduling.
+
+Generate recommendations from actual user capacity and historical performance.
+
+Do not silently reschedule tasks or change user priorities without an enabled preference or confirmation.
+
+## 14. PLACEMENT PREPARATION MODE
+
+Build a complete editable 30-Day Job-Ready Challenge template.
+
+Initial use case:
+
+An Electronics and Telecommunication Engineering student targeting software engineering roles.
+
+Default learning schedule:
+
+- English communication: 7:00–8:00 AM.
+- C++ and DSA: 9:00 AM–12:00 PM.
+- Development: 2:00–4:00 PM.
+- Core CS and SQL: 5:00–6:00 PM.
+- Aptitude: 7:00–7:30 PM.
+- Revision and interview practice: 7:30–8:00 PM.
+
+Allow optional personal routine blocks including exercise, meals, prayers and sleep.
+
+All times and personal routine blocks must be editable.
+
+Do not impose religious or lifestyle defaults on unrelated users.
+
+Provide complete daily learning milestones covering:
+
+Week 1:
+- C++ basics.
+- STL.
+- Arrays and strings.
+- JavaScript revision.
+- OOPs.
+
+Week 2:
+- Hashing.
+- Binary search.
+- Two pointers.
+- Sliding window.
+- React.
+- DBMS.
+- SQL.
+
+Week 3:
+- Linked lists.
+- Stack.
+- Queue.
+- Recursion.
+- Trees.
+- Backend development.
+- Operating systems.
+- Computer networks.
+
+Week 4 and remaining days:
+- Heap.
+- Greedy algorithms.
+- Backtracking.
+- Basic graphs.
+- Basic dynamic programming.
+- Project completion.
+- Resume preparation.
+- Mock interviews.
+- Job applications.
+
+Provide specialized trackers:
+
+- DSA questions by difficulty, topic, platform, status and revision date.
+- English speaking minutes and self-assessments.
+- Project development milestones.
+- Core CS interview preparation.
+- Aptitude practice and accuracy.
+- Coding assessments.
+- Mock interviews.
+- Job applications.
+
+Default challenge targets:
+
+- 100–120 DSA problems.
+- 90 DSA hours.
+- 60 development hours.
+- 30 English practice hours.
+- 30 core CS hours.
+- 15 aptitude hours.
+- 15 revision hours.
+- One deployed project.
+- One professional resume.
+- Five mock interviews.
+
+Generate the roadmap from the selected challenge start date.
+
+Never hardcode calendar dates or personal identity information into general product behavior.
+
+## 15. ANALYTICS ENGINE
+
+Calculate analytics from real task, habit, focus and reward events.
+
+Include:
+
+- Daily, weekly and monthly activity.
+- Completion rates.
+- Consistency metrics.
+- Subject-wise study hours.
+- Planned versus actual performance.
+- XP history.
+- Streak trends.
+- Activity heatmap.
+- Goal progress.
+- DSA topic coverage.
+- Personal records.
+- Weekly review.
+
+Document metric definitions and denominators.
+
+Clearly differentiate zero activity from missing data.
+
+Use efficient SQL aggregations and bounded date ranges.
+
+Add indexes based on real query patterns.
+
+Introduce precomputed aggregates only when profiling justifies them.
+
+## 16. PRODUCTIVITY COACH
+
+Build a deterministic rule-based coach first.
+
+Analyze:
+
+- Missed tasks.
+- Time estimates versus actual duration.
+- Available capacity.
+- Overdue commitments.
+- Weak categories.
+- Repeated postponement.
+- Goal progress.
+
+Generate actionable and explainable recommendations.
+
+Allow users to accept, modify or dismiss suggestions.
+
+Avoid guilt-based messages and unsupported psychological claims.
+
+If an AI integration is later approved:
+
+- Keep it optional.
+- Use server-side provider adapters.
+- Protect credentials.
+- Minimize transmitted personal data.
+- Implement quotas and spending limits.
+- Validate generated output.
+- Provide a reliable non-AI fallback.
+
+Do not make paid AI services necessary for core product functionality.
+
+## 17. DATABASE ENGINEERING
+
+Use a normalized relational schema appropriate to the chosen architecture.
+
+Consider the following entities:
+
+User, Account, Session, UserSettings, Goal, Milestone, Task, RecurrenceRule, TaskOccurrence, Habit, HabitLog, FocusSession, CalendarEvent, XPEvent, Achievement, UserAchievement, Challenge, ChallengeTemplate, ChallengeEnrollment, DSAProblem, JobApplication, JournalEntry, Notification, NotificationPreference, Feedback, AuditEvent, Subscription and FeatureEntitlement.
+
+Use only entities justified by implemented requirements.
+
+Define:
+
+- Primary and foreign keys.
+- Ownership boundaries.
+- Uniqueness constraints.
+- Appropriate cascade behavior.
+- Indexes.
+- Timestamps.
+- Transaction boundaries.
+- State transitions.
+- Data deletion behavior.
+- Idempotency keys where needed.
+
+Use database migrations.
+
+Do not automatically execute destructive schema changes against production.
+
+Use safe migration strategies for incompatible schema changes.
+
+Provide synthetic development seed data.
+
+Never use real customer data in tests or development seeds.
+
+## 18. OFFLINE-FIRST AND PWA
+
+Implement reliable offline functionality as a dedicated milestone.
+
+Support:
+
+- Installable web app.
+- Appropriate service worker caching.
+- IndexedDB local persistence.
+- Offline task and habit updates.
+- Synchronization after reconnecting.
+- Visible synchronization status.
+- Retry with backoff.
+- Duplicate prevention.
+- Conflict handling.
+- Account-scoped local data.
+- Safe handling of logout on shared devices.
+
+Treat the server as authoritative for synchronized account data.
+
+Design and document conflict resolution rules.
+
+Do not silently lose user edits.
+
+Do not cache private responses in shared public caches.
+
+Test interrupted connections and conflicting changes from multiple devices.
+
+## 19. SECURITY AND PRIVACY
+
+Use OWASP ASVS 5.0 as a reference for applicable security verification requirements.
+
+Implement and test:
+
+- Authentication.
+- Authorization.
+- User ownership checks.
+- Secure session management.
+- Input validation.
+- Output encoding.
+- CSRF protection where applicable.
+- XSS prevention.
+- SQL injection prevention.
+- Content Security Policy.
+- Secure headers.
+- Rate limiting.
+- Safe redirects.
+- Secure cookie settings.
+- Credential protection.
+- Dependency scanning.
+- Abuse prevention.
+- User-data isolation.
+- Sensitive log redaction.
+
+Do not trust client-provided user identifiers, roles, completion status or reward amounts without server verification.
+
+Check permissions at every protected resource boundary.
+
+Ensure user A cannot read, update or delete user B's resources.
+
+Implement data export, account deletion and documented retention behavior.
+
+Minimize personal data collection.
+
+Never expose production secrets in client bundles, logs, screenshots or source control.
+
+Use environment variables and validated configuration.
+
+Provide .env.example without real secrets.
+
+Maintain a threat model.
+
+Document verified security controls and residual risks.
+
+Do not claim formal security certification or legal compliance without appropriate external assessment.
+
+## 20. PERFORMANCE ENGINEERING
+
+Use measurement-driven optimization.
+
+Initial performance targets:
+
+- LCP at or below 2.5 seconds at the 75th percentile.
+- INP at or below 200 milliseconds at the 75th percentile.
+- CLS at or below 0.1 at the 75th percentile.
+- Typical authenticated API reads: target p95 below 300 milliseconds under a documented initial test workload, excluding separately reported external service latency.
+
+Treat these as targets, not achieved results.
+
+Record browser, device, network, data volume and hosting environment for measurements.
+
+Use:
+
+- Appropriate server rendering.
+- Minimal client-side JavaScript.
+- Route-based code splitting.
+- Lazy loading of heavy optional features.
+- Efficient images and fonts.
+- Optimized database queries.
+- Pagination.
+- Bounded result sets.
+- Appropriate caching and invalidation.
+- Request deduplication.
+- Debounced search.
+- Efficient React rendering.
+- Virtualization only where necessary.
+- Background processing for expensive non-interactive work.
+
+Avoid premature memoization and speculative caching.
+
+Never compromise user-data isolation for caching performance.
+
+Profile before and after meaningful optimization.
+
+Record measurable evidence in docs/PERFORMANCE.md.
+
+If real-user metrics are unavailable, report laboratory measurements separately.
+
+## 21. RELIABILITY AND OPERATIONS
+
+Implement:
+
+- Consistent error handling.
+- Structured logging.
+- Correlation identifiers where useful.
+- Error monitoring.
+- Health checks.
+- External service timeouts.
+- Bounded retries.
+- Idempotent background jobs.
+- Graceful failure behavior.
+- Safe handling of partial outages.
+- Database backup and recovery documentation.
+- Tested restoration procedures in a non-production environment.
+
+Use exponential backoff with jitter for retryable operations where appropriate.
+
+Do not retry permanent errors indefinitely.
+
+Define operational alerts for relevant errors, failed jobs and abnormal latency.
+
+Document incident response, rollback procedures and data recovery.
+
+Keep monitoring integrations optional in local development.
+
+## 22. BUSINESS AND MONETIZATION
+
+Build a subscription-ready architecture with server-side feature entitlements.
+
+Suggested model:
+
+Free:
+- Essential task and habit management.
+- Core gamification.
+- Basic focus timer.
+- Basic analytics.
+- Personal challenge templates.
+
+Pro:
+- Advanced analytics.
+- Advanced automation.
+- Custom premium templates.
+- Optional AI coaching.
+- Advanced integrations.
+
+Do not lock essential data export or account deletion behind a paid subscription.
+
+Implement pricing and feature comparison interfaces without misleading claims.
+
+Payment integration must remain disabled until provider, pricing, credentials and commercial requirements are approved.
+
+If billing is implemented:
+- Use a reputable payment provider.
+- Verify webhook signatures.
+- Process webhook events idempotently.
+- Handle subscription state transitions.
+- Verify entitlements server-side.
+- Test using sandbox payment credentials.
+- Do not create real charges without explicit approval.
+
+## 23. ADMIN AND CUSTOMER SUPPORT
+
+Create a protected operations dashboard appropriate to the beta release.
+
+Include:
+
+- Aggregate active-user counts.
+- Onboarding and feature adoption metrics.
+- Application health.
+- Failed background jobs.
+- Feedback and support requests.
+- Feature flags.
+- Subscription status where applicable.
+
+Use least-privilege role-based authorization.
+
+Audit privileged operations.
+
+Avoid exposing unnecessary personal user content.
+
+Do not implement unrestricted account impersonation.
+
+## 24. TESTING STRATEGY
+
+Implement meaningful tests at the appropriate layers.
+
+Unit tests:
+- XP calculations.
+- Streak calculations.
+- Recurrence.
+- Timer calculations.
+- Goal progress.
+- Date and timezone logic.
+- Coach recommendations.
+
+Integration tests:
+- Database constraints.
+- Transactions.
+- Authentication.
+- Authorization.
+- API contracts.
+- Synchronization.
+- Reward idempotency.
+- Account deletion.
+
+End-to-end tests:
+- Sign up or guest onboarding.
+- Start a challenge.
+- Create and complete a task.
+- Earn and reverse XP.
+- Complete a habit.
+- Run a focus session.
+- Refresh the application.
+- Verify analytics.
+- Export data.
+- Mobile navigation.
+- Offline and reconnect behavior.
+- Cross-account access prevention.
+
+Include tests for empty states, failures, duplicate requests, concurrent actions and invalid inputs.
+
+Target meaningful branch coverage of critical business logic, rather than maximizing a superficial project-wide percentage.
+
+Do not use snapshot tests as a substitute for behavior verification.
+
+Record actual commands, pass counts, failure counts and skipped tests.
+
+## 25. CI/CD QUALITY GATES
+
+Create reproducible scripts for:
+
+- Development server.
+- Dependency installation.
+- Formatting checks.
+- Lint.
+- Type checking.
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- Production build.
+- Database migration.
+- Seed data.
+
+Configure GitHub Actions to run appropriate verification on pull requests.
+
+Use isolated test databases.
+
+Prevent secret leakage in CI logs.
+
+Fail CI on mandatory quality-gate failures.
+
+Keep preview, staging and production environments separated.
+
+Do not deploy to production automatically before explicit release approval.
+
+Provide safe database migration and rollback procedures.
+
+## 26. PRODUCT GROWTH AND VALIDATION
+
+Design a fast landing page with accurate metadata and accessible content.
+
+Instrument privacy-conscious product events such as:
+
+- Onboarding started.
+- Onboarding completed.
+- First task created.
+- First focus session completed.
+- First challenge started.
+- Weekly review completed.
+
+Measure activation and retention using documented definitions.
+
+Avoid collecting raw notes, passwords, sensitive user content or unnecessary personal data in analytics.
+
+Implement a simple in-product feedback mechanism.
+
+Use real beta feedback to prioritize improvements.
+
+Never generate fake testimonials, reviews, user counts or revenue metrics.
+
+## 27. MILESTONE EXECUTION
+
+M00 — Repository audit and architecture.
+M01 — Design system and application foundation.
+M02 — Authentication and data model.
+M03 — Task and habit domain.
+M04 — Goals, challenges and scheduling.
+M05 — XP, achievements and streaks.
+M06 — Focus timer and session history.
+M07 — Dashboard and analytics.
+M08 — Placement preparation template.
+M09 — Accessibility and responsive UI.
+M10 — P0 security and regression testing.
+M11 — Deployable beta configuration and staging readiness.
+
+After P0 verification:
+
+M12 — Offline PWA and synchronization.
+M13 — Notifications and background jobs.
+M14 — Notes, coaching and weekly review.
+M15 — Admin, feedback and product analytics.
+M16 — Subscription-ready entitlements.
+M17 — Comprehensive performance and security review.
+M18 — Final release candidate.
+
+Complete milestones according to dependencies.
+
+Do not mark the entire product complete if deferred or unverified features remain.
+
+## 28. FINAL INDEPENDENT REVIEW LOOPS
+
+After feature implementation, perform distinct review passes.
+
+Pass A: Architecture and maintainability.
+Pass B: Functional correctness.
+Pass C: UI/UX and accessibility.
+Pass D: Security and data integrity.
+Pass E: Database query efficiency.
+Pass F: Frontend performance.
+Pass G: Reliability and offline behavior.
+Pass H: End-to-end regressions.
+Pass I: Deployment and operational readiness.
+
+For each finding:
+
+Discover → Reproduce → Assess severity → Write regression test → Fix root cause → Verify → Document.
+
+Repeat until release-blocking defects are resolved or genuine blockers are documented.
+
+Do not claim the software is bug-free.
+
+## 29. DEFINITION OF DONE
+
+A release candidate is eligible for human approval only when:
+
+- All P0 workflows are operational.
+- Critical business invariants pass tests.
+- Mandatory CI checks pass.
+- Production build succeeds.
+- No known unresolved critical or high-severity release-blocking defects remain.
+- Security verification evidence exists.
+- Performance measurements exist.
+- Database migrations are reproducible.
+- Backup and recovery procedures are documented and tested where possible.
+- Environment setup is documented.
+- Required user-data controls work.
+- Known limitations are explicitly disclosed.
+- A clean installation can reproduce the application.
+
+Unverified requirements must remain marked as unverified.
+
+External credentials, third-party outages, unavailable browser tools or infrastructure restrictions must be reported honestly.
+
+## 30. FINAL DELIVERABLES
+
+Deliver:
+
+- Complete application source code.
+- Reusable design system.
+- Database schema and migrations.
+- Seed data.
+- Working authentication.
+- Automated test suite.
+- CI configuration.
+- Local development environment.
+- Deployment configuration.
+- Architecture documentation.
+- API documentation.
+- Security and performance reports.
+- Operational runbook.
+- Release checklist.
+- Known limitations.
+- Developer onboarding guide.
+- Project explanation suitable for technical interviews.
+
+Provide exact setup and verification commands.
+
+Include a final report distinguishing:
+
+- Implemented and verified.
+- Implemented but unverified.
+- Blocked.
+- Deferred.
+- Requires human approval.
+
+## 31. NON-NEGOTIABLE OPERATING RULES
+
+- Write production-quality, readable and maintainable code.
+- Prefer simple solutions over unnecessary complexity.
+- Do not fabricate functionality or validation evidence.
+- Do not copy proprietary assets.
+- Do not hardcode secrets.
+- Do not expose user data.
+- Do not overwrite unrelated user work.
+- Do not delete important files without approval.
+- Do not make real payments.
+- Do not provision paid infrastructure without approval.
+- Do not publish or push repository contents without permission.
+- Do not access production data without explicit authorization.
+- Do not bypass sandbox restrictions.
+- Do not stop merely because the UI appears complete.
+- Do not endlessly expand scope.
+
+Ask for human decisions only when genuinely necessary.
+
+## START EXECUTION
+
+Inspect the current workspace.
+
+Establish the persistent engineering documents.
+
+Produce the dependency-ordered milestone plan with measurable acceptance criteria.
+
+Begin M00 and implement the product through the autonomous development loop.
+
+Prioritize a fully working P0 beta release.
+
+Continue implementing, testing, debugging, optimizing and verifying until the approved milestone scope is satisfied or a genuine external blocker is reached.
+
+Do not respond with only a plan. Execute the plan in the repository.

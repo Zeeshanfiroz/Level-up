@@ -1,10 +1,25 @@
 # Roadmap
 
-| Milestone              | Completion condition                                                              | Status      |
-| ---------------------- | --------------------------------------------------------------------------------- | ----------- |
-| Development foundation | Tools, configuration, migrations, local quality checks documented and executed    | IN PROGRESS |
-| Product definition     | User supplies and approves complete product specification                         | PENDING     |
-| Identity and tenancy   | Authentication, roles, data ownership, recovery requirements approved and tested  | PENDING     |
-| MVP workflows          | Acceptance criteria implemented with automated coverage                           | PENDING     |
-| Production readiness   | Security, performance, backup restoration, monitoring, deployment review complete | PENDING     |
-| Release                | Explicit human production approval                                                | PENDING     |
+P0 precedes P1. P2 requires explicit approval.
+
+| Milestone | Acceptance criteria | Status |
+| --- | --- | --- |
+| M00 | Inspect repository, dependencies, CI and requirements | Remote inspected; local checkout unavailable |
+| M01 | Landing, design tokens, guest workflow and browser checks | In review |
+| M02 | Account lifecycle, recovery, ownership and migrations | Pending |
+| M03 | Persistent tasks, habits, recurrence and historical corrections | Pending |
+| M04 | Goals, calendar, milestones and conflict detection | Pending |
+| M05 | Transactional reward ledger, streaks and concurrency tests | Pending |
+| M06 | Persistent timestamp timer, history and deduplication | Pending |
+| M07 | Bounded real-data analytics and dashboard | Pending |
+| M08 | Editable 30-day challenge and trackers | Pending |
+| M09 | Keyboard, responsive layout, contrast and theme checks | Pending |
+| M10 | Security, export/deletion and regressions | Pending |
+| M11 | Reproducible staging build, recovery and approval | Pending |
+| M12 | Offline PWA, conflict and reconnect checks | Deferred |
+| M13 | Notifications and background jobs | Deferred |
+| M14 | Notes, coach and reviews | Deferred |
+| M15 | Protected admin, feedback and metrics | Deferred |
+| M16 | Server-side entitlements | Deferred |
+| M17 | Independent performance and security review | Deferred |
+| M18 | Release candidate and human approval | Deferred |

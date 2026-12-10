@@ -8,18 +8,21 @@ test("foundation page is keyboard accessible and fits the viewport", async ({
   await page.goto("/");
   await expect(page).toHaveTitle("LevelUp");
   await expect(
-    page.getByRole("heading", { level: 1, name: "LevelUp" }),
+    page.getByRole("heading", {
+      level: 1,
+      name: "Turn your goals into daily missions.",
+    }),
   ).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(
-    page.getByRole("link", { name: "Check service health" }),
+    page.getByRole("link", { name: "Try guest workspace" }),
   ).toBeFocused();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
-  await page.keyboard.press("Enter");
+  await page.getByRole("link", { name: "Check service health" }).click();
   await expect(page).toHaveURL(/\/api\/health$/);
   expect(errors).toEqual([]);
 });

@@ -13,3 +13,7 @@ Verified on 10 December 2026 with local PostgreSQL 18.7.
 | npm audit                              | VERIFIED, zero vulnerabilities          |
 
 Next.js warned about a lockfile in the parent Desktop directory. The build and browser tests passed. Hosted CI awaits a run on the pushed commit.
+
+## M01 development branch
+
+Standalone domain verification of the prepared patch: five tests passed, strict TypeScript domain check passed. New Vitest and Playwright tests are committed for hosted verification. No full application or browser pass is claimed for M01 yet.

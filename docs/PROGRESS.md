@@ -20,3 +20,10 @@ The subsequent verification outcomes are recorded below and in TEST_REPORT.md.
 - Production build passed. Playwright passed 6 of 6 desktop and mobile tests.
 - Security audit found zero vulnerabilities.
 - Docker Desktop installation remains with the user after Windows component store error 14098.
+
+## M01 development branch
+
+- Inspected remote baseline and confirmed its hosted CI succeeded.
+- Recorded product requirements and implemented limited guest task workflows and landing page without changing dependencies or migrations.
+- Standalone task domain tests for the prepared patch: five passed; strict domain TypeScript check passed. Full branch verification awaits hosted CI.
+- Local clone and registry DNS are unavailable; local Node 22 does not meet the repository engine requirement. Main branch and production deployment remain untouched.

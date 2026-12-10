@@ -1,18 +1,11 @@
-# Product specification
+# LevelUp product specification
 
-Status — PENDING USER INPUT
+The user supplied the complete 31-section specification on 2026-12-10. See [full product requirements](PRODUCT_REQUIREMENTS.txt) for the authoritative scope.
 
-The approved scope currently covers the LevelUp development environment and engineering foundation.
+LevelUp is a Personal Growth OS: turn goals into daily missions. Plan, execute, measure, reflect, adapt and repeat. Initial audience: students, placement aspirants, developers and examination candidates.
 
-The following decisions await the complete product specification.
+P0 requires a landing page, authentication and onboarding, task and habit engine, recurrence, goals, calendar, focus timer, transactional XP, streaks, analytics, editable placement challenge, persistent account data, responsive UI, export/deletion, tests, security review and deployment configuration.
 
-- Target customers, user problems, and success measures.
-- Primary workflows, MVP boundaries, and acceptance criteria.
-- Account types, roles, permissions, organizations, and tenant isolation.
-- Authentication providers, sign-up, email verification, account recovery, and deletion.
-- Business entities, relationships, data retention, exports, and regional requirements.
-- Payments, subscriptions, external integrations, and notifications.
-- Visual identity, supported locales, and accessibility requirements beyond the baseline.
-- Expected traffic, availability, latency, and recovery objectives.
+P1 adds offline synchronization, notifications, journal, coaching, weekly reviews, support, admin, analytics and entitlements. P2 requires explicit product review and approval. No paid services or public deployment without approval.
 
-The current homepage is a development placeholder. Business features require the specification before implementation.
+Follow the milestone acceptance criteria in ROADMAP.md and the verification and approval rules in AGENTS.md. M01 is a limited local guest preview, not a release candidate.

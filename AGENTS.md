@@ -3,7 +3,7 @@
 ## Scope and progress
 
 - Read docs/PRODUCT_SPEC.md and docs/PROGRESS.md before changing the application.
-- The complete product specification is pending. Implement only the development foundation until the user supplies and approves product requirements.
+- The product specification is supplied. Follow docs/PRODUCT_SPEC.md and the dependency-ordered roadmap.
 - Follow inspect, plan, configure, execute, test, debug, fix, retest, verify, document.
 - Keep docs/PROGRESS.md and docs/TEST_REPORT.md accurate. Record commands, outcomes, unresolved blockers, and next steps. Never claim a check passed without execution evidence.
 - Continue independent authorized work when blocked. After three materially different unsuccessful repairs, document the blocker and proceed with independent work.
@@ -38,5 +38,5 @@
 - Run npm run verify and npm run verify:security before declaring the foundation ready. Start the local database first.
 - Add meaningful unit, database integration, and browser tests for new behavior and regressions.
 - Preserve all existing user changes. Never force-push, discard work, rewrite shared history, or delete database volumes without explicit permission.
-- After required checks pass, create a meaningful commit describing the verified change and push it to the configured repository. The user authorized this as the default workflow. Check the remote branch before pushing and preserve unrelated user work.
+- Use a separate development branch and draft PR for hosted verification when local tooling is unavailable. Merge only after required checks pass. The user authorized this as the default workflow. Check the remote branch before pushing and preserve unrelated user work.
 - Require explicit human approval before public deployment, production migrations, paid resources, or external publishing.
