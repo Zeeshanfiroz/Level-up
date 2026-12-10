@@ -2,12 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 import { createAuthClient } from "better-auth/react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { settingsSchema, type AccountSettings } from "./settings";
 
 const auth = createAuthClient();
 
 export function AccountSettingsForm({ initial }: { initial: AccountSettings }) {
+  const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
@@ -51,7 +53,8 @@ export function AccountSettingsForm({ initial }: { initial: AccountSettings }) {
     try {
       const result = await auth.signOut();
       if (result.error) throw new Error("Sign out failed");
-      window.location.assign("/login");
+      router.replace("/login");
+      router.refresh();
     } catch {
       setError("Unable to sign out. Try again.");
     } finally {

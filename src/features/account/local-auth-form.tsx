@@ -2,11 +2,13 @@
 
 import { useState, type FormEvent } from "react";
 import { createAuthClient } from "better-auth/react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 
 const auth = createAuthClient();
 
 export function LocalAuthForm() {
+  const router = useRouter();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -29,7 +31,8 @@ export function LocalAuthForm() {
         setError("Account request failed. Check your details and try again.");
         return;
       }
-      window.location.assign("/account");
+      router.replace("/account");
+      router.refresh();
     } catch {
       setError("Unable to connect. Try again.");
     } finally {

@@ -27,3 +27,5 @@ Third run [48495359479](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48
 M02 account boundary [run 48496110669](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48496110669): 16 unit, 3 integration and 10 browser tests passed. Formatting, lint, typecheck, two migrations, build and dependency audit passed. PR #2 merged. Local-auth browser and signed-in isolation tests are pending a new run.
 
 Local-auth run 48496899249 stopped at Prettier in AccountSettingsForm. Both changes from the formatter's diagnostic diff were applied; subsequent checks await a fresh run.
+
+Run [48497541422](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48497541422) passed formatting but failed ESLint on two internal window.location.assign calls. Both were replaced with Next.js router navigation and refresh after authentication changes. The zero-warning policy is unchanged. Subsequent checks remain pending.
