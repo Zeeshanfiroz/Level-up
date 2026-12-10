@@ -44,3 +44,10 @@ The subsequent verification outcomes are recorded below and in TEST_REPORT.md.
 - Docker Desktop 4.102.0 is installed and the Linux engine responds with Docker Engine 29.10.1. Compose v5.8.1 is available.
 - PostgreSQL 18 started through Compose and passed its health check on loopback port 5432.
 - The current main branch passed `npm run verify` against the container. Two migrations applied, 16 unit tests, 3 integration tests, the production build, and 10 desktop/mobile Playwright tests passed. `npm run verify:security` reported zero vulnerabilities.
+
+## Private workspace and account tasks
+
+- The user selected Google as the identity provider and a private workspace per user. Added provider hand-off, server-side session checks, sign-out, planning preferences, and system/light/dark themes.
+- Added persistent task creation, edit, deletion, completion and undo, due dates, estimates, priorities, categories, tags and bounded search. Explicit guest import copies tasks as open and preserves the originals.
+- Added isolated local verification against `levelup_test`. All three committed migrations applied to a new database. The first task integration run found a wildcard in a category search could match unrelated titles. The correction escapes wildcards for both search branches.
+- Live Google consent requires operator-owned OAuth credentials. Verification results are tracked in TEST_REPORT.md. Recurrence, habits, historical corrections and the other open P0 milestones remain in ROADMAP.md.

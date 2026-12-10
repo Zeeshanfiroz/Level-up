@@ -29,7 +29,8 @@
     "db:status": "prisma migrate status",
     "env:init": "node scripts/init-env.mjs",
     "verify": "npm run format:check && npm run lint && npm run db:validate && npm run typecheck && npm run test:unit && npm run db:deploy && npm run db:status && npm run test:integration && npm run build && npm run test:e2e",
-    "verify:security": "npm audit --audit-level=high"
+    "verify:security": "npm audit --audit-level=high",
+    "verify:local": "node scripts/verify-local.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

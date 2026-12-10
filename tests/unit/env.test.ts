@@ -16,6 +16,8 @@ describe("server environment validation", () => {
     { DATABASE_URL: "https://example.com" },
     { BETTER_AUTH_SECRET: "short" },
     { BETTER_AUTH_URL: "javascript:alert(1)" },
+    { GOOGLE_CLIENT_ID: "client" },
+    { GOOGLE_CLIENT_SECRET: "secret" },
   ])("rejects invalid configuration %j", (invalid) => {
     expect(serverEnvSchema.safeParse({ ...valid, ...invalid }).success).toBe(
       false,

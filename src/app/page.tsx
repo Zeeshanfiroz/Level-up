@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemePicker } from "@/components/ui/theme-picker";
 import { Button } from "@/components/ui/button";
 
 const steps = [
@@ -15,9 +16,20 @@ export default function Home() {
         <span className="text-xl font-bold tracking-tight">
           LevelUp<span className="text-primary">.</span>
         </span>
-        <Button asChild variant="outline" size="sm">
-          <Link href="/guest">Try guest workspace</Link>
-        </Button>
+        <nav
+          aria-label="Workspace"
+          className="flex flex-wrap items-center justify-end gap-3"
+        >
+          <Button asChild variant="outline" size="sm">
+            <Link href="/guest">Try guest workspace</Link>
+          </Button>
+          <Link
+            href="/workspace"
+            className="text-sm font-semibold text-primary"
+          >
+            My workspace
+          </Link>
+        </nav>
       </header>
       <section className="grid flex-1 items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
         <div className="space-y-6">
@@ -67,6 +79,7 @@ export default function Home() {
       </section>
       <footer className="flex flex-wrap justify-between gap-3 border-t border-line py-6 text-sm text-muted">
         <span>LevelUp · Development preview</span>
+        <ThemePicker />
         <a href="/api/health" className="underline underline-offset-4">
           Check service health
         </a>
