@@ -41,6 +41,7 @@ export const taskSearch = z
 export type TaskSearch = z.infer<typeof taskSearch>;
 export type TaskFields = z.infer<typeof taskFields>;
 export type TaskListRow = TaskFields & {
+  subtasks: { id: string; title: string; completed: boolean }[];
   id: string;
   completedAt: string | null;
   createdAt: string;

@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { TaskList } from "@/features/tasks/task-list";
 import { taskSearch } from "@/features/tasks/model";
 import { getDatabase } from "@/server/db";
-import { requireUser } from "@/server/session";
+import { requireUser, workspaceSettings } from "@/server/session";
+import { localDay } from "@/features/routines/schedule";
 import { listTasks } from "@/server/tasks";
 
 export default async function TasksPage({
@@ -57,7 +58,10 @@ export default async function TasksPage({
       {!parsed.success && (
         <p role="alert">The filter was invalid. Showing all tasks.</p>
       )}
-      <TaskList items={items} />
+      <TaskList
+        items={items}
+        today={localDay(new Date(), (await workspaceSettings()).timeZone)}
+      />
       {hasMore && last && (
         <Link
           className="text-primary underline"

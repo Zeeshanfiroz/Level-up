@@ -41,3 +41,7 @@ The current main branch at 678b6e3 passed `npm run verify` against the healthy C
 On Windows with Docker PostgreSQL, `npm run typecheck` passed. All three cases in `tests/unit/schedule.test.ts` passed, covering DST, midnight, leap day, anchored weekly intervals, rest days and month-end. The additive routine migration applied to `levelup_test`. The PostgreSQL integration test passed for owner isolation, concurrent duplicate records, future-date rejection, historical corrections and preservation of the original target after edits.
 
 `npm run lint` and the Next.js production build passed. `playwright test tests/e2e/routines.spec.ts --workers=2` passed both desktop and mobile Chromium projects, including creating a minutes-based habit, recording completion, reloading, and correcting the historical amount.
+
+## Task checklists
+
+The fifth migration applied to the isolated Docker PostgreSQL database. `vitest run --project integration tests/integration/subtasks.test.ts` passed (one case) for concurrent retries, cross-account isolation, task deletion cascades, local-day carryover and stale date rejection. `next build` succeeded and `playwright test tests/e2e/checklist.spec.ts --workers=2` passed both desktop and mobile Chromium journeys.

@@ -3,7 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDatabase } from "@/server/db";
-import { requireUser } from "@/server/session";
+import { requireUser, workspaceSettings } from "@/server/session";
+import {
+  addSubtask,
+  carryTaskToToday,
+  updateSubtask,
+  removeSubtask,
+} from "@/server/subtasks";
 import {
   createTask,
   deleteTask,
@@ -22,6 +28,28 @@ const mutation = z.discriminatedUnion("action", [
     complete: z.boolean(),
   }),
   z.strictObject({ action: z.literal("delete"), id: taskId }),
+  z.strictObject({
+    action: z.literal("addSubtask"),
+    id: taskId,
+    subtaskId: taskId,
+    title: z.string().trim().min(1).max(120),
+  }),
+  z.strictObject({
+    action: z.literal("updateSubtask"),
+    id: taskId,
+    subtaskId: taskId,
+    completed: z.boolean(),
+  }),
+  z.strictObject({
+    action: z.literal("removeSubtask"),
+    id: taskId,
+    subtaskId: taskId,
+  }),
+  z.strictObject({
+    action: z.literal("carry"),
+    id: taskId,
+    previous: z.iso.date(),
+  }),
   z.strictObject({ action: z.literal("import"), tasks: guestImport }),
 ]);
 
@@ -35,6 +63,56 @@ export async function changeTasks(input: z.input<typeof mutation>) {
   let message = "Task saved.";
   try {
     switch (command.action) {
+      case "addSubtask":
+        if (
+          !(await addSubtask(
+            db,
+            user.id,
+            command.id,
+            command.subtaskId,
+            command.title,
+          ))
+        )
+          return {
+            ok: false,
+            message: "Task unavailable or checklist limit of 50 reached.",
+          };
+        message = "Subtask added.";
+        break;
+      case "updateSubtask": {
+        const changed = await updateSubtask(
+          db,
+          user.id,
+          command.id,
+          command.subtaskId,
+          command.completed,
+        );
+        if (!changed.count)
+          return { ok: false, message: "Subtask unavailable." };
+        message = "Checklist updated.";
+        break;
+      }
+      case "removeSubtask":
+        await removeSubtask(db, user.id, command.id, command.subtaskId);
+        message = "Subtask removed.";
+        break;
+      case "carry":
+        if (
+          !(await carryTaskToToday(
+            db,
+            user.id,
+            command.id,
+            command.previous,
+            (await workspaceSettings()).timeZone,
+            new Date(),
+          ))
+        )
+          return {
+            ok: false,
+            message: "Task changed. Refresh to see its latest due date.",
+          };
+        message = "Task moved to today.";
+        break;
       case "create":
         await createTask(db, user.id, command.fields);
         break;

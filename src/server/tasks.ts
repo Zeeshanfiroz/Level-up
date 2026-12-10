@@ -79,6 +79,10 @@ export async function listTasks(
       tags: true,
       dueDate: true,
       estimateMinutes: true,
+      subtasks: {
+        orderBy: { position: "asc" },
+        select: { id: true, title: true, completed: true },
+      },
       completedAt: true,
       createdAt: true,
     },
