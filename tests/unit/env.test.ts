@@ -22,6 +22,21 @@ describe("server environment validation", () => {
     );
   });
 
+  it("defaults local authentication to off and rejects public activation", () => {
+    expect(serverEnvSchema.parse(valid).LEVELUP_LOCAL_AUTH).toBe("false");
+    expect(
+      serverEnvSchema.safeParse({ ...valid, LEVELUP_LOCAL_AUTH: "true" })
+        .success,
+    ).toBe(true);
+    expect(
+      serverEnvSchema.safeParse({
+        ...valid,
+        BETTER_AUTH_URL: "https://example.com",
+        LEVELUP_LOCAL_AUTH: "true",
+      }).success,
+    ).toBe(false);
+  });
+
   it("rejects missing required configuration", () => {
     expect(serverEnvSchema.safeParse({}).success).toBe(false);
   });

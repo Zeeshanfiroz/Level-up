@@ -23,3 +23,5 @@ Hosted CI run [48493535893](https://github.com/Zeeshanfiroz/Level-up/actions/run
 Second hosted run [48494641168](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48494641168) passed the roadmap formatting check but still rejected two guest source files. The next run includes an early formatting check with an exact repair diff on failure. The existing verification command remains unchanged.
 
 Third run [48495359479](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48495359479) succeeded for 46250a7: Prettier, ESLint, schema validation, type checking, 13 unit tests, 2 database tests, migration/status, production build, 8 desktop/mobile browser tests and dependency audit (zero vulnerabilities). PR #1 was merged. M02 checks are pending.
+
+M02 account boundary [run 48496110669](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48496110669): 16 unit, 3 integration and 10 browser tests passed. Formatting, lint, typecheck, two migrations, build and dependency audit passed. PR #2 merged. Local-auth browser and signed-in isolation tests are pending a new run.

@@ -11,7 +11,11 @@ function createAuth() {
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
     trustedOrigins: [env.BETTER_AUTH_URL],
-    emailAndPassword: { enabled: false },
+    emailAndPassword: {
+      enabled: env.LEVELUP_LOCAL_AUTH === "true",
+      minPasswordLength: 12,
+      maxPasswordLength: 128,
+    },
     rateLimit: { enabled: true },
   });
 }

@@ -19,6 +19,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run start",
+    env: { LEVELUP_LOCAL_AUTH: "true" },
     url: "http://127.0.0.1:3000/api/health",
     reuseExistingServer: false,
     timeout: 60000,

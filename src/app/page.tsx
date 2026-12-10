@@ -67,6 +67,9 @@ export default function Home() {
       </section>
       <footer className="flex flex-wrap justify-between gap-3 border-t border-line py-6 text-sm text-muted">
         <span>LevelUp · Development preview</span>
+        <Link href="/account" className="underline underline-offset-4">
+          Account
+        </Link>
         <a href="/api/health" className="underline underline-offset-4">
           Check service health
         </a>

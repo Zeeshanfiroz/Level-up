@@ -38,3 +38,5 @@ The subsequent verification outcomes are recorded below and in TEST_REPORT.md.
 ## M02 account boundary
 
 - Added account-owned settings model and migration, strict validation, session-protected read/write API and tests. No public sign-up or external identity provider is enabled yet. Hosted verification is pending.
+
+- Account boundary PR #2 passed hosted CI and merged at 678b6e3. Added a separate local-auth slice with login, sign-up, sign-out and account settings UI. Verification pending; no public authentication enabled.
