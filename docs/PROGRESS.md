@@ -51,3 +51,9 @@ The subsequent verification outcomes are recorded below and in TEST_REPORT.md.
 - Added persistent task creation, edit, deletion, completion and undo, due dates, estimates, priorities, categories, tags and bounded search. Explicit guest import copies tasks as open and preserves the originals.
 - Added isolated local verification against `levelup_test`. All three committed migrations applied to a new database. The first task integration run found a wildcard in a category search could match unrelated titles. The correction escapes wildcards for both search branches.
 - Live Google consent requires operator-owned OAuth credentials. Verification results are tracked in TEST_REPORT.md. Recurrence, habits, historical corrections and the other open P0 milestones remain in ROADMAP.md.
+
+## Routine schedules and historical corrections
+
+PR #4 merged at `c9d553d`. Its [pull request verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48532537388) and [main branch verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48533126983) succeeded.
+
+The private workspace now supports daily, weekly and monthly schedules, rest weekdays, pause and resume, completion/quantity/minute targets and dated corrections. Edits to active schedules take effect the following day in the routine's time zone. An existing entry continues to use its original target. The shared workspace navigation exposes tasks and routines on mobile and desktop.
