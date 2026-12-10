@@ -17,8 +17,8 @@ Inspected on 9–10 December 2026, Asia/Calcutta. Local application and database
 | Standalone npm Codex CLI      | 0.163.0                                                                                                | VERIFIED                  |
 | Existing Codex Node runtime   | 24.22.3, inspected as a temporary compatible fallback                                                  | VERIFIED                  |
 | WSL                           | Ubuntu-24.04, default WSL2                                                                             | VERIFIED                  |
-| Docker Desktop                | Installer failed with DISM error 14098. User will install manually                                     | MANUAL ACTION REQUIRED    |
-| PostgreSQL                    | Portable PostgreSQL 18.7 initialized locally. Compose targets PostgreSQL 18                            | VERIFIED                  |
+| Docker Desktop                | 4.102.0 installed. Linux engine 29.10.1 and Compose 5.8.1 verified                                     | VERIFIED                  |
+| PostgreSQL                    | Compose PostgreSQL 18 container healthy on 127.0.0.1:5432                                              | VERIFIED                  |
 | Browser installation          | Chrome 159.0.8154.59 and Edge 158.0.4370.61 detected                                                   | VERIFIED                  |
 | GitHub CLI                    | Unavailable, connected GitHub tools and Git available                                                  | CONFIGURED BUT UNVERIFIED |
 | actionlint                    | 1.7.12, official archive checksum verified                                                             | VERIFIED                  |
@@ -77,4 +77,4 @@ The model and supported reasoning levels were checked against the local catalog 
 
 ## Verification and remaining work
 
-Migration, unit and integration tests, lint, production build, Playwright, and security audit passed. Results are in TEST_REPORT.md. Docker Desktop remains a manual task. Hosted CI verification awaits a run on the pushed commit.
+Docker Desktop and the Compose database were verified on 10 December 2026. The current main branch passed migration, unit and integration tests, lint, production build, Playwright, and security audit. Results are in TEST_REPORT.md. Hosted CI verification awaits a run on the pushed commit.

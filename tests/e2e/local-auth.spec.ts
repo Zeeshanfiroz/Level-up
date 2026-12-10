@@ -16,7 +16,7 @@ async function submitAuth(page: Page, endpoint: string, button: string) {
       return pending;
     },
     async () => {
-      await expect(page.getByRole("alert")).toHaveText(
+      await expect(page.getByRole("main").getByRole("alert")).toHaveText(
         "Too many requests. Wait a moment and try again.",
       );
     },
