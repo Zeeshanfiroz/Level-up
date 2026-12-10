@@ -57,3 +57,9 @@ The subsequent verification outcomes are recorded below and in TEST_REPORT.md.
 PR #4 merged at `c9d553d`. Its [pull request verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48532537388) and [main branch verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48533126983) succeeded.
 
 The private workspace now supports daily, weekly and monthly schedules, rest weekdays, pause and resume, completion/quantity/minute targets and dated corrections. Edits to active schedules take effect the following day in the routine's time zone. An existing entry continues to use its original target. The shared workspace navigation exposes tasks and routines on mobile and desktop.
+
+[PR #5](https://github.com/Zeeshanfiroz/Level-up/pull/5) merged at `6e56ee6` after [CI passed](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48593082702).
+
+## Task checklists and carryover
+
+Users can add, complete, reopen and remove subtasks. An overdue open task offers **Move to today**, using the account time zone. The operation checks the due date the user saw to preserve a concurrent reschedule.

@@ -120,9 +120,16 @@ function TaskForm({
   );
 }
 
-export function TaskList({ items }: { items: TaskListRow[] }) {
+export function TaskList({
+  items,
+  today,
+}: {
+  items: TaskListRow[];
+  today: string;
+}) {
   const [pending, start] = useTransition();
   const [completion, showCompletion] = useOptimistic<{
+    kind: "task" | "subtask";
     id: string;
     complete: boolean;
   } | null>(null);
@@ -135,7 +142,17 @@ export function TaskList({ items }: { items: TaskListRow[] }) {
     setMessage("");
     start(async () => {
       if (command.action === "complete")
-        showCompletion({ id: command.id, complete: command.complete });
+        showCompletion({
+          kind: "task",
+          id: command.id,
+          complete: command.complete,
+        });
+      if (command.action === "updateSubtask")
+        showCompletion({
+          kind: "subtask",
+          id: command.subtaskId,
+          complete: command.completed,
+        });
       try {
         const result = await changeTasks(command);
         setMessage(result.message);
@@ -204,7 +221,7 @@ export function TaskList({ items }: { items: TaskListRow[] }) {
                       className="size-5 shrink-0 accent-primary"
                       type="checkbox"
                       checked={
-                        completion?.id === task.id
+                        completion?.kind === "task" && completion.id === task.id
                           ? completion.complete
                           : Boolean(task.completedAt)
                       }
@@ -239,6 +256,25 @@ export function TaskList({ items }: { items: TaskListRow[] }) {
                       .join(" · ")}
                   </p>
                   <div className="flex gap-3">
+                    {!task.completedAt &&
+                      task.dueDate &&
+                      task.dueDate < today && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={pending}
+                          onClick={() => {
+                            if (task.dueDate)
+                              run({
+                                action: "carry",
+                                id: task.id,
+                                previous: task.dueDate,
+                              });
+                          }}
+                        >
+                          Move to today
+                        </Button>
+                      )}
                     <Button
                       variant="outline"
                       size="sm"
@@ -265,6 +301,94 @@ export function TaskList({ items }: { items: TaskListRow[] }) {
                       Delete
                     </Button>
                   </div>
+                  <details>
+                    <summary className="cursor-pointer text-primary">
+                      Checklist (
+                      {task.subtasks.filter((item) => item.completed).length}/
+                      {task.subtasks.length})
+                    </summary>
+                    <ul className="space-y-2 py-2">
+                      {task.subtasks.map((item) => (
+                        <li
+                          key={item.id}
+                          className="flex items-center justify-between gap-3"
+                        >
+                          <label className="flex min-w-0 items-center gap-2">
+                            <input
+                              type="checkbox"
+                              checked={
+                                completion?.kind === "subtask" &&
+                                completion.id === item.id
+                                  ? completion.complete
+                                  : item.completed
+                              }
+                              disabled={pending}
+                              onChange={(event) =>
+                                run({
+                                  action: "updateSubtask",
+                                  id: task.id,
+                                  subtaskId: item.id,
+                                  completed: event.target.checked,
+                                })
+                              }
+                            />
+                            <span className="wrap-anywhere">{item.title}</span>
+                          </label>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={pending}
+                            aria-label={`Remove ${item.title}`}
+                            onClick={() => {
+                              if (window.confirm("Remove this subtask?"))
+                                run({
+                                  action: "removeSubtask",
+                                  id: task.id,
+                                  subtaskId: item.id,
+                                });
+                            }}
+                          >
+                            Remove
+                          </Button>
+                        </li>
+                      ))}
+                    </ul>
+                    <form
+                      className="flex flex-wrap items-end gap-2"
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        const form = event.currentTarget;
+                        run(
+                          {
+                            action: "addSubtask",
+                            id: task.id,
+                            subtaskId: crypto.randomUUID(),
+                            title: String(
+                              new FormData(form).get("title") ?? "",
+                            ),
+                          },
+                          () => form.reset(),
+                        );
+                      }}
+                    >
+                      <label className="min-w-0 flex-1">
+                        New subtask
+                        <input
+                          className={field}
+                          name="title"
+                          required
+                          maxLength={120}
+                        />
+                      </label>
+                      <Button
+                        disabled={pending}
+                        type="submit"
+                        variant="outline"
+                      >
+                        Add subtask
+                      </Button>
+                    </form>
+                  </details>
                 </>
               )}
             </li>

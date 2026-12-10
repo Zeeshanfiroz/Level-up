@@ -101,12 +101,25 @@ model Task {
   estimateMinutes Int?
   completedAt     DateTime?
   guestId         String?      @db.VarChar(128)
+  subtasks        Subtask[]
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt
 
   @@unique([userId, guestId])
   @@index([userId, createdAt, id])
   @@map("task")
+}
+
+model Subtask {
+  id        String @id @db.Uuid
+  taskId    String @db.Uuid
+  task      Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  position  Int
+  title     String @db.VarChar(120)
+  completed Boolean @default(false)
+
+  @@unique([taskId, position])
+  @@map("subtask")
 }
 
 model Routine {
