@@ -45,6 +45,13 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Check formatting with repair diagnostics
+        run: |
+          if ! npm run format:check; then
+            npx --no-install prettier --write src/features/guest/tasks.ts src/features/guest/workspace.tsx
+            git diff -- src/features/guest/tasks.ts src/features/guest/workspace.tsx
+            exit 1
+          fi
       - name: Generate ephemeral authentication secret
         run: node -e "require('node:fs').appendFileSync(process.env.GITHUB_ENV, 'BETTER_AUTH_SECRET=' + require('node:crypto').randomBytes(32).toString('hex') + '\n')"
       - name: Install browser

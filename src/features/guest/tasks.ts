@@ -42,7 +42,9 @@ export function addTask(
 ): GuestTask[] {
   const normalized = title.trim();
   if (!normalized || normalized.length > MAX_TASK_TITLE) {
-    throw new Error(`Enter a title between 1 and ${MAX_TASK_TITLE} characters.`);
+    throw new Error(
+      `Enter a title between 1 and ${MAX_TASK_TITLE} characters.`,
+    );
   }
   if (tasks.length >= MAX_GUEST_TASKS) {
     throw new Error("Guest task limit reached.");

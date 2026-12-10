@@ -19,3 +19,5 @@ Next.js warned about a lockfile in the parent Desktop directory. The build and b
 Standalone domain verification of the prepared patch: five tests passed, strict TypeScript domain check passed. New Vitest and Playwright tests are committed for hosted verification. No full application or browser pass is claimed for M01 yet.
 
 Hosted CI run [48493535893](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48493535893) failed at Prettier in three files. Later checks were not executed. Formatting corrections are submitted for a fresh run; no pass is claimed yet.
+
+Second hosted run [48494641168](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48494641168) passed the roadmap formatting check but still rejected two guest source files. The next run includes an early formatting check with an exact repair diff on failure. The existing verification command remains unchanged.

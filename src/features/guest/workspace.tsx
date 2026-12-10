@@ -15,6 +15,7 @@ import {
 const KEY = "levelup:guest:tasks:v1";
 const CHANGE = "levelup:guest:tasks-changed";
 const EMPTY = "[]";
+const panelClass = "rounded-2xl border border-line bg-surface p-5 sm:p-7";
 
 function readSnapshot() {
   try {
@@ -89,8 +90,8 @@ export function GuestWorkspace() {
           Daily missions
         </h1>
         <p className="mt-3 text-muted">
-          Create and complete tasks. Guest tasks stay in this browser and are not
-          synced to an account.
+          Create and complete tasks. Guest tasks stay in this browser; they are
+          not synced to an account.
         </p>
       </section>
       {storageError ? (
@@ -99,10 +100,7 @@ export function GuestWorkspace() {
         </p>
       ) : (
         <>
-          <section
-            aria-label="Task progress"
-            className="rounded-2xl border border-line bg-surface p-5 sm:p-7"
-          >
+          <section aria-label="Task progress" className={panelClass}>
             <div className="flex items-end justify-between gap-3">
               <div>
                 <p className="text-sm text-muted">Completed missions</p>
@@ -122,7 +120,7 @@ export function GuestWorkspace() {
             />
             <p className="mt-3 text-sm text-muted">{remainingLabel}</p>
           </section>
-          <section className="rounded-2xl border border-line bg-surface p-5 sm:p-7">
+          <section className={panelClass}>
             <h2 className="text-xl font-semibold">Task list</h2>
             <form onSubmit={submit} className="mt-5 space-y-2">
               <label htmlFor="task-title" className="text-sm font-medium">
