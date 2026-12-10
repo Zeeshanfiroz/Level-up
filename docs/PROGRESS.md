@@ -38,3 +38,9 @@ The subsequent verification outcomes are recorded below and in TEST_REPORT.md.
 ## M02 account boundary
 
 - Added account-owned settings model and migration, strict validation, session-protected read/write API and tests. No public sign-up or external identity provider is enabled yet. Hosted verification is pending.
+
+## Docker Desktop verification
+
+- Docker Desktop 4.102.0 is installed and the Linux engine responds with Docker Engine 29.10.1. Compose v5.8.1 is available.
+- PostgreSQL 18 started through Compose and passed its health check on loopback port 5432.
+- The current main branch passed `npm run verify` against the container. Two migrations applied, 16 unit tests, 3 integration tests, the production build, and 10 desktop/mobile Playwright tests passed. `npm run verify:security` reported zero vulnerabilities.

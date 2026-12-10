@@ -23,3 +23,7 @@ Hosted CI run [48493535893](https://github.com/Zeeshanfiroz/Level-up/actions/run
 Second hosted run [48494641168](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48494641168) passed the roadmap formatting check but still rejected two guest source files. The next run includes an early formatting check with an exact repair diff on failure. The existing verification command remains unchanged.
 
 Third run [48495359479](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48495359479) succeeded for 46250a7: Prettier, ESLint, schema validation, type checking, 13 unit tests, 2 database tests, migration/status, production build, 8 desktop/mobile browser tests and dependency audit (zero vulnerabilities). PR #1 was merged. M02 checks are pending.
+
+## Local Docker verification on 2026-12-10
+
+The current main branch at 678b6e3 passed `npm run verify` against the healthy Compose PostgreSQL 18 container. Two migrations applied and Prisma reported the schema up to date. Prettier, ESLint, schema validation, type checking, 16 unit tests, 3 database integration tests, production build, and 10 desktop/mobile Playwright tests passed. `npm run verify:security` reported zero vulnerabilities. Hosted CI for this documentation update remains pending.
