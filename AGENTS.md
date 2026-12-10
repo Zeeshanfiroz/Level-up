@@ -38,5 +38,5 @@
 - Run npm run verify and npm run verify:security before declaring the foundation ready. Start the local database first.
 - Add meaningful unit, database integration, and browser tests for new behavior and regressions.
 - Preserve all existing user changes. Never force-push, discard work, rewrite shared history, or delete database volumes without explicit permission.
-- Do not commit or push this initial setup unless the user requests it. The GitHub workflow is being prepared locally.
+- After required checks pass, create a meaningful commit describing the verified change and push it to the configured repository. The user authorized this as the default workflow. Check the remote branch before pushing and preserve unrelated user work.
 - Require explicit human approval before public deployment, production migrations, paid resources, or external publishing.

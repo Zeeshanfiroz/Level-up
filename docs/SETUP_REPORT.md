@@ -1,6 +1,6 @@
 # Setup verification
 
-Inspection date is 9 December 2026, Asia/Calcutta. Final application and database checks are in progress.
+Inspected on 9–10 December 2026, Asia/Calcutta. Local application and database checks completed on 10 December.
 
 ## System and tooling
 
@@ -17,8 +17,8 @@ Inspection date is 9 December 2026, Asia/Calcutta. Final application and databas
 | Standalone npm Codex CLI      | 0.163.0                                                                                                | VERIFIED                  |
 | Existing Codex Node runtime   | 24.22.3, inspected as a temporary compatible fallback                                                  | VERIFIED                  |
 | WSL                           | Ubuntu-24.04, default WSL2                                                                             | VERIFIED                  |
-| Docker Desktop                | Installation running after user approval                                                               | CONFIGURED BUT UNVERIFIED |
-| PostgreSQL                    | Compose configuration targets PostgreSQL 18                                                            | CONFIGURED BUT UNVERIFIED |
+| Docker Desktop                | Installer failed with DISM error 14098. User will install manually                                     | MANUAL ACTION REQUIRED    |
+| PostgreSQL                    | Portable PostgreSQL 18.7 initialized locally. Compose targets PostgreSQL 18                            | VERIFIED                  |
 | Browser installation          | Chrome 159.0.8154.59 and Edge 158.0.4370.61 detected                                                   | VERIFIED                  |
 | GitHub CLI                    | Unavailable, connected GitHub tools and Git available                                                  | CONFIGURED BUT UNVERIFIED |
 | actionlint                    | 1.7.12, official archive checksum verified                                                             | VERIFIED                  |
@@ -77,4 +77,4 @@ The model and supported reasoning levels were checked against the local catalog 
 
 ## Verification and remaining work
 
-The final command outcomes belong in TEST_REPORT.md. Product-specific functionality, hosted CI execution, and production rollout remain pending their corresponding specification or approval.
+Migration, unit and integration tests, lint, production build, Playwright, and security audit passed. Results are in TEST_REPORT.md. Docker Desktop remains a manual task. Hosted CI verification awaits a run on the pushed commit.
