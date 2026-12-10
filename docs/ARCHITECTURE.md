@@ -28,7 +28,7 @@ The baseline schema contains User, Session, Account, and Verification for Better
 
 Database and auth clients initialize lazily, allowing builds without live database access. Server modules reject imports into client bundles. The pool is bounded to ten connections per application process.
 
-Email/password authentication is disabled pending decisions on verification and recovery. A session endpoint is wired and anonymous behavior is covered by browser tests. Provider selection and complete login/logout journeys remain pending.
+The approved beta identity provider is Google. Better Auth manages OAuth state, callback processing, session cookies and sign-out. Each identity owns a private workspace. Email verification and account recovery use the Google account. OAuth client configuration is optional for guest-only installations. The server derives the settings owner from the session and encrypts stored OAuth tokens. Test-only session helpers live in the browser test suite.
 
 ## Local infrastructure and delivery
 

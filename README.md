@@ -19,6 +19,8 @@ npm run dev
 
 Open http://127.0.0.1:3000. The environment initializer preserves an existing .env and generates random credentials for a new one. Keep the credentials private.
 
+To enable private workspaces, configure a Google OAuth web client as described in the [runbook](docs/RUNBOOK.md#google-sign-in).
+
 `npm run verify` checks formatting, lint, schema, types, unit tests, migrations, database integration, production build, and Chromium browser tests. It requires the local database. It applies committed migrations to DATABASE_URL, which should point to a local or disposable test database. `npm run verify:security` audits dependencies.
 
 `npm run db:down` stops the database while retaining its volume. Create development migrations with `npm run db:migrate -- --name descriptive_name` and review the SQL before committing it.

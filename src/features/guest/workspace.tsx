@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import {
   addTask,
+  GUEST_TASKS_KEY as KEY,
   MAX_TASK_TITLE,
   parseTasks,
   removeTask,
@@ -12,7 +13,6 @@ import {
   type GuestTask,
 } from "./tasks";
 
-const KEY = "levelup:guest:tasks:v1";
 const CHANGE = "levelup:guest:tasks-changed";
 const EMPTY = "[]";
 const panelClass = "rounded-2xl border border-line bg-surface p-5 sm:p-7";

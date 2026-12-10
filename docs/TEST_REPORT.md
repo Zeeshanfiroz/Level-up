@@ -27,3 +27,11 @@ Third run [48495359479](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48
 ## Local Docker verification on 2026-12-10
 
 The current main branch at 678b6e3 passed `npm run verify` against the healthy Compose PostgreSQL 18 container. Two migrations applied and Prisma reported the schema up to date. Prettier, ESLint, schema validation, type checking, 16 unit tests, 3 database integration tests, production build, and 10 desktop/mobile Playwright tests passed. `npm run verify:security` reported zero vulnerabilities. Hosted CI for this documentation update remains pending.
+
+## Google workspace and private tasks
+
+- `npm run verify:local` ran formatting, ESLint, schema validation, type checking and 18 passing unit tests. A new loopback PostgreSQL database applied all three migrations. Prisma reported the schema up to date.
+- The first private-task integration test found a literal percent sign matched unrelated categories. After escaping the category filter, `vitest run --project integration` passed all four tests against the isolated database.
+- `next build` completed with both protected routes dynamically rendered and the landing and guest routes static. The parent directory lockfile warning still appears.
+- `npm run verify:security` reported zero dependency vulnerabilities. A real Google consent and callback check requires an operator-provided OAuth client.
+- The first full desktop/mobile browser run passed 16 of 18. Both task tests found a completion checkbox that briefly reverted while the server saved. Added optimistic feedback, then used the filter's accessible combobox name in the test. The final targeted run, `playwright test tests/e2e/tasks.spec.ts --workers=2`, passed both projects against the production build. These checks include guest import retries, edits, completion, search status, refresh, deletion and preservation of the original guest record.

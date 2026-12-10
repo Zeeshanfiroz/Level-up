@@ -6,4 +6,6 @@ M01 guest data: a unique nonempty identifier, a title of 1–120 characters and 
 
 M02 onward must define ownership, foreign keys, unique constraints, transaction boundaries and deletion behavior before protected workflows are enabled.
 
-M02 adds UserSettings, keyed by User.id with a cascading foreign key. It stores time zone, daily capacity in minutes (15–1440), and theme preference (system, light, dark). Missing rows return defaults without writing. Writes use an ownership-scoped atomic upsert. Time zone is validated at the application boundary. Manual theme application remains pending.
+M02 adds UserSettings, keyed by User.id with a cascading foreign key. It stores time zone, daily capacity in minutes (15–1440), and theme preference (system, light, dark). Missing rows return defaults without writing. Writes use an ownership-scoped atomic upsert. The signed-in workspace applies the saved account theme. The public landing page and guest area share a separate browser-local theme.
+
+M03 private tasks have a UUID, owner, title, optional category, tags, priority, due date and estimated minutes. The due date is a PostgreSQL DATE. Completion uses a server timestamp. A conditional update preserves that timestamp across duplicate completion requests. The list index follows the owner, creation timestamp and UUID cursor. Owner deletion cascades to tasks. An owner and guest ID uniquely identify a copied guest record.

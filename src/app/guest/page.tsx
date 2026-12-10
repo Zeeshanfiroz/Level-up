@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemePicker } from "@/components/ui/theme-picker";
 import { GuestWorkspace } from "@/features/guest/workspace";
 
 export default function GuestPage() {
@@ -13,6 +14,9 @@ export default function GuestPage() {
         </span>
       </header>
       <GuestWorkspace />
+      <footer className="mt-8 border-t border-line pt-5">
+        <ThemePicker />
+      </footer>
     </main>
   );
 }

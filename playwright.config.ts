@@ -19,6 +19,10 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run start",
+    env: {
+      GOOGLE_CLIENT_ID: "levelup-browser-test.apps.googleusercontent.com",
+      GOOGLE_CLIENT_SECRET: "synthetic-browser-test-client",
+    },
     url: "http://127.0.0.1:3000/api/health",
     reuseExistingServer: false,
     timeout: 60000,

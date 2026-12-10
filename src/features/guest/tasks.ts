@@ -5,6 +5,7 @@ export type GuestTask = Readonly<{
 }>;
 
 export const MAX_GUEST_TASKS = 200;
+export const GUEST_TASKS_KEY = "levelup:guest:tasks:v1";
 export const MAX_TASK_TITLE = 120;
 
 function isTask(value: unknown): value is GuestTask {

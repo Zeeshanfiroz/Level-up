@@ -18,6 +18,7 @@ model User {
   sessions      Session[]
   accounts      Account[]
   settings      UserSettings?
+  tasks         Task[]
 
   @@map("user")
 }
@@ -79,4 +80,30 @@ model UserSettings {
   updatedAt    DateTime @updatedAt
 
   @@map("user_settings")
+}
+
+enum TaskPriority {
+  low
+  normal
+  high
+}
+
+model Task {
+  id              String       @id @default(uuid()) @db.Uuid
+  userId          String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title           String       @db.VarChar(120)
+  priority        TaskPriority @default(normal)
+  category        String?      @db.VarChar(48)
+  tags            String[]     @default([])
+  dueDate         DateTime?    @db.Date
+  estimateMinutes Int?
+  completedAt     DateTime?
+  guestId         String?      @db.VarChar(128)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@unique([userId, guestId])
+  @@index([userId, createdAt, id])
+  @@map("task")
 }
