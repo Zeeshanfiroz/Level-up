@@ -45,3 +45,7 @@ On Windows with Docker PostgreSQL, `npm run typecheck` passed. All three cases i
 ## Task checklists
 
 The fifth migration applied to the isolated Docker PostgreSQL database. `vitest run --project integration tests/integration/subtasks.test.ts` passed (one case) for concurrent retries, cross-account isolation, task deletion cascades, local-day carryover and stale date rejection. `next build` succeeded and `playwright test tests/e2e/checklist.spec.ts --workers=2` passed both desktop and mobile Chromium journeys.
+
+## Goals and calendar
+
+Migration six applied on the isolated PostgreSQL database. `vitest run --project integration tests/integration/planning.test.ts` passed including concurrent conflicting bookings, adjacent intervals, a 23-hour day, rejection of non-existent wall times, capacity-based suggestions and owner isolation. `next build` passed. Both desktop and mobile cases passed in `playwright test tests/e2e/planning.spec.ts --workers=2`, covering goal creation, milestone completion, calendar booking and conflict feedback.

@@ -20,6 +20,8 @@ model User {
   settings      UserSettings?
   tasks         Task[]
   routines      Routine[]
+  goals         Goal[]
+  timeBlocks    TimeBlock[]
 
   @@map("user")
 }
@@ -102,10 +104,13 @@ model Task {
   completedAt     DateTime?
   guestId         String?      @db.VarChar(128)
   subtasks        Subtask[]
+  goalId          String? @db.Uuid
+  goal            Goal? @relation(fields:[goalId,userId], references:[id,userId], onDelete:NoAction,onUpdate:NoAction)
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt
 
   @@unique([userId, guestId])
+  @@index([goalId, userId])
   @@index([userId, createdAt, id])
   @@map("task")
 }
@@ -129,7 +134,10 @@ model Routine {
   timeZone  String
   revision  Int @default(1)
   plans     RoutinePlan[]
+  goalId    String? @db.Uuid
+  goal      Goal? @relation(fields:[goalId,userId], references:[id,userId], onDelete:NoAction,onUpdate:NoAction)
 
+  @@index([goalId,userId])
   @@index([userId, id])
   @@map("routine")
 }
@@ -166,4 +174,48 @@ model RoutineEntry {
   @@id([routineId, day])
   @@index([routineId, planFrom])
   @@map("routine_entry")
+}
+
+model Goal {
+  id String @id @default(uuid()) @db.Uuid
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  title String @db.VarChar(120)
+  start DateTime @db.Date
+  deadline DateTime @db.Date
+  dailyMinutes Int?
+  weeklyMinutes Int?
+  milestones Milestone[]
+  tasks Task[]
+  routines Routine[]
+  blocks TimeBlock[]
+  @@unique([id,userId])
+  @@index([userId,deadline,id])
+  @@map("goal")
+}
+
+model Milestone {
+  id String @id @default(uuid()) @db.Uuid
+  goalId String @db.Uuid
+  goal Goal @relation(fields:[goalId],references:[id],onDelete:Cascade)
+  title String @db.VarChar(120)
+  due DateTime @db.Date
+  completed Boolean @default(false)
+  @@index([goalId,due,id])
+  @@map("milestone")
+}
+
+model TimeBlock {
+  id String @id @default(uuid()) @db.Uuid
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  goalId String? @db.Uuid
+  goal Goal? @relation(fields:[goalId,userId],references:[id,userId],onDelete:NoAction,onUpdate:NoAction)
+  title String @db.VarChar(120)
+  start DateTime @db.Timestamptz(3)
+  end DateTime @db.Timestamptz(3)
+  revision Int @default(1)
+  @@index([userId,start])
+  @@index([goalId,userId])
+  @@map("time_block")
 }

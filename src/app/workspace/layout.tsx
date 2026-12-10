@@ -37,6 +37,12 @@ export default async function WorkspaceLayout({
           <Link href="/workspace/routines" className="font-medium text-primary">
             Habits and recurring tasks
           </Link>
+          <Link href="/workspace/goals" className="font-medium text-primary">
+            Goals
+          </Link>
+          <Link href="/workspace/calendar" className="font-medium text-primary">
+            Calendar
+          </Link>
         </nav>
         <form action={signOut}>
           <Button variant="outline" size="sm" type="submit">

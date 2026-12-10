@@ -63,3 +63,9 @@ The private workspace now supports daily, weekly and monthly schedules, rest wee
 ## Task checklists and carryover
 
 Users can add, complete, reopen and remove subtasks. An overdue open task offers **Move to today**, using the account time zone. The operation checks the due date the user saw to preserve a concurrent reschedule.
+
+[PR #6](https://github.com/Zeeshanfiroz/Level-up/pull/6) merged at `6ca5398` after [CI passed](https://github.com/Zeeshanfiroz/Level-up/actions/runs/48594296901).
+
+## Goals and calendar
+
+Added goal date ranges, daily and weekly time targets, milestones, progress tracking and links to owned tasks and routines. The daily, weekly and monthly planner displays due tasks, milestones and time blocks. Concurrent bookings serialize per user. An overlapping request can suggest a free slot that fits the daily budget. The user chooses whether to reschedule. The first authenticated API and landing page measurements are in PERFORMANCE.md.

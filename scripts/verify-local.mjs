@@ -11,7 +11,8 @@ url.pathname = "/levelup_test";
 const npm = process.env.npm_execpath;
 if (!npm) throw new Error("Start this check with npm run verify:local.");
 
-const result = spawnSync(process.execPath, [npm, "run", "verify"], {
+const task = process.argv[2] === "measure" ? "measure" : "verify";
+const result = spawnSync(process.execPath, [npm, "run", task], {
   stdio: "inherit",
   env: { ...process.env, DATABASE_URL: url.toString() },
 });
