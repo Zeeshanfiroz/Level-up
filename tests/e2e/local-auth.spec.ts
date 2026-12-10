@@ -1,5 +1,28 @@
 import { randomUUID } from "node:crypto";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { respectAuthQuota } from "./auth-rate-limit";
+
+test.setTimeout(150000);
+
+async function submitAuth(page: Page, endpoint: string, button: string) {
+  const result = await respectAuthQuota(
+    async () => {
+      const pending = page.waitForResponse(
+        (response) =>
+          new URL(response.url()).pathname === endpoint &&
+          response.request().method() === "POST",
+      );
+      await page.getByRole("button", { name: button, exact: true }).click();
+      return pending;
+    },
+    async () => {
+      await expect(page.getByRole("alert")).toHaveText(
+        "Too many requests. Wait a moment and try again.",
+      );
+    },
+  );
+  expect(result.ok(), `Authentication HTTP ${result.status()}`).toBe(true);
+}
 
 test("local account sign-up, settings, logout and login", async ({ page }) => {
   const email = `test-${randomUUID()}@example.com`;
@@ -10,7 +33,7 @@ test("local account sign-up, settings, logout and login", async ({ page }) => {
   await page.getByLabel("Name").fill("Synthetic test");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
-  await page.getByRole("button", { name: "Create local account" }).click();
+  await submitAuth(page, "/api/auth/sign-up/email", "Create local account");
   await expect(page).toHaveURL(/\/account$/);
   await page.getByLabel("Time zone").fill("Asia/Kolkata");
   await page.getByLabel("Daily capacity (minutes)").fill("180");
@@ -23,7 +46,7 @@ test("local account sign-up, settings, logout and login", async ({ page }) => {
   expect((await page.request.get("/api/account/settings")).status()).toBe(401);
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await submitAuth(page, "/api/auth/sign-in/email", "Sign in");
   await expect(page).toHaveURL(/\/account$/);
   await expect(page.getByLabel("Daily capacity (minutes)")).toHaveValue("180");
 });
@@ -37,15 +60,18 @@ test("signed-in API rejects foreign origins and injected ownership", async ({
   const settings = { timeZone: "UTC", dailyMinutes: 120, theme: "system" };
   try {
     for (const client of [request, other]) {
-      const response = await client.post("/api/auth/sign-up/email", {
-        headers: { Origin: origin },
-        data: {
-          name: "Synthetic test",
-          email: `test-${randomUUID()}@example.com`,
-          password: `Test-${randomUUID()}`,
-        },
-      });
-      expect(response.ok()).toBe(true);
+      const data = {
+        name: "Synthetic test",
+        email: `test-${randomUUID()}@example.com`,
+        password: `Test-${randomUUID()}`,
+      };
+      const response = await respectAuthQuota(() =>
+        client.post("/api/auth/sign-up/email", {
+          headers: { Origin: origin },
+          data,
+        }),
+      );
+      expect(response.ok(), `Sign-up HTTP ${response.status()}`).toBe(true);
     }
     const endpoint = "/api/account/settings";
     expect(

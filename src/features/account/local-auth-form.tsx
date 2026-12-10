@@ -28,7 +28,11 @@ export function LocalAuthForm() {
           ? await auth.signUp.email({ name, email, password })
           : await auth.signIn.email({ email, password });
       if (result.error) {
-        setError("Account request failed. Check your details and try again.");
+        setError(
+          result.error.status === 429
+            ? "Too many requests. Wait a moment and try again."
+            : "Account request failed. Check your details and try again.",
+        );
         return;
       }
       router.replace("/account");
