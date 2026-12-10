@@ -13,3 +13,9 @@ GET /api/account/settings returns the authenticated user's settings or defaults.
 `/workspace/tasks` uses the authenticated owner for every read and write. The list accepts optional `q` and `status` filters and returns up to 25 tasks per page, newest first. Title substring and category equality searches ignore case. Tag matching is exact. The next-page link carries a creation timestamp and UUID.
 
 The task Server Action validates create, edit, complete, reopen, delete and bulk guest-import requests. Guest import creates open tasks and retains browser data. A repeated import skips an existing record with the same owner and guest ID. Explicitly deleting an imported record allows a future deliberate import to recreate it.
+
+## Routine planner
+
+`/workspace/routines` accepts a calendar date (`day`) and optional UUID cursor (`after`). It loads up to 20 owned routines with their latest schedule, the schedule in effect on that date, and that day's entry. Weekly intervals begin on Monday. Monthly schedules skip months without the anchor day. The routine retains its original time zone when an account changes preferences.
+
+Authenticated Server Actions create or revise schedules and record dated progress. The server checks ownership, eligibility of the date, pause status and the target unit. An explicit correction overwrites the amount or disposition for the same occurrence. Zero reopens a completion. Skipped and cancelled occurrences retain separate states.

@@ -1,6 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import type { AccountSettings } from "./settings";
 
@@ -8,15 +9,9 @@ const inputClass =
   "mt-1 w-full rounded-md border border-input bg-surface px-3 py-2";
 
 export function AccountPreferences({ initial }: { initial: AccountSettings }) {
-  const [theme, setTheme] = useState(initial.theme);
+  const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    return () => {
-      delete document.documentElement.dataset.theme;
-    };
-  }, [theme]);
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -45,7 +40,7 @@ export function AccountPreferences({ initial }: { initial: AccountSettings }) {
         );
         return;
       }
-      setTheme(value);
+      router.refresh();
       setMessage("Settings saved.");
     } catch {
       setMessage("Could not reach your workspace. Try again.");

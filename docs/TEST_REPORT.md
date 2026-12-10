@@ -35,3 +35,9 @@ The current main branch at 678b6e3 passed `npm run verify` against the healthy C
 - `next build` completed with both protected routes dynamically rendered and the landing and guest routes static. The parent directory lockfile warning still appears.
 - `npm run verify:security` reported zero dependency vulnerabilities. A real Google consent and callback check requires an operator-provided OAuth client.
 - The first full desktop/mobile browser run passed 16 of 18. Both task tests found a completion checkbox that briefly reverted while the server saved. Added optimistic feedback, then used the filter's accessible combobox name in the test. The final targeted run, `playwright test tests/e2e/tasks.spec.ts --workers=2`, passed both projects against the production build. These checks include guest import retries, edits, completion, search status, refresh, deletion and preservation of the original guest record.
+
+## Routine schedules
+
+On Windows with Docker PostgreSQL, `npm run typecheck` passed. All three cases in `tests/unit/schedule.test.ts` passed, covering DST, midnight, leap day, anchored weekly intervals, rest days and month-end. The additive routine migration applied to `levelup_test`. The PostgreSQL integration test passed for owner isolation, concurrent duplicate records, future-date rejection, historical corrections and preservation of the original target after edits.
+
+`npm run lint` and the Next.js production build passed. `playwright test tests/e2e/routines.spec.ts --workers=2` passed both desktop and mobile Chromium projects, including creating a minutes-based habit, recording completion, reloading, and correcting the historical amount.

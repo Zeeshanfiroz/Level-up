@@ -19,6 +19,7 @@ model User {
   accounts      Account[]
   settings      UserSettings?
   tasks         Task[]
+  routines      Routine[]
 
   @@map("user")
 }
@@ -106,4 +107,50 @@ model Task {
   @@unique([userId, guestId])
   @@index([userId, createdAt, id])
   @@map("task")
+}
+
+model Routine {
+  id        String @id @default(uuid()) @db.Uuid
+  userId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  timeZone  String
+  revision  Int @default(1)
+  plans     RoutinePlan[]
+
+  @@index([userId, id])
+  @@map("routine")
+}
+
+model RoutinePlan {
+  routineId String @db.Uuid
+  routine Routine @relation(fields: [routineId], references: [id], onDelete: Cascade)
+  effectiveFrom DateTime @db.Date
+  until DateTime? @db.Date
+  title String @db.VarChar(120)
+  kind String
+  unit String
+  target Int
+  paused Boolean @default(false)
+  anchor DateTime @db.Date
+  frequency String
+  interval Int
+  weekdays Int[]
+  entries RoutineEntry[]
+
+  @@id([routineId, effectiveFrom])
+  @@map("routine_plan")
+}
+
+model RoutineEntry {
+  routineId String @db.Uuid
+  day DateTime @db.Date
+  planFrom DateTime @db.Date
+  plan RoutinePlan @relation(fields: [routineId, planFrom], references: [routineId, effectiveFrom], onDelete: Cascade)
+  amount Int
+  disposition String
+  updatedAt DateTime @updatedAt
+
+  @@id([routineId, day])
+  @@index([routineId, planFrom])
+  @@map("routine_entry")
 }
