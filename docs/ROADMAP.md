@@ -5,8 +5,8 @@ P0 precedes P1. P2 requires explicit approval.
 | Milestone | Acceptance criteria                                             | Status                                       |
 | --------- | --------------------------------------------------------------- | -------------------------------------------- |
 | M00       | Inspect repository, dependencies, CI and requirements           | Remote inspected; local checkout unavailable |
-| M01       | Landing, design tokens, guest workflow and browser checks       | In review                                    |
-| M02       | Account lifecycle, recovery, ownership and migrations           | Pending                                      |
+| M01       | Landing, design tokens, guest workflow and browser checks       | Verified guest slice; theme controls pending |
+| M02       | Account lifecycle, recovery, ownership and migrations           | In progress                                  |
 | M03       | Persistent tasks, habits, recurrence and historical corrections | Pending                                      |
 | M04       | Goals, calendar, milestones and conflict detection              | Pending                                      |
 | M05       | Transactional reward ledger, streaks and concurrency tests      | Pending                                      |

@@ -29,3 +29,12 @@ The subsequent verification outcomes are recorded below and in TEST_REPORT.md.
 - Local clone and registry DNS are unavailable; local Node 22 does not meet the repository engine requirement. Main branch and production deployment remain untouched.
 
 - First M01 hosted verification stopped at formatting. Corrected the flagged files without disabling or changing verification gates. Awaiting a fresh run.
+
+## M01 verified and merged
+
+- Hosted CI run 48495359479 passed all mandatory checks, including 13 unit, 2 database and 8 browser tests. Dependency audit reported zero vulnerabilities.
+- PR #1 merged at 0b7b899 after verifying the head and base. Limited guest preview is verified; manual theme controls and full accessibility review remain pending.
+
+## M02 account boundary
+
+- Added account-owned settings model and migration, strict validation, session-protected read/write API and tests. No public sign-up or external identity provider is enabled yet. Hosted verification is pending.

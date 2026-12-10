@@ -48,12 +48,15 @@ jobs:
       - name: Check formatting with repair diagnostics
         run: |
           if ! npm run format:check; then
-            npx --no-install prettier --write src/features/guest/tasks.ts src/features/guest/workspace.tsx
-            git diff -- src/features/guest/tasks.ts src/features/guest/workspace.tsx
+            npx --no-install prettier --write .
+            git diff --
             exit 1
           fi
       - name: Generate ephemeral authentication secret
-        run: node -e "require('node:fs').appendFileSync(process.env.GITHUB_ENV, 'BETTER_AUTH_SECRET=' + require('node:crypto').randomBytes(32).toString('hex') + '\n')"
+        run: |
+          secret=$(node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('hex'))")
+          echo "::add-mask::$secret"
+          echo "BETTER_AUTH_SECRET=$secret" >> "$GITHUB_ENV"
       - name: Install browser
         run: npx playwright install --with-deps chromium
       - name: Verify foundation

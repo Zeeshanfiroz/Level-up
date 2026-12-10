@@ -17,6 +17,7 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  settings      UserSettings?
 
   @@map("user")
 }
@@ -67,4 +68,15 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model UserSettings {
+  userId       String   @id
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  timeZone     String   @default("UTC")
+  dailyMinutes Int      @default(60)
+  theme        String   @default("system")
+  updatedAt    DateTime @updatedAt
+
+  @@map("user_settings")
 }
