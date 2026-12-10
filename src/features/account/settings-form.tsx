@@ -74,7 +74,9 @@ export function AccountSettingsForm({ initial }: { initial: AccountSettings }) {
             maxLength={100}
             className={inputClass}
           />
-          <span className="block text-xs text-muted">Example: Asia/Kolkata</span>
+          <span className="block text-xs text-muted">
+            Example: Asia/Kolkata
+          </span>
         </label>
         <label className="block space-y-1">
           <span>Daily capacity (minutes)</span>
@@ -110,12 +112,7 @@ export function AccountSettingsForm({ initial }: { initial: AccountSettings }) {
       </form>
       {status && <p role="status">{status}</p>}
       {error && <p role="alert">{error}</p>}
-      <Button
-        type="button"
-        variant="outline"
-        disabled={busy}
-        onClick={signOut}
-      >
+      <Button type="button" variant="outline" disabled={busy} onClick={signOut}>
         Sign out
       </Button>
     </section>
