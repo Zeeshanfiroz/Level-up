@@ -49,14 +49,12 @@ export async function readGoalDetail(
     moreMilestones: milestones.length > 50,
     links: [
       ...tasks.slice(0, 25).map((row) => ({ ...row, kind: "task" as const })),
-      ...routines
-        .slice(0, 25)
-        .map((row) => ({
-          id: row.routineId,
-          title: row.title,
-          goalId: row.routine.goalId,
-          kind: "routine" as const,
-        })),
+      ...routines.slice(0, 25).map((row) => ({
+        id: row.routineId,
+        title: row.title,
+        goalId: row.routine.goalId,
+        kind: "routine" as const,
+      })),
     ],
     moreLinks: tasks.length > 25 || routines.length > 25,
   };
