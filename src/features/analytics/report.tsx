@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { readAnalytics } from "@/server/analytics";
-import type { readRewards } from "@/server/rewards";
 import { clockText } from "@/features/focus/model";
 import { ActivityChart } from "./activity-chart";
 import { ratio, summarize } from "./model";
@@ -11,14 +10,12 @@ const heading = "text-xl font-semibold";
 
 export function Analytics({
   report,
-  rewards,
   zone,
 }: {
   report: Awaited<ReturnType<typeof readAnalytics>>;
-  rewards: Awaited<ReturnType<typeof readRewards>>;
   zone: string;
 }) {
-  const { rows, subjects, goals } = report;
+  const { rows, subjects, goals, rewards } = report;
   const summary = summarize(rows),
     week = summarize(rows.slice(-7));
   return (

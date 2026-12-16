@@ -85,3 +85,11 @@ Migration eleven applied to the isolated PostgreSQL database. `npm run typecheck
 ## Dashboard and analytics
 
 `prisma migrate deploy` applied migration twelve on the isolated PostgreSQL database. `npm run typecheck`, `tsc --noEmit`, `npm run lint` and `vitest run tests/unit/analytics.test.ts tests/integration/analytics.test.ts` passed. The two tests verify weighted denominators, zero versus missing history, a 25-hour day in New York, midnight clipping, completed and cancelled focus, routine skips and cancellations, account isolation and agreement across the workspace, goal detail and analytics.
+
+[PR #12 verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/49739767591) passed the production build, 26 unit tests, 12 PostgreSQL integration tests, 36 browser cases and an audit with zero reported vulnerabilities. Desktop and mobile both verified goal and subject analytics after a completed stopwatch session. They also verified dashboard quick add, task completion, a 30-day report, missing history and viewport width.
+
+## Report measurements
+
+A local `next build` and `npm run measure:local` passed all four performance cases on the dashboard baseline. After consolidating reward queries, `vitest run tests/integration/analytics.test.ts tests/integration/rewards.test.ts`, `npm run lint` and the local production build passed again. The local builds warned about an unrelated package lock in the parent Desktop folder, which Next.js ignored.
+
+The follow-up `playwright test --config playwright.performance.config.ts dashboard.spec.ts` passed on both profiles against the isolated local database. The desktop overview had a 509.5 ms p95 navigation time to first byte. The complete baseline, follow-up and limits of this sample are in [PERFORMANCE.md](PERFORMANCE.md).
