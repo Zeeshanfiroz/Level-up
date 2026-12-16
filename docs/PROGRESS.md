@@ -75,3 +75,11 @@ The hosted formatting check identified one unformatted expression in goal detail
 ## XP, streaks and personal rewards
 
 Tasks and dated routine completions update a transactional XP ledger. The rewards page shows levels, activity streaks, recovery days, a first-completion achievement, daily and weekly quests, personal records and claimable personal rewards. Signed-in users can undo a completion and see the offset in their history. Focus-session rewards depend on the persistent timer in M06.
+
+[PR #8](https://github.com/Zeeshanfiroz/Level-up/pull/8) merged at `b5637c4` after [full verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/49733332576).
+
+## Focus sessions
+
+The private focus page supports a 25-minute Pomodoro, a custom countdown and a stopwatch. Users can link a task, track time by subject, pause, resume, record distractions, cancel or finish. Completion starts the selected break. The timer uses server timestamps and retained elapsed time. Other tabs refresh on changes. Visible pages also refresh every 30 seconds and after reconnecting. A stale update requires the user to review the current timer.
+
+The chime and browser notification controls are opt-in per tab. They require an open tab, supported APIs and browser permission for notifications. Background throttling, suspended tabs, muted audio and OS notification settings may delay or suppress alerts. The stored session survives tab closure. A countdown stops accruing time at its target and waits for explicit completion.

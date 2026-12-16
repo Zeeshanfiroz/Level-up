@@ -43,6 +43,9 @@ export default async function WorkspaceLayout({
           <Link href="/workspace/calendar" className="font-medium text-primary">
             Calendar
           </Link>
+          <Link href="/workspace/focus" className="font-medium text-primary">
+            Focus timer
+          </Link>
           <Link href="/workspace/rewards" className="font-medium text-primary">
             Rewards and streaks
           </Link>

@@ -26,6 +26,7 @@ model User {
   achievements  EarnedAchievement[]
   recoveryDays  RecoveryDay[]
   personalRewards PersonalReward[]
+  focusSessions FocusSession[]
 
   @@map("user")
 }
@@ -108,6 +109,7 @@ model Task {
   completedAt     DateTime?
   guestId         String?      @db.VarChar(128)
   subtasks        Subtask[]
+  focusSessions   FocusSession[]
   goalId          String? @db.Uuid
   goal            Goal? @relation(fields:[goalId,userId], references:[id,userId], onDelete:NoAction,onUpdate:NoAction)
   createdAt       DateTime     @default(now())
@@ -264,4 +266,26 @@ model PersonalReward {
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   @@index([userId,threshold])
   @@map("personal_reward")
+}
+
+model FocusSession {
+  id String @id @db.Uuid
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  taskId String? @db.Uuid
+  task Task? @relation(fields:[taskId],references:[id],onDelete:SetNull)
+  subject String @db.VarChar(80)
+  mode String
+  status String
+  targetMs Int?
+  breakMinutes Int
+  startedAt DateTime @db.Timestamptz(3)
+  runningSince DateTime? @db.Timestamptz(3)
+  elapsedMs Int @default(0)
+  endedAt DateTime? @db.Timestamptz(3)
+  note String @default("") @db.VarChar(500)
+  revision Int @default(1)
+  @@index([userId,endedAt,id])
+  @@index([taskId])
+  @@map("focus_session")
 }
