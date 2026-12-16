@@ -1,25 +1,33 @@
 # Roadmap
 
-P0 precedes P1. P2 requires explicit approval.
+Universal planning and tracking are the current P0 priority. The 2026-12-16 product update supersedes earlier placement-first assumptions. P0 precedes P1. P2 requires explicit approval.
 
-| Milestone | Acceptance criteria                                             | Status                                                                                                              |
-| --------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| M00       | Inspect repository, dependencies, CI and requirements           | Local checkout and remote inspected                                                                                 |
-| M01       | Landing, design tokens, guest workflow and browser checks       | Guest slice and manual theme controls implemented                                                                   |
-| M02       | Account lifecycle, recovery, ownership and migrations           | Private workspaces implemented. Live Google consent pending                                                         |
-| M03       | Persistent tasks, habits, recurrence and historical corrections | Implemented including task and routine links to goals                                                               |
-| M04       | Goals, calendar, milestones and conflict detection              | Implemented core planner. Reusable schedule templates and challenge enrollment pending                              |
-| M05       | Transactional reward ledger, streaks and concurrency tests      | Task and routine XP, streaks, quests and personal rewards verified in PR #8                                         |
-| M06       | Persistent timestamp timer, history and deduplication           | Timer, linked tasks, subject totals, breaks, notes and completion rewards implemented. Browser verification pending |
-| M07       | Bounded real-data analytics and dashboard                       | Pending                                                                                                             |
-| M08       | Editable 30-day challenge and trackers                          | Pending                                                                                                             |
-| M09       | Keyboard, responsive layout, contrast and theme checks          | Pending                                                                                                             |
-| M10       | Security, export/deletion and regressions                       | Pending                                                                                                             |
-| M11       | Reproducible staging build, recovery and approval               | Pending                                                                                                             |
-| M12       | Offline PWA, conflict and reconnect checks                      | Deferred                                                                                                            |
-| M13       | Notifications and background jobs                               | Deferred                                                                                                            |
-| M14       | Notes, coach and reviews                                        | Deferred                                                                                                            |
-| M15       | Protected admin, feedback and metrics                           | Deferred                                                                                                            |
-| M16       | Server-side entitlements                                        | Deferred                                                                                                            |
-| M17       | Independent performance and security review                     | Deferred                                                                                                            |
-| M18       | Release candidate and human approval                            | Deferred                                                                                                            |
+| Milestone | Acceptance criteria                                                 | Status                                                                                  |
+| --------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| M00       | Inspect repository, dependencies, CI and requirements               | Local checkout and remote inspected                                                     |
+| M01       | Landing, design tokens, guest workflow and browser checks           | Guest slice and manual theme controls implemented                                       |
+| M02       | Account lifecycle, recovery, ownership and migrations               | Private workspaces implemented. Live Google consent pending                             |
+| M03       | Persistent tasks, habits, recurrence and historical corrections     | Implemented including task and routine links to goals                                   |
+| M04       | Universal goals, editable roadmaps, availability and shared budgets | Core goals, calendar and milestones verified in PR #7. Universal extensions in progress |
+| M05       | Transactional reward ledger, streaks and concurrency tests          | Task and routine XP, streaks, quests and personal rewards verified in PR #8             |
+| M06       | Persistent timer, history and actual duration by goal               | Timer verified in PR #9. Goal attribution and reporting pending                         |
+| M07       | Bounded real-data analytics and dashboard                           | Pending                                                                                 |
+| M08       | Optional templates, editable challenges and trackers                | After universal planning and tracking pass end-to-end checks. Job-Ready is opt-in only  |
+| M09       | Keyboard, responsive layout, contrast and theme checks              | Pending                                                                                 |
+| M10       | Security, export/deletion and regressions                           | Pending                                                                                 |
+| M11       | Reproducible staging build, recovery and approval                   | Pending                                                                                 |
+| M12       | Offline PWA, conflict and reconnect checks                          | Deferred                                                                                |
+| M13       | Notifications and background jobs                                   | Deferred                                                                                |
+| M14       | Notes, coach and reviews                                            | Deferred                                                                                |
+| M15       | Protected admin, feedback and metrics                               | Deferred                                                                                |
+| M16       | Server-side entitlements                                            | Deferred                                                                                |
+| M17       | Independent performance and security review                         | Deferred                                                                                |
+| M18       | Release candidate and human approval                                | Deferred                                                                                |
+
+## Universal planning acceptance order
+
+1. Extend existing goals with optional deadlines, descriptions, lifecycle, priorities, configurable measures and historical records. Verify compatibility with pre-migration records.
+2. Account for every booking against shared local-day capacity. Add availability windows and acyclic task dependencies. Test ordinary bookings, concurrent changes, edits, time-zone transitions and over-budget warnings.
+3. Preview a feasible multi-goal roadmap, allow edits and regeneration, preserve edited work, track versions and require explicit approval. Verify stale-plan rejection and atomic application.
+4. Connect actual focus durations to goals and analytics. Verify the complete journey from custom goal through approved schedule, completed focus session and measured progress. Finish dashboard, accessibility, security, recovery and release checks in dependency order.
+5. Offer reusable schedules and optional challenge templates through explicit selection. Keep payment, community and additional infrastructure work outside the current scope.

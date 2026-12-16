@@ -4,6 +4,7 @@ const base = {
   id: z.uuid(),
   subject: z.string().trim().min(1).max(80),
   taskId: z.uuid().nullable(),
+  goalId: z.uuid().nullable().optional(),
   breakMinutes: z.number().int().min(0).max(60),
 };
 export const focusStart = z.discriminatedUnion("mode", [
@@ -37,6 +38,7 @@ export type ActiveTimer = {
   note: string;
   breakMinutes: number;
   task: { title: string } | null;
+  goal: { title: string } | null;
 };
 
 export function elapsedAt(

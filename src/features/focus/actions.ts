@@ -27,7 +27,11 @@ export async function saveFocus(input: unknown) {
           (await workspaceSettings()).timeZone,
         );
   revalidatePath("/workspace/focus");
-  if (result === "completed") revalidatePath("/workspace/rewards");
+  if (result === "completed") {
+    revalidatePath("/workspace/rewards");
+    revalidatePath("/workspace/goals", "layout");
+    revalidatePath("/workspace");
+  }
   switch (result) {
     case "busy":
       return {
@@ -41,7 +45,16 @@ export async function saveFocus(input: unknown) {
           "Your timer changed in another tab. Review the latest session.",
       };
     case "unavailable":
-      return { ok: false, message: "This task or session is unavailable." };
+      return {
+        ok: false,
+        message: "This goal, task or session is unavailable.",
+      };
+    case "goal-conflict":
+      return {
+        ok: false,
+        message:
+          "The task belongs to another goal. Select its goal or use automatic linking.",
+      };
     case "early":
       return {
         ok: false,

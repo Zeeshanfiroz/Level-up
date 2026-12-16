@@ -139,11 +139,13 @@ function TimerAlerts({ eventKey }: { eventKey: string | null }) {
 export function FocusTimer({
   active,
   tasks,
+  goals,
   serverTime,
   breakUntil,
 }: {
   active: ActiveTimer | null;
   tasks: { id: string; title: string }[];
+  goals: { id: string; title: string }[];
   serverTime: number;
   breakUntil: number;
 }) {
@@ -245,6 +247,9 @@ export function FocusTimer({
           <h2 className="text-xl font-semibold wrap-anywhere">
             {active.subject}
           </h2>
+          {active.goal && (
+            <p className="wrap-anywhere">Goal · {active.goal.title}</p>
+          )}
           {active.task && (
             <p className="wrap-anywhere">Task · {active.task.title}</p>
           )}
@@ -349,6 +354,7 @@ export function FocusTimer({
                 subject: data.get("subject"),
                 mode,
                 taskId: data.get("taskId") || null,
+                goalId: data.get("goalId") || null,
                 breakMinutes: Number(data.get("breakMinutes")),
                 ...(mode === "custom"
                   ? { minutes: Number(data.get("minutes")) }
@@ -377,6 +383,17 @@ export function FocusTimer({
                   {tasks.map((task) => (
                     <option key={task.id} value={task.id}>
                       {task.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="min-w-0">
+                Focus goal
+                <select className={field} name="goalId">
+                  <option value="">Use the task’s goal if available</option>
+                  {goals.map((goal) => (
+                    <option key={goal.id} value={goal.id}>
+                      {goal.title}
                     </option>
                   ))}
                 </select>

@@ -6,10 +6,8 @@ import { requireUser, workspaceSettings } from "@/server/session";
 
 export default async function FocusPage() {
   const user = await requireUser();
-  const [settings, { active, history, tasks, subjects }] = await Promise.all([
-    workspaceSettings(),
-    readFocus(getDatabase(), user.id),
-  ]);
+  const [settings, { active, history, tasks, subjects, goals }] =
+    await Promise.all([workspaceSettings(), readFocus(getDatabase(), user.id)]);
   const last = history[0];
   const breakUntil =
     last?.endedAt && last.status === "completed"
@@ -26,6 +24,7 @@ export default async function FocusPage() {
       <FocusTimer
         active={active}
         tasks={tasks}
+        goals={goals}
         serverTime={new Date().getTime()}
         breakUntil={breakUntil}
       />
@@ -74,6 +73,7 @@ export default async function FocusPage() {
                     {item.endedAt && dateFormat.format(item.endedAt)} ·{" "}
                     {item.mode}
                     {item.task && " · " + item.task.title}
+                    {item.goal && " · " + item.goal.title}
                   </p>
                   {item.note && (
                     <p className="whitespace-pre-wrap">{item.note}</p>

@@ -188,7 +188,14 @@ model Goal {
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
   title String @db.VarChar(120)
   start DateTime @db.Date
-  deadline DateTime @db.Date
+  deadline DateTime? @db.Date
+  description String @default("") @db.VarChar(2000)
+  priority TaskPriority @default(normal)
+  state String @default("active")
+  revision Int @default(1)
+  versions GoalVersion[]
+  measures GoalMeasure[]
+  focusSessions FocusSession[]
   dailyMinutes Int?
   weeklyMinutes Int?
   milestones Milestone[]
@@ -274,6 +281,8 @@ model FocusSession {
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
   taskId String? @db.Uuid
   task Task? @relation(fields:[taskId],references:[id],onDelete:SetNull)
+  goalId String? @db.Uuid
+  goal Goal? @relation(fields:[goalId,userId],references:[id,userId],onDelete:NoAction,onUpdate:NoAction)
   subject String @db.VarChar(80)
   mode String
   status String
@@ -287,5 +296,40 @@ model FocusSession {
   revision Int @default(1)
   @@index([userId,endedAt,id])
   @@index([taskId])
+  @@index([userId,goalId,endedAt])
   @@map("focus_session")
+}
+
+model GoalVersion {
+  goalId String @db.Uuid
+  goal Goal @relation(fields:[goalId],references:[id],onDelete:Cascade)
+  revision Int
+  snapshot Json
+  recordedAt DateTime @default(now()) @db.Timestamptz(3)
+  @@id([goalId,revision])
+  @@map("goal_version")
+}
+
+model GoalMeasure {
+  id String @id @db.Uuid
+  goalId String @db.Uuid
+  goal Goal @relation(fields:[goalId],references:[id],onDelete:Cascade)
+  name String @db.VarChar(80)
+  unit String @db.VarChar(32)
+  target Float
+  entries MeasureEntry[]
+  @@index([goalId])
+  @@map("goal_measure")
+}
+
+model MeasureEntry {
+  id String @id @db.Uuid
+  measureId String @db.Uuid
+  measure GoalMeasure @relation(fields:[measureId],references:[id],onDelete:Cascade)
+  day DateTime @db.Date
+  value Float
+  target Float
+  recordedAt DateTime @default(now()) @db.Timestamptz(3)
+  @@index([measureId,day,recordedAt])
+  @@map("measure_entry")
 }

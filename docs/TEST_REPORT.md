@@ -65,3 +65,11 @@ With personal rewards included, `prisma migrate deploy` found all eight migratio
 The ninth migration applied to the local Docker database `levelup_test`. `vitest run tests/unit/focus.test.ts tests/integration/focus.test.ts` passed three tests for duration bounds, invalid inputs, pause and resume, conflicting requests, task ownership, cancellation, midnight, subject totals and duplicate completion. The first type check found unsafe optional fields in page totals and note updates.
 
 After preserving the stored note when the caller omits it and handling missing aggregates, `tsc --noEmit` and the three targeted Vitest cases passed again. `npm run lint` passed. The Playwright cases exercise multi-tab synchronization, refresh, a temporary disconnect, cancellation and scheduled breaks.
+
+[PR #9 verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/49734606792) passed 24 unit tests, 9 database integration tests and 30 desktop/mobile browser cases. The production build passed and npm reported zero vulnerabilities.
+
+## Universal goals
+
+Before applying migration ten on `levelup_test`, a synthetic account received a goal with the previous required deadline. `prisma migrate deploy` succeeded. The original deadline, active state, normal priority, revision one and initial snapshot were verified before removing the synthetic account.
+
+`vitest run tests/integration/universal-goals.test.ts tests/integration/planning.test.ts tests/integration/focus.test.ts` passed all three cases. Checks include cross-owner isolation, retained historical targets, stale revisions, multiple goals on a shared budget, explicit workload override, blocking conflicts even with an override, and focus attribution after task relinking. `tsc --noEmit` and `npm run lint` passed.

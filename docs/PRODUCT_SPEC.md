@@ -1,10 +1,19 @@
 # LevelUp product specification
 
-The user supplied the complete 31-section specification on 2026-12-10. See [full product requirements](PRODUCT_REQUIREMENTS.txt) for the authoritative scope.
+The universal planning requirements below reflect the product owner's update on 2026-12-16. They take precedence over earlier placement-specific assumptions in the [original 31-section requirements](PRODUCT_REQUIREMENTS.txt). The remaining requirements and release gates still apply.
 
-LevelUp is a Personal Growth OS: turn goals into daily missions. Plan, execute, measure, reflect, adapt and repeat. Initial audience: students, placement aspirants, developers and examination candidates.
+LevelUp helps people turn goals into daily missions. A person can work towards several outcomes at once, including open-ended goals. New accounts begin with their own choices. Choosing the 30-Day Job-Ready Challenge explicitly adds an optional template. A general workspace starts without a study schedule, profession, personal routine or placement targets.
 
-P0 requires a landing page, authentication and onboarding, task and habit engine, recurrence, goals, calendar, focus timer, transactional XP, streaks, analytics, editable placement challenge, persistent account data, responsive UI, export/deletion, tests, security review and deployment configuration.
+## Universal Dynamic Goal Management
+
+- A goal has a title, description, start date, optional deadline, priority and lifecycle. Users can draft, activate, pause, resume, complete, cancel, archive or reopen their goals. Only active goals within their date range participate in new suggestions. Preserve existing goals, links, milestones, deadlines and completion history through migrations.
+- Support measurable outcomes with user-defined units and targets, dated observations, milestone progress, task completion and actual focus time. Show what each measure counts. Retain history when a target changes. Completion remains a deliberate user choice.
+- Use the user's local time zone, available windows, shared daily capacity, existing calendar commitments, estimated work, prerequisites and optional per-goal targets. Several goals draw from one time budget. Reject circular task dependencies. Explain blocked or unscheduled work. Warn on an ordinary booking that exceeds available time even if no other block overlaps. Allow a deliberate manual override of a workload warning while preventing double bookings.
+- Generate a suggested roadmap and editable schedule preview. Users can revise the sequence, dates, times and content, omit work or regenerate. Keep user edits and existing commitments. Use observed durations when adapting estimates. Show the proposed impact before adding anything to the calendar.
+- Require explicit approval by default for every adaptive replan. Recheck ownership, capacity, dependencies and conflicts at acceptance. Stale or conflicting plans must leave the calendar intact. Version previews, approvals and changes so earlier decisions and actual results can be reviewed.
+- A persistent timer supports task and goal attribution. Record actual active time once, excluding pauses, breaks and cancellations. Show planned versus recorded work by goal and period. Preserve past attribution after task relinking. Validate the complete experience with concurrent, cross-account, time-zone, historical and browser tests.
+
+P0 also includes landing, authentication, onboarding, tasks and habits, recurrence, calendar, transactional XP and streaks, a real-data dashboard, responsive UI, export and deletion, testing, security review and deployment configuration. Reusable schedules and optional challenges build on the universal planner. The Job-Ready Challenge is an opt-in example with editable milestones, trackers and times. Universal planning and tracking must work end to end before extending templates or adding unrelated features.
 
 P1 adds offline synchronization, notifications, journal, coaching, weekly reviews, support, admin, analytics and entitlements. P2 requires explicit product review and approval. No paid services or public deployment without approval.
 

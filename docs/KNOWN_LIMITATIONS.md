@@ -1,8 +1,10 @@
 # Known limitations
 
-- Product requirements are supplied; P0 implementation is incomplete.
+- The universal planner is in development. Availability-aware suggestions, dependency checks and approval history require end-to-end verification. The Job-Ready Challenge is an optional template.
 - A real Google consent and callback check requires the installation's OAuth web client and a test account. The automated provider hand-off uses a synthetic client. Google handles identity recovery.
-- GitHub Actions can be validated locally, but a hosted run requires an authorized push.
+- Hosted CI runs on pull requests and main. The focus suite passed on desktop and mobile Chromium. Tablet, independent accessibility review and production-like load checks remain open.
+- Timer alerts need an open tab and browser support. Sleep, permission settings and background throttling can suppress alerts. Completed focus sessions from before goal attribution remain unassigned because historical task links cannot be reconstructed reliably.
+- Goal detail shows the latest 20 goal versions and 10 readings per metric. The database retains older observations. An opening snapshot records the migration date for an existing goal.
 - Windows installations may require UAC approval, Docker first-run setup, or a restart. Actual outcomes will be recorded in SETUP_REPORT.md.
 - The workspace is under OneDrive. Sync and Windows filesystem overhead may affect dependency installation and build performance.
 - The standalone Codex CLI and desktop-bundled runtime have different versions. Existing CLI doctor warnings include sandbox provisioning and background-server state.
