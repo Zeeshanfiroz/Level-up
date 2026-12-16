@@ -85,5 +85,6 @@ export async function saveRecord(form: FormData) {
     return { ok: false, message: "Could not save the entry. Try again." };
   }
   revalidatePath("/workspace/routines");
+  revalidatePath("/workspace/rewards");
   return { ok: true, message: "Entry saved." };
 }
