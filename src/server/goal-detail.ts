@@ -8,13 +8,30 @@ export async function readGoalDetail(
   search: string,
   after: string | undefined,
 ) {
-  const goal = await db.goal.findUnique({ where: { id, userId } });
+  const goal = await db.goal.findUnique({
+    where: { id, userId },
+    include: {
+      measures: {
+        orderBy: { id: "asc" },
+        take: 20,
+        include: {
+          entries: {
+            take: 10,
+            orderBy: [{ day: "desc" }, { recordedAt: "desc" }, { id: "desc" }],
+          },
+        },
+      },
+      versions: { orderBy: { revision: "desc" }, take: 20 },
+      _count: { select: { tasks: true } },
+    },
+  });
   if (!goal) return null;
   const term = search.replace(/[\\%_]/g, "\\$&");
-  const [milestones, tasks, routines] = await Promise.all([
+  const [milestones, tasks, routines, completedTasks] = await Promise.all([
     db.milestone.findMany({
-      where: { goalId: id, ...(after && { id: { gt: after } }) },
-      orderBy: { id: "asc" },
+      where: { goalId: id },
+      ...(after && { cursor: { id: after }, skip: 1 }),
+      orderBy: [{ due: "asc" }, { id: "asc" }],
       take: 51,
     }),
     db.task.findMany({
@@ -42,9 +59,13 @@ export async function readGoalDetail(
         routine: { select: { goalId: true } },
       },
     }),
+    db.task.count({
+      where: { userId, goalId: id, completedAt: { not: null } },
+    }),
   ]);
   return {
     goal,
+    completedTasks,
     milestones: milestones.slice(0, 50),
     moreMilestones: milestones.length > 50,
     links: [

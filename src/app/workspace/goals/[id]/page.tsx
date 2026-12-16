@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { requireUser } from "@/server/session";
+import { requireUser, workspaceSettings } from "@/server/session";
+import { localDay } from "@/features/routines/schedule";
+import { goalTime } from "@/server/goal-measures";
+import { GoalProgress } from "@/features/planning/goal-progress";
 import { getDatabase } from "@/server/db";
 import { readGoalDetail } from "@/server/goal-detail";
 import { GoalFields } from "@/features/planning/goal-fields";
@@ -29,6 +32,9 @@ export default async function GoalPage({
     z.uuid().safeParse(p.after).data,
   );
   if (!data) notFound();
+  const { timeZone } = await workspaceSettings();
+  const today = localDay(new Date(), timeZone);
+  const time = await goalTime(getDatabase(), user.id, id, today, timeZone);
   const { goal, milestones, links } = data,
     last = milestones.at(-1),
     path = "/workspace/goals/" + id;
@@ -40,10 +46,14 @@ export default async function GoalPage({
       <h1 className="text-3xl font-semibold wrap-anywhere">{goal.title}</h1>
       <p>
         {goal.start.toISOString().slice(0, 10)} –{" "}
-        {goal.deadline.toISOString().slice(0, 10)}
+        {goal.deadline?.toISOString().slice(0, 10) ?? "Open-ended"} ·{" "}
+        {goal.state} · {goal.priority} priority
         {goal.dailyMinutes && " · " + goal.dailyMinutes + " min/day"}
         {goal.weeklyMinutes && " · " + goal.weeklyMinutes + " min/week"}
       </p>
+      {goal.description && (
+        <p className="whitespace-pre-wrap wrap-anywhere">{goal.description}</p>
+      )}
       <details>
         <summary className="cursor-pointer font-semibold">Edit goal</summary>
         <PlanForm action="goal" id={id} button="Save goal">
@@ -59,6 +69,7 @@ export default async function GoalPage({
       >
         Plan time for this goal
       </Link>
+      <GoalProgress data={data} time={time} today={today} />
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Milestones</h2>
         <PlanForm action="milestone" button="Add milestone">
@@ -75,7 +86,7 @@ export default async function GoalPage({
               type="date"
               required
               min={goal.start.toISOString().slice(0, 10)}
-              max={goal.deadline.toISOString().slice(0, 10)}
+              max={goal.deadline?.toISOString().slice(0, 10)}
             />
           </label>
         </PlanForm>
@@ -97,6 +108,34 @@ export default async function GoalPage({
                   value={String(!m.completed)}
                 />
               </PlanForm>
+              <details>
+                <summary className="cursor-pointer text-primary">
+                  Edit milestone
+                </summary>
+                <PlanForm action="milestone" id={m.id} button="Save milestone">
+                  <input type="hidden" name="goalId" value={id} />
+                  <label>
+                    Revised title
+                    <input
+                      className={field}
+                      name="title"
+                      maxLength={120}
+                      defaultValue={m.title}
+                      required
+                    />
+                  </label>
+                  <label>
+                    Revised due date
+                    <input
+                      className={field}
+                      name="due"
+                      type="date"
+                      required
+                      defaultValue={m.due.toISOString().slice(0, 10)}
+                    />
+                  </label>
+                </PlanForm>
+              </details>
             </li>
           ))}
         </ul>

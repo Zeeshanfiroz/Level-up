@@ -47,6 +47,12 @@ export function PlanForm({
     >
       <fieldset disabled={pending} className="space-y-3">
         {children}
+        {action === "block" && message.startsWith("Workload warning.") && (
+          <label className="flex items-center gap-2">
+            <input type="checkbox" name="allowOverBudget" value="yes" />
+            Schedule above my daily budget
+          </label>
+        )}
         <Button type="submit" variant="outline" size="sm">
           {button}
         </Button>

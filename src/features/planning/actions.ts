@@ -13,6 +13,8 @@ import {
   deleteBlock,
 } from "@/server/planning";
 import { goalInput, milestoneInput, blockInput } from "./model";
+import { measureCommand, saveMeasure } from "@/server/goal-measures";
+import { localDay } from "@/features/routines/schedule";
 
 export async function changePlan(form: FormData) {
   const user = await requireUser(),
@@ -30,12 +32,44 @@ export async function changePlan(form: FormData) {
         id: id.data,
         title: value("title"),
         start: value("start"),
-        deadline: value("deadline"),
+        deadline: value("deadline") || null,
+        description: value("description") ?? "",
+        priority: value("priority") ?? "normal",
+        state: value("state") ?? "active",
+        ...(value("revision") && { revision: number("revision") }),
         dailyMinutes: number("dailyMinutes"),
         weeklyMinutes: number("weeklyMinutes"),
       });
       ok = parsed.success && (await saveGoal(db, user.id, parsed.data));
-      message = "Choose a date range that includes all milestones.";
+      message =
+        "Check the goal dates and milestones. If the goal changed, refresh and try again.";
+    } else if (action === "measure" || action === "observe") {
+      const parsed = measureCommand.safeParse({
+        action,
+        id: id.data,
+        target: number("target"),
+        ...(action === "measure"
+          ? {
+              goalId: value("goalId"),
+              name: value("name"),
+              unit: value("unit"),
+            }
+          : {
+              measureId: value("measureId"),
+              value: number("value"),
+              day: value("day"),
+            }),
+      });
+      ok =
+        parsed.success &&
+        (await saveMeasure(
+          db,
+          user.id,
+          parsed.data,
+          localDay(new Date(), (await workspaceSettings()).timeZone),
+        ));
+      message =
+        "Check the metric, target and date. Each goal can have up to 20 metrics.";
     } else if (action === "milestone") {
       const parsed = milestoneInput.safeParse({
         id: id.data,
@@ -74,6 +108,7 @@ export async function changePlan(form: FormData) {
         start: value("start"),
         end: value("end"),
         revision: number("revision"),
+        allowOverBudget: value("allowOverBudget") === "yes",
       });
       if (parsed.success) {
         const conflict = await saveBlock(

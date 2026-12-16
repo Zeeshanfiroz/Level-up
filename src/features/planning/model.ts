@@ -1,17 +1,29 @@
 import { z } from "zod";
 import { civilDate } from "@/features/routines/schedule";
 const name = z.string().trim().min(1).max(120);
+export const goalStates = [
+  "draft",
+  "active",
+  "paused",
+  "completed",
+  "cancelled",
+  "archived",
+] as const;
 export const goalInput = z
   .strictObject({
     id: z.uuid(),
     title: name,
     start: civilDate,
-    deadline: civilDate,
+    deadline: civilDate.nullable().optional(),
+    description: z.string().trim().max(2000).optional(),
+    priority: z.enum(["low", "normal", "high"]).optional(),
+    state: z.enum(goalStates).optional(),
+    revision: z.number().int().positive().optional(),
     dailyMinutes: z.number().int().min(1).max(1440).nullable(),
     weeklyMinutes: z.number().int().min(1).max(10080).nullable(),
   })
   .refine(
-    (value) => value.start <= value.deadline,
+    (value) => !value.deadline || value.start <= value.deadline,
     "The deadline must be on or after the start.",
   );
 export const milestoneInput = z.strictObject({
@@ -32,6 +44,7 @@ export const blockInput = z
     end: wallTime,
     goalId: z.uuid().nullable(),
     revision: z.number().int().positive().nullable(),
+    allowOverBudget: z.boolean().optional(),
   })
   .refine(
     (input) =>

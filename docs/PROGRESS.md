@@ -83,3 +83,9 @@ Tasks and dated routine completions update a transactional XP ledger. The reward
 The private focus page supports a 25-minute Pomodoro, a custom countdown and a stopwatch. Users can link a task, track time by subject, pause, resume, record distractions, cancel or finish. Completion starts the selected break. The timer uses server timestamps and retained elapsed time. Other tabs refresh on changes. Visible pages also refresh every 30 seconds and after reconnecting. A stale update requires the user to review the current timer.
 
 The chime and browser notification controls are opt-in per tab. They require an open tab, supported APIs and browser permission for notifications. Background throttling, suspended tabs, muted audio and OS notification settings may delay or suppress alerts. The stored session survives tab closure. A countdown stops accruing time at its target and waits for explicit completion.
+
+[PR #9](https://github.com/Zeeshanfiroz/Level-up/pull/9) merged at `e820ede` after [hosted verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/49734606792).
+
+## Universal Dynamic Goal Management
+
+The product owner prioritized universal planning on 2026-12-16. The specification and roadmap now make Job-Ready an optional template. The first extension adds open-ended goals, lifecycle, descriptions, priority, dated measures, revision history and shared daily booking warnings. Focus sessions capture the goal at start. Progress compares completed active duration with planned time across seven local dates. Availability, task prerequisites, editable suggestions and plan approval history are the next dependency.

@@ -17,21 +17,41 @@ export async function saveGoal(
   userId: string,
   input: GoalInput,
 ) {
-  const { id, start, deadline, ...fields } = goalInput.parse(input);
-  const data = { ...fields, start: asDate(start), deadline: asDate(deadline) };
+  const {
+    id,
+    start,
+    deadline,
+    description,
+    state,
+    priority,
+    revision,
+    ...fields
+  } = goalInput.parse(input);
+  const data = {
+    ...fields,
+    start: asDate(start),
+    deadline: deadline ? asDate(deadline) : null,
+    ...(description !== undefined && { description }),
+    ...(state && { state }),
+    ...(priority && { priority }),
+  };
   return db.$transaction(async (tx) => {
     // Serializes date-range edits with milestone creation, including on a new goal.
     await tx.$queryRaw`SELECT id FROM "user" WHERE id=${userId} FOR UPDATE`;
     const existing = await tx.goal.findUnique({
       where: { id },
-      select: { userId: true },
+      select: { userId: true, revision: true },
     });
     if (existing && existing.userId !== userId) return false;
+    if (revision !== undefined && existing?.revision !== revision) return false;
     if (existing) {
       const outside = await tx.milestone.findFirst({
         where: {
           goalId: id,
-          OR: [{ due: { lt: data.start } }, { due: { gt: data.deadline } }],
+          OR: [
+            { due: { lt: data.start } },
+            ...(data.deadline ? [{ due: { gt: data.deadline } }] : []),
+          ],
         },
         select: { id: true },
       });
@@ -56,7 +76,7 @@ export async function addMilestone(
         id: goalId,
         userId,
         start: { lte: asDate(due) },
-        deadline: { gte: asDate(due) },
+        OR: [{ deadline: null }, { deadline: { gte: asDate(due) } }],
       },
       select: { id: true },
     });
@@ -258,6 +278,22 @@ export async function saveBlock(
         clock.format(overlap.end) +
         "."
       );
+    }
+    if (!data.allowOverBudget) {
+      const date = data.start.slice(0, 10);
+      const [usage] = await tx.$queryRaw<{ minutes: number; budget: number }[]>`
+        WITH bounds AS (
+          SELECT ${date}::date::timestamp AT TIME ZONE ${timeZone} AS lo,
+            (${date}::date + 1)::timestamp AT TIME ZONE ${timeZone} AS hi
+        )
+        SELECT COALESCE(sum(extract(epoch FROM least(b."end",hi)-greatest(b.start,lo)))/60,0)::float8 AS minutes,
+          COALESCE((SELECT "dailyMinutes" FROM user_settings WHERE "userId"=${userId}),60) AS budget
+        FROM time_block b CROSS JOIN bounds WHERE b."userId"=${userId} AND b.id<>${data.id}::uuid AND b.start<hi AND b."end">lo`;
+      if (!usage) throw new Error("Missing daily capacity");
+      const minutes =
+        usage.minutes + (times.end.getTime() - times.start.getTime()) / 60000;
+      if (minutes > usage.budget)
+        return `Workload warning. This would schedule ${Math.ceil(minutes)} minutes on ${date}, above your shared ${usage.budget}-minute budget.`;
     }
     const values = {
       title: data.title,

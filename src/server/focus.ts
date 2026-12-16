@@ -28,10 +28,20 @@ export async function startFocus(
       })
     )
       return "busy";
+    const task = input.taskId
+      ? await tx.task.findUnique({
+          where: { id: input.taskId, userId },
+          select: { goalId: true },
+        })
+      : null;
+    if (input.taskId && !task) return "unavailable";
+    if (input.goalId && task?.goalId && task.goalId !== input.goalId)
+      return "goal-conflict";
+    const goalId = input.goalId ?? task?.goalId ?? null;
     if (
-      input.taskId &&
-      !(await tx.task.findUnique({
-        where: { id: input.taskId, userId },
+      goalId &&
+      !(await tx.goal.findUnique({
+        where: { id: goalId, userId },
         select: { id: true },
       }))
     )
@@ -47,6 +57,7 @@ export async function startFocus(
         userId,
         mode: input.mode,
         taskId: input.taskId,
+        goalId,
         subject: input.subject,
         targetMs,
         breakMinutes: input.breakMinutes,
@@ -124,7 +135,7 @@ export async function updateFocus(
 }
 
 export async function readFocus(db: PrismaClient, userId: string) {
-  const [active, history, tasks, subjects] = await db.$transaction(
+  const [active, history, tasks, subjects, goals] = await db.$transaction(
     [
       db.focusSession.findFirst({
         where: { userId, endedAt: null },
@@ -139,6 +150,7 @@ export async function readFocus(db: PrismaClient, userId: string) {
           breakMinutes: true,
           note: true,
           task: { select: { title: true } },
+          goal: { select: { title: true } },
         },
       }),
       db.focusSession.findMany({
@@ -155,6 +167,7 @@ export async function readFocus(db: PrismaClient, userId: string) {
           note: true,
           breakMinutes: true,
           task: { select: { title: true } },
+          goal: { select: { title: true } },
         },
       }),
       db.task.findMany({
@@ -170,8 +183,14 @@ export async function readFocus(db: PrismaClient, userId: string) {
         orderBy: [{ _sum: { elapsedMs: "desc" } }, { subject: "asc" }],
         take: 20,
       }),
+      db.goal.findMany({
+        where: { userId, state: "active" },
+        select: { id: true, title: true },
+        orderBy: [{ deadline: "asc" }, { id: "asc" }],
+        take: 100,
+      }),
     ],
     { isolationLevel: "RepeatableRead" },
   );
-  return { active, history, tasks, subjects };
+  return { active, history, tasks, subjects, goals };
 }

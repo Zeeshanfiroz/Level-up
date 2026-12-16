@@ -37,7 +37,11 @@ export default async function GoalsPage({
                 {goal.title}
               </Link>
               <p className="text-sm text-muted">
-                Due {goal.deadline.toISOString().slice(0, 10)} ·{" "}
+                {goal.state} · {goal.priority} priority ·{" "}
+                {goal.deadline
+                  ? "Due " + goal.deadline.toISOString().slice(0, 10)
+                  : "Open-ended"}{" "}
+                ·{" "}
                 {goal.progress === null
                   ? "No milestones yet"
                   : goal.progress + "% of milestones completed"}{" "}

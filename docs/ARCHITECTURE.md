@@ -10,21 +10,21 @@ Prisma v7 was selected because Better Auth's Prisma adapter currently supports t
 
 ## Boundaries
 
-| Path              | Responsibility                                          |
-| ----------------- | ------------------------------------------------------- |
-| src/app           | Routing, layouts, pages, HTTP adapters                  |
-| src/components/ui | Reusable accessible UI primitives                       |
-| src/lib           | Shared pure utilities                                   |
-| src/server        | Server-only environment, authentication, database       |
-| src/features      | Future product modules, created when requirements exist |
-| prisma            | Schema and reviewed SQL migration history               |
-| tests/unit        | Component interaction and validation                    |
-| tests/integration | Real PostgreSQL constraints and transactions            |
-| tests/e2e         | Production-server browser and HTTP verification         |
+| Path              | Responsibility                                                      |
+| ----------------- | ------------------------------------------------------------------- |
+| src/app           | Routing, layouts, pages, HTTP adapters                              |
+| src/components/ui | Reusable accessible UI primitives                                   |
+| src/lib           | Shared pure utilities                                               |
+| src/server        | Server-only environment, authentication, database                   |
+| src/features      | Guest, account, task, routine, planning, reward and focus workflows |
+| prisma            | Schema and reviewed SQL migration history                           |
+| tests/unit        | Component interaction and validation                                |
+| tests/integration | Real PostgreSQL constraints and transactions                        |
+| tests/e2e         | Production-server browser and HTTP verification                     |
 
 ## Data and authentication
 
-The baseline schema contains User, Session, Account, and Verification for Better Auth. Unique identifiers, provider-account uniqueness, foreign keys, and cascade behavior protect consistency. Product entities and tenancy are pending.
+Better Auth owns User, Session, Account and Verification. A user is the owner boundary for settings, tasks, routines, goals, bookings, rewards and focus sessions. Server Actions validate the submitted fields and obtain the owner from the authenticated session. A subordinate record such as a milestone or metric inherits ownership through its goal. Composite foreign keys protect goal links across accounts.
 
 Database and auth clients initialize lazily, allowing builds without live database access. Server modules reject imports into client bundles. The pool is bounded to ten connections per application process.
 
@@ -34,10 +34,16 @@ The approved beta identity provider is Google. Better Auth manages OAuth state, 
 
 Docker Compose runs PostgreSQL 18 with loopback-only port publishing and a persistent volume. Credentials come from ignored .env. The local Next.js server also binds to loopback.
 
-GitHub Actions defines the same verification command with a disposable PostgreSQL service and Chromium. Hosted execution requires a future authorized push. Production hosting, TLS, CSP, distributed rate limiting, backups, and observability depend on approved deployment requirements.
+GitHub Actions runs the locked install, verification suite and audit on pull requests and main. Each job uses disposable PostgreSQL and Chromium. Production hosting, TLS, CSP, distributed rate limiting, backups and observability remain release gates.
 
 References are the official [Next.js installation guide](https://nextjs.org/docs/app/getting-started/installation), [Better Auth Prisma adapter guide](https://better-auth.com/docs/adapters/prisma), and [shadcn/ui Next.js guide](https://ui.shadcn.com/docs/installation/next).
 
 ## M01 guest preview
 
-src/features/guest contains pure task rules and the client workspace. The guest route stores validated records in browser local storage. There are no new database entities or dependencies. Account-owned workflows must remain server-authoritative.
+The guest route stores validated tasks in browser local storage. Signed-in users can copy those records as open tasks. An owner and guest ID identify each import and allow safe retries.
+
+## Planning and measurement
+
+Goal status and priority are independent of the optional deadline. A database trigger records a snapshot with every goal revision. Milestones, tasks and dated metric readings are separate records. Each reading stores its target at the time of entry. The calendar stores UTC instants and converts local dates using the account time zone. Booking writes lock the account, reject overlaps, and calculate total daily occupancy across goals before accepting a workload override.
+
+Routine schedules use effective dates. Database triggers tie task and routine XP to the underlying write. A correction appends an offset. Focus sessions use a partial unique index, server timestamps, row locks and revision checks. The task's goal or an explicitly chosen goal is captured when a session starts. Only completed active duration contributes to goal totals. The seven-day query clips calendar blocks at local midnight and assigns active time to the session's finish day.
