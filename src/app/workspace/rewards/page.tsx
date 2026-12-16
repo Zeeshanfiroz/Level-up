@@ -71,7 +71,10 @@ export default async function RewardsPage() {
           <ul>
             {rewards.achievements.map((item) => (
               <li key={item.key}>
-                First completion · {localDay(item.earnedAt, settings.timeZone)}
+                {item.key === "first_focus"
+                  ? "First focus session"
+                  : "First completion"}{" "}
+                · {localDay(item.earnedAt, settings.timeZone)}
               </li>
             ))}
           </ul>
@@ -93,7 +96,11 @@ export default async function RewardsPage() {
               >
                 <span>
                   {item.day.toISOString().slice(0, 10)} ·{" "}
-                  {item.source.startsWith("task/") ? "Task" : "Routine"}{" "}
+                  {item.source.startsWith("task/")
+                    ? "Task"
+                    : item.source.startsWith("focus/")
+                      ? "Focus"
+                      : "Routine"}{" "}
                   {item.points > 0 ? "completion" : "reversal"}
                 </span>
                 <strong>

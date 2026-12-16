@@ -57,3 +57,11 @@ Migration six applied on the isolated PostgreSQL database. `vitest run --project
 The ledger migration applied to the isolated PostgreSQL database. `vitest run tests/unit/levels.test.ts tests/integration/rewards.test.ts` passed the initial level and ledger tests, including simultaneous duplicate completions, reversal dates, corrected routine targets, recovery-day streaks, owner isolation and account cleanup. The initial production build succeeded and both desktop and mobile cases in `playwright test tests/e2e/rewards.spec.ts --workers=2` passed for earning 10 XP, undoing the task and retaining the achievement.
 
 With personal rewards included, `prisma migrate deploy` found all eight migrations applied to `levelup_test`. The two targeted Vitest cases passed again, covering duplicate creation and claims, insufficient XP, cross-account rejection, the Monday quest boundary and routine deletion. `npm run lint`, `tsc --noEmit` and `git diff --check` passed.
+
+[PR #8 verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/49733332576) passed 22 unit tests, 8 PostgreSQL integration tests and 26 desktop/mobile Playwright cases. The production build succeeded and the dependency audit reported zero vulnerabilities.
+
+## Focus timer
+
+The ninth migration applied to the local Docker database `levelup_test`. `vitest run tests/unit/focus.test.ts tests/integration/focus.test.ts` passed three tests for duration bounds, invalid inputs, pause and resume, conflicting requests, task ownership, cancellation, midnight, subject totals and duplicate completion. The first type check found unsafe optional fields in page totals and note updates.
+
+After preserving the stored note when the caller omits it and handling missing aggregates, `tsc --noEmit` and the three targeted Vitest cases passed again. `npm run lint` passed. The Playwright cases exercise multi-tab synchronization, refresh, a temporary disconnect, cancellation and scheduled breaks.
