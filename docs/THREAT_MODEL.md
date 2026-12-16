@@ -18,3 +18,7 @@ The guest browser, authenticated user, Google identity provider, Next.js server,
 | Data loss                                     | Reviewed migrations and persistent local volume                                                       | Backups, restoration tests, retention, and recovery objectives    |
 
 Production deployment requires human approval and completion of RELEASE_CHECKLIST.md.
+
+## Private reports
+
+Dashboard and report queries use a session-derived owner for every aggregate and relation. Only a fixed seven or thirty day period is selectable. Presentation excludes notes, OAuth data and other accounts. Analytics tests seed a second owner and check that tasks and subjects stay isolated. Repeatable-read protects consistency within each report. The separate rewards read may reflect a slightly different instant.
