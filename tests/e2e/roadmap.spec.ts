@@ -49,4 +49,13 @@ test("previews, revises and approves a custom goal, then measures a real focus s
   const tracking = page.getByText(/Last 7 days · .* focused/);
   await expect(tracking).toBeVisible();
   await expect(tracking).not.toContainText("00:00:00 focused");
+  await page.getByRole("link", { name: "Analytics" }).click();
+  await expect(
+    page.getByText("Garden planning", { exact: true }),
+  ).toBeVisible();
+  const result = page
+    .getByRole("listitem")
+    .filter({ has: page.getByRole("link", { name: "Build a garden" }) });
+  await expect(result).toContainText("focused");
+  await expect(result).not.toContainText("00:00:00 focused");
 });

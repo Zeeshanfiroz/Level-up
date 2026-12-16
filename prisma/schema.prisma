@@ -125,6 +125,8 @@ model Task {
   @@unique([id,userId])
   @@index([goalId, userId])
   @@index([userId, createdAt, id])
+  @@index([userId, dueDate])
+  @@index([userId, completedAt])
   @@map("task")
 }
 

@@ -157,6 +157,7 @@ export async function changeTasks(input: z.input<typeof mutation>) {
     return { ok: false, message: "Could not save this change. Try again." };
   }
   revalidatePath("/workspace/tasks");
+  revalidatePath("/workspace");
   if (command.action === "complete" || command.action === "delete")
     revalidatePath("/workspace/rewards");
   return { ok: true, message };

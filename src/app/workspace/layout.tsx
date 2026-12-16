@@ -52,6 +52,12 @@ export default async function WorkspaceLayout({
           <Link href="/workspace/rewards" className="font-medium text-primary">
             Rewards and streaks
           </Link>
+          <Link
+            href="/workspace/analytics"
+            className="font-medium text-primary"
+          >
+            Analytics
+          </Link>
         </nav>
         <form action={signOut}>
           <Button variant="outline" size="sm" type="submit">

@@ -95,3 +95,9 @@ The product owner prioritized universal planning on 2026-12-16. The specificatio
 ## Editable suggestions and explicit approval
 
 The roadmap builds a seven-day preview from weekly availability, open work, prerequisites, time estimates and shared capacity. Users can edit or omit steps, save drafts, regenerate while keeping edits and review previous versions. Only an accepted version adds blocks to the calendar. Existing bookings stay in place. The next gate verifies a new goal through an approved schedule and measured focus time.
+
+[PR #11](https://github.com/Zeeshanfiroz/Level-up/pull/11) merged at `28eda9c` after [hosted verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/49738301097).
+
+## Dashboard and personal analytics
+
+Overview combines the day's ready work, schedule, recent achievements, active goals, XP, streaks, pending routine missions and weekly activity. Quick add creates a task due today. The seven and thirty day reports compare calendar time to recorded focus by date and goal. They include a subject breakdown, current milestone counts, completion, consistency, XP, recovery days, personal records and a seven-day review. The next gate extends the roadmap journey through the report on mobile and desktop. The optional template follows that gate.

@@ -79,3 +79,9 @@ Before applying migration ten on `levelup_test`, a synthetic account received a 
 ## Roadmap previews
 
 Migration eleven applied to the isolated PostgreSQL database. `npm run typecheck`, `npm run lint` and the focused Vitest suites for the roadmap, task engine, original calendar and universal goals passed. Tests cover scheduling across two goals, cycle rejection, prerequisite enforcement, manual edits, omissions, stale plans, competing approval requests, single application and historical version retention.
+
+[PR #11 verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/49738301097) passed the production build, 25 unit tests, 11 PostgreSQL integration tests, 34 browser cases and the audit with zero reported vulnerabilities. Both browser profiles took an open-ended goal through a revised proposal, approval, calendar booking, stopwatch and goal detail.
+
+## Dashboard and analytics
+
+`prisma migrate deploy` applied migration twelve on the isolated PostgreSQL database. `npm run typecheck`, `tsc --noEmit`, `npm run lint` and `vitest run tests/unit/analytics.test.ts tests/integration/analytics.test.ts` passed. The two tests verify weighted denominators, zero versus missing history, a 25-hour day in New York, midnight clipping, completed and cancelled focus, routine skips and cancellations, account isolation and agreement across the workspace, goal detail and analytics.
