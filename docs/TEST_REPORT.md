@@ -73,3 +73,9 @@ After preserving the stored note when the caller omits it and handling missing a
 Before applying migration ten on `levelup_test`, a synthetic account received a goal with the previous required deadline. `prisma migrate deploy` succeeded. The original deadline, active state, normal priority, revision one and initial snapshot were verified before removing the synthetic account.
 
 `vitest run tests/integration/universal-goals.test.ts tests/integration/planning.test.ts tests/integration/focus.test.ts` passed all three cases. Checks include cross-owner isolation, retained historical targets, stale revisions, multiple goals on a shared budget, explicit workload override, blocking conflicts even with an override, and focus attribution after task relinking. `tsc --noEmit` and `npm run lint` passed.
+
+[PR #10 verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/49736466308) passed the production build, 24 unit tests, 10 PostgreSQL integration tests, 32 browser cases and the audit with zero reported vulnerabilities.
+
+## Roadmap previews
+
+Migration eleven applied to the isolated PostgreSQL database. `npm run typecheck`, `npm run lint` and the focused Vitest suites for the roadmap, task engine, original calendar and universal goals passed. Tests cover scheduling across two goals, cycle rejection, prerequisite enforcement, manual edits, omissions, stale plans, competing approval requests, single application and historical version retention.

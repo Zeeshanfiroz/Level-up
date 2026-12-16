@@ -1,6 +1,6 @@
 # Known limitations
 
-- The universal planner is in development. Availability-aware suggestions, dependency checks and approval history require end-to-end verification. The Job-Ready Challenge is an optional template.
+- A preview covers seven days and up to 100 steps. It checks up to 50 active goals, 100 open linked tasks, 50 prerequisites per task, and 500 calendar intervals. Larger inputs require narrowing the active plan. The history view shows the latest 12 versions. The planner leaves work unscheduled when a continuous slot cannot fit. Job-Ready is scoped as an optional template.
 - A real Google consent and callback check requires the installation's OAuth web client and a test account. The automated provider hand-off uses a synthetic client. Google handles identity recovery.
 - Hosted CI runs on pull requests and main. The focus suite passed on desktop and mobile Chromium. Tablet, independent accessibility review and production-like load checks remain open.
 - Timer alerts need an open tab and browser support. Sleep, permission settings and background throttling can suppress alerts. Completed focus sessions from before goal attribution remain unassigned because historical task links cannot be reconstructed reliably.
