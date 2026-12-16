@@ -124,10 +124,29 @@ export async function changeTasks(input: z.input<typeof mutation>) {
         await deleteTask(db, user.id, command.id);
         message = "Task deleted.";
         break;
-      case "complete":
-        await setTaskCompletion(db, user.id, command.id, command.complete);
+      case "complete": {
+        const changed = await setTaskCompletion(
+          db,
+          user.id,
+          command.id,
+          command.complete,
+        );
+        if (
+          command.complete &&
+          !changed.count &&
+          (await db.task.findFirst({
+            where: { id: command.id, userId: user.id, completedAt: null },
+            select: { id: true },
+          }))
+        ) {
+          return {
+            ok: false,
+            message: "Complete the prerequisite tasks first.",
+          };
+        }
         message = command.complete ? "Task completed." : "Task reopened.";
         break;
+      }
       case "import": {
         const count = await importGuestTasks(db, user.id, command.tasks);
         message = count === 1 ? "Imported 1 task." : `Imported ${count} tasks.`;

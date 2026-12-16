@@ -125,7 +125,14 @@ export async function setTaskCompletion(
   complete: boolean,
 ) {
   return db.task.updateMany({
-    where: { id, userId, completedAt: complete ? null : { not: null } },
+    where: {
+      id,
+      userId,
+      completedAt: complete ? null : { not: null },
+      ...(complete && {
+        dependencies: { none: { prerequisite: { completedAt: null } } },
+      }),
+    },
     data: { completedAt: complete ? new Date() : null },
   });
 }

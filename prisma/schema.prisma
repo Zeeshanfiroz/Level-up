@@ -27,6 +27,7 @@ model User {
   recoveryDays  RecoveryDay[]
   personalRewards PersonalReward[]
   focusSessions FocusSession[]
+  planVersions PlanVersion[]
 
   @@map("user")
 }
@@ -85,6 +86,8 @@ model UserSettings {
   timeZone     String   @default("UTC")
   dailyMinutes Int      @default(60)
   theme        String   @default("system")
+  availability Json @default("[]")
+  availabilityRevision Int @default(0)
   updatedAt    DateTime @updatedAt
 
   @@map("user_settings")
@@ -110,12 +113,16 @@ model Task {
   guestId         String?      @db.VarChar(128)
   subtasks        Subtask[]
   focusSessions   FocusSession[]
+  dependencies TaskDependency[] @relation("dependent")
+  dependents TaskDependency[] @relation("prerequisite")
+  blocks TimeBlock[]
   goalId          String? @db.Uuid
   goal            Goal? @relation(fields:[goalId,userId], references:[id,userId], onDelete:NoAction,onUpdate:NoAction)
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt
 
   @@unique([userId, guestId])
+  @@unique([id,userId])
   @@index([goalId, userId])
   @@index([userId, createdAt, id])
   @@map("task")
@@ -228,6 +235,9 @@ model TimeBlock {
   start DateTime @db.Timestamptz(3)
   end DateTime @db.Timestamptz(3)
   revision Int @default(1)
+  taskId String? @db.Uuid
+  task Task? @relation(fields:[taskId],references:[id],onDelete:SetNull)
+  @@index([taskId])
   @@index([userId,start])
   @@index([goalId,userId])
   @@map("time_block")
@@ -332,4 +342,28 @@ model MeasureEntry {
   recordedAt DateTime @default(now()) @db.Timestamptz(3)
   @@index([measureId,day,recordedAt])
   @@map("measure_entry")
+}
+
+model TaskDependency {
+  userId String
+  taskId String @db.Uuid
+  prerequisiteId String @db.Uuid
+  task Task @relation("dependent",fields:[taskId,userId],references:[id,userId],onDelete:Cascade,onUpdate:NoAction)
+  prerequisite Task @relation("prerequisite",fields:[prerequisiteId,userId],references:[id,userId],onDelete:Cascade,onUpdate:NoAction)
+  @@id([taskId,prerequisiteId])
+  @@index([prerequisiteId,userId])
+  @@map("task_dependency")
+}
+
+model PlanVersion {
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  version Int
+  status String
+  start DateTime @db.Date
+  items Json
+  contextHash String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  @@id([userId,version])
+  @@map("plan_version")
 }

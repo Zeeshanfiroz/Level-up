@@ -89,3 +89,9 @@ The chime and browser notification controls are opt-in per tab. They require an 
 ## Universal Dynamic Goal Management
 
 The product owner prioritized universal planning on 2026-12-16. The specification and roadmap now make Job-Ready an optional template. The first extension adds open-ended goals, lifecycle, descriptions, priority, dated measures, revision history and shared daily booking warnings. Focus sessions capture the goal at start. Progress compares completed active duration with planned time across seven local dates. Availability, task prerequisites, editable suggestions and plan approval history are the next dependency.
+
+[PR #10](https://github.com/Zeeshanfiroz/Level-up/pull/10) merged at `e9af9f3` after [hosted verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/49736466308).
+
+## Editable suggestions and explicit approval
+
+The roadmap builds a seven-day preview from weekly availability, open work, prerequisites, time estimates and shared capacity. Users can edit or omit steps, save drafts, regenerate while keeping edits and review previous versions. Only an accepted version adds blocks to the calendar. Existing bookings stay in place. The next gate verifies a new goal through an approved schedule and measured focus time.

@@ -9,6 +9,7 @@ import {
   type GoalInput,
 } from "@/features/planning/model";
 import { shiftDate } from "@/features/routines/schedule";
+import { windows, withinAvailability } from "@/features/roadmap/model";
 import type { z } from "zod";
 
 const asDate = (day: string) => new Date(day + "T00:00:00Z");
@@ -208,6 +209,13 @@ export async function saveBlock(
         : data.revision !== null
     )
       return "This block changed. Refresh and try again.";
+    const preferences = await tx.userSettings.findUnique({
+      where: { userId },
+      select: { availability: true, dailyMinutes: true },
+    });
+    const available = windows.parse(preferences?.availability ?? []);
+    const date = data.start.slice(0, 10);
+    const budget = preferences?.dailyMinutes ?? 60;
     const overlap = await tx.timeBlock.findFirst({
       where: {
         userId,
@@ -224,7 +232,6 @@ export async function saveBlock(
         hour: "2-digit",
         minute: "2-digit",
       });
-      const date = data.start.slice(0, 10);
       const [range] = await tx.$queryRaw<
         { start: Date; end: Date }[]
       >`SELECT ${date}::date::timestamp AT TIME ZONE ${timeZone} AS start, (${date}::date + 1)::timestamp AT TIME ZONE ${timeZone} AS end`;
@@ -240,13 +247,6 @@ export async function saveBlock(
         orderBy: { start: "asc" },
         take: 251,
       });
-      const budget =
-        (
-          await tx.userSettings.findUnique({
-            where: { userId },
-            select: { dailyMinutes: true },
-          })
-        )?.dailyMinutes ?? 60;
       const duration = times.end.getTime() - times.start.getTime();
       const booked = blocks.reduce(
         (sum, block) =>
@@ -263,7 +263,15 @@ export async function saveBlock(
       if (
         blocks.length <= 250 &&
         booked + duration <= budget * 60000 &&
-        candidate + duration <= range.end.getTime()
+        candidate + duration <= range.end.getTime() &&
+        (!available.length ||
+          (candidate + duration < range.end.getTime() &&
+            withinAvailability(
+              available,
+              date,
+              clock.format(candidate),
+              clock.format(candidate + duration),
+            )))
       ) {
         return (
           "Time conflict. An available slot within your daily budget is " +
@@ -280,20 +288,32 @@ export async function saveBlock(
       );
     }
     if (!data.allowOverBudget) {
-      const date = data.start.slice(0, 10);
-      const [usage] = await tx.$queryRaw<{ minutes: number; budget: number }[]>`
+      const [usage] = await tx.$queryRaw<{ minutes: number }[]>`
         WITH bounds AS (
           SELECT ${date}::date::timestamp AT TIME ZONE ${timeZone} AS lo,
             (${date}::date + 1)::timestamp AT TIME ZONE ${timeZone} AS hi
         )
-        SELECT COALESCE(sum(extract(epoch FROM least(b."end",hi)-greatest(b.start,lo)))/60,0)::float8 AS minutes,
-          COALESCE((SELECT "dailyMinutes" FROM user_settings WHERE "userId"=${userId}),60) AS budget
+        SELECT COALESCE(sum(extract(epoch FROM least(b."end",hi)-greatest(b.start,lo)))/60,0)::float8 AS minutes
         FROM time_block b CROSS JOIN bounds WHERE b."userId"=${userId} AND b.id<>${data.id}::uuid AND b.start<hi AND b."end">lo`;
       if (!usage) throw new Error("Missing daily capacity");
       const minutes =
         usage.minutes + (times.end.getTime() - times.start.getTime()) / 60000;
-      if (minutes > usage.budget)
-        return `Workload warning. This would schedule ${Math.ceil(minutes)} minutes on ${date}, above your shared ${usage.budget}-minute budget.`;
+      const warnings = [];
+      if (minutes > budget)
+        warnings.push(
+          `This would schedule ${Math.ceil(minutes)} minutes on ${date}, above your shared ${budget}-minute budget.`,
+        );
+      if (
+        available.length &&
+        !withinAvailability(
+          available,
+          date,
+          data.start.slice(-5),
+          data.end.slice(-5),
+        )
+      )
+        warnings.push("This is outside your availability.");
+      if (warnings.length) return "Workload warning. " + warnings.join(" ");
     }
     const values = {
       title: data.title,
