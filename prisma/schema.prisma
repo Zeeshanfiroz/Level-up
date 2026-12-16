@@ -22,6 +22,10 @@ model User {
   routines      Routine[]
   goals         Goal[]
   timeBlocks    TimeBlock[]
+  rewards       RewardEntry[]
+  achievements  EarnedAchievement[]
+  recoveryDays  RecoveryDay[]
+  personalRewards PersonalReward[]
 
   @@map("user")
 }
@@ -218,4 +222,46 @@ model TimeBlock {
   @@index([userId,start])
   @@index([goalId,userId])
   @@map("time_block")
+}
+
+model RewardEntry {
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  source String
+  sequence Int
+  day DateTime @db.Date
+  points Int
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  @@id([userId,source,sequence])
+  @@index([userId,day])
+  @@index([source])
+  @@index([userId,createdAt])
+  @@map("reward_entry")
+}
+model EarnedAchievement {
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  key String
+  earnedAt DateTime @default(now()) @db.Timestamptz(3)
+  @@id([userId,key])
+  @@map("earned_achievement")
+}
+model RecoveryDay {
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  day DateTime @db.Date
+  @@id([userId,day])
+  @@map("recovery_day")
+}
+
+model PersonalReward {
+  id String @id @db.Uuid
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  title String
+  threshold Int
+  claimedAt DateTime? @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  @@index([userId,threshold])
+  @@map("personal_reward")
 }

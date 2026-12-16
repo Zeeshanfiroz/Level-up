@@ -69,3 +69,9 @@ Users can add, complete, reopen and remove subtasks. An overdue open task offers
 ## Goals and calendar
 
 Added goal date ranges, daily and weekly time targets, milestones, progress tracking and links to owned tasks and routines. The daily, weekly and monthly planner displays due tasks, milestones and time blocks. Concurrent bookings serialize per user. An overlapping request can suggest a free slot that fits the daily budget. The user chooses whether to reschedule. The first authenticated API and landing page measurements are in PERFORMANCE.md.
+
+The hosted formatting check identified one unformatted expression in goal details. After correction the [full verification workflow passed](https://github.com/Zeeshanfiroz/Level-up/actions/runs/49073315728). [Planner PR #7](https://github.com/Zeeshanfiroz/Level-up/pull/7) merged at `1a65703`.
+
+## XP, streaks and personal rewards
+
+Tasks and dated routine completions update a transactional XP ledger. The rewards page shows levels, activity streaks, recovery days, a first-completion achievement, daily and weekly quests, personal records and claimable personal rewards. Signed-in users can undo a completion and see the offset in their history. Focus-session rewards depend on the persistent timer in M06.

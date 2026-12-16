@@ -49,3 +49,11 @@ The fifth migration applied to the isolated Docker PostgreSQL database. `vitest 
 ## Goals and calendar
 
 Migration six applied on the isolated PostgreSQL database. `vitest run --project integration tests/integration/planning.test.ts` passed including concurrent conflicting bookings, adjacent intervals, a 23-hour day, rejection of non-existent wall times, capacity-based suggestions and owner isolation. `next build` passed. Both desktop and mobile cases passed in `playwright test tests/e2e/planning.spec.ts --workers=2`, covering goal creation, milestone completion, calendar booking and conflict feedback.
+
+[Planner PR verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/49073315728) passed formatting, lint, schema and type checks, tests, production build and the dependency audit after fixing the formatting in `src/server/goal-detail.ts`.
+
+## Transactional XP
+
+The ledger migration applied to the isolated PostgreSQL database. `vitest run tests/unit/levels.test.ts tests/integration/rewards.test.ts` passed the initial level and ledger tests, including simultaneous duplicate completions, reversal dates, corrected routine targets, recovery-day streaks, owner isolation and account cleanup. The initial production build succeeded and both desktop and mobile cases in `playwright test tests/e2e/rewards.spec.ts --workers=2` passed for earning 10 XP, undoing the task and retaining the achievement.
+
+With personal rewards included, `prisma migrate deploy` found all eight migrations applied to `levelup_test`. The two targeted Vitest cases passed again, covering duplicate creation and claims, insufficient XP, cross-account rejection, the Monday quest boundary and routine deletion. `npm run lint`, `tsc --noEmit` and `git diff --check` passed.

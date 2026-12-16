@@ -43,6 +43,9 @@ export default async function WorkspaceLayout({
           <Link href="/workspace/calendar" className="font-medium text-primary">
             Calendar
           </Link>
+          <Link href="/workspace/rewards" className="font-medium text-primary">
+            Rewards and streaks
+          </Link>
         </nav>
         <form action={signOut}>
           <Button variant="outline" size="sm" type="submit">
