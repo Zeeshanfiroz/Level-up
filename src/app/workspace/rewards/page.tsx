@@ -4,6 +4,8 @@ import { readRewards } from "@/server/rewards";
 import { localDay } from "@/features/routines/schedule";
 import { RecoveryForm } from "@/features/rewards/recovery";
 import { PersonalRewards } from "@/features/rewards/personal-rewards";
+export const metadata = { title: "Rewards and streaks · LevelUp" };
+
 export default async function RewardsPage() {
   const user = await requireUser(),
     settings = await workspaceSettings();

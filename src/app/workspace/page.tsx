@@ -2,6 +2,8 @@ import { AccountPreferences } from "@/features/account/preferences";
 import { requireUser, workspaceSettings } from "@/server/session";
 import { Overview } from "@/features/analytics/overview";
 
+export const metadata = { title: "My workspace · LevelUp" };
+
 export default async function WorkspacePage() {
   const settings = await workspaceSettings();
   const user = await requireUser();

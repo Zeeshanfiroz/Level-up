@@ -12,6 +12,8 @@ import { PlanForm } from "@/features/planning/form";
 import { Button } from "@/components/ui/button";
 
 const field = "block w-full rounded border border-input bg-surface p-2";
+export const metadata = { title: "Goal details · LevelUp" };
+
 export default async function GoalPage({
   params,
   searchParams,

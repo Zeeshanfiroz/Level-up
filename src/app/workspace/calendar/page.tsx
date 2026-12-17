@@ -70,6 +70,8 @@ function BlockFields({
     </div>
   );
 }
+export const metadata = { title: "Calendar · LevelUp" };
+
 export default async function CalendarPage({
   searchParams,
 }: {

@@ -12,7 +12,7 @@
   --primary-foreground: light-dark(#ffffff, #16143a);
   --accent: light-dark(#e8e7ff, #30305d);
   --accent-foreground: light-dark(#292080, #e1e4ff);
-  --input: light-dark(#778299, #8590a8);
+  --input: light-dark(#69748a, #96a3ba);
   --ring: var(--primary);
 }
 
@@ -48,6 +48,25 @@ body {
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 3px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  [aria-current="page"],
+  [aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -57,6 +57,7 @@ export function AccountPreferences({ initial }: { initial: AccountSettings }) {
           <input
             className={inputClass}
             name="dailyMinutes"
+            id="preferences"
             type="number"
             min="15"
             max="1440"

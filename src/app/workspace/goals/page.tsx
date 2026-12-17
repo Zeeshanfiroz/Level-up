@@ -7,6 +7,8 @@ import { localDay } from "@/features/routines/schedule";
 import { GoalFields } from "@/features/planning/goal-fields";
 import { PlanForm } from "@/features/planning/form";
 
+export const metadata = { title: "Goals · LevelUp" };
+
 export default async function GoalsPage({
   searchParams,
 }: {

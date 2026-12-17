@@ -4,6 +4,8 @@ import { getDatabase } from "@/server/db";
 import { readFocus } from "@/server/focus";
 import { requireUser, workspaceSettings } from "@/server/session";
 
+export const metadata = { title: "Focus timer · LevelUp" };
+
 export default async function FocusPage() {
   const user = await requireUser();
   const [settings, { active, history, tasks, subjects, goals }] =

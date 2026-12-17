@@ -5,6 +5,8 @@ import { currentSession } from "@/server/session";
 import { getServerEnv } from "@/server/env";
 import { startGoogleSignIn } from "@/features/account/session-actions";
 
+export const metadata = { title: "Sign in · LevelUp" };
+
 export default async function SignInPage({
   searchParams,
 }: {

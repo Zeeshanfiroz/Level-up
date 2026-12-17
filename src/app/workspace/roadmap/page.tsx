@@ -10,6 +10,8 @@ import {
 import { steps, windows, validateDraft } from "@/features/roadmap/model";
 import { roadmapContext } from "@/server/roadmap-context";
 
+export const metadata = { title: "Roadmap · LevelUp" };
+
 export default async function RoadmapPage() {
   const user = await requireUser(),
     db = getDatabase(),

@@ -105,3 +105,11 @@ After the UUID fix, `tsc --noEmit`, `npm run lint`, `next build` and `vitest run
 The local development database was still at migration two. A private custom-format dump restored into a fresh rehearsal database with matching counts for migrations, users, accounts, settings and sessions. This was an empty development account set. A synthetic user and settings row were added only to the restored copy. Migrations three through thirteen then passed on that copy. The synthetic account retained its 135-minute budget and dark theme. This drill verifies local schema restoration and upgrade only.
 
 After the successful rehearsal, guarded `prisma migrate deploy` and `prisma migrate status` completed against the development database `levelup` at `127.0.0.1:5432`. All thirteen migrations are current.
+
+[PR #14 verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/50040655193) passed the production build, 28 unit tests, 13 database cases, 40 browser cases and an audit with zero reported vulnerabilities.
+
+## Identity and accessibility
+
+The local production build served the health and sign-in routes with HTTP 200. The owner confirmed successful sign-in, sign-out and repeat sign-in through Google on the local client. The database returned true for a verified Google link. No personal data was included in the report. CI continues to use synthetic credentials.
+
+TypeScript and ESLint passed. The first local Playwright keyboard case matched a selected theme as well as a command. The test now checks the selected option inside the dialog. The initial automated audit passed. Rerunning `playwright test tests/e2e/accessibility.spec.ts` with a temporary loopback development configuration on port 3100 and `levelup_test` passed four of four tests. This kept the real sign-in server separate. Both desktop and mobile Chromium verified keyboard navigation, dialog dismissal, shortcut focus and page titles. The audit used axe-core WCAG A and AA rule tags through 2.2 on the light and dark overview, command dialog, workspace tools and a tablet-width challenge editor and overview. No automated violations were reported for those states. Manual assistive-technology review and other browser engines remain open.

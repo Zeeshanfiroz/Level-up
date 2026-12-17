@@ -7,6 +7,8 @@ import { requireUser, workspaceSettings } from "@/server/session";
 import { localDay } from "@/features/routines/schedule";
 import { listTasks } from "@/server/tasks";
 
+export const metadata = { title: "My tasks · LevelUp" };
+
 export default async function TasksPage({
   searchParams,
 }: {
