@@ -1,27 +1,24 @@
 import "server-only";
-import type { PrismaClient } from "@/generated/prisma/client";
+import type { PrismaClient, Prisma } from "@/generated/prisma/client";
 import { civilDate } from "@/features/routines/schedule";
 import { progression } from "@/features/rewards/levels";
 
-export async function readRewards(
-  db: PrismaClient,
+export async function rewardSummary(
+  db: Prisma.TransactionClient,
   userId: string,
   today: string,
 ) {
   const day = civilDate.parse(today);
-  const [summary, history, achievements, recoveryDays, personalRewards] =
-    await db.$transaction(
-      [
-        db.$queryRaw<
-          {
-            xp: bigint;
-            longest: bigint;
-            current: bigint;
-            today_count: bigint;
-            week_count: bigint;
-            best_day: bigint;
-          }[]
-        >`
+  const summary = await db.$queryRaw<
+    {
+      xp: bigint;
+      longest: bigint;
+      current: bigint;
+      today_count: bigint;
+      week_count: bigint;
+      best_day: bigint;
+    }[]
+  >`
       WITH daily AS (
         SELECT day,sum(points) AS xp,sum(sign(points))::bigint AS completions
         FROM reward_entry WHERE "userId"=${userId} GROUP BY day
@@ -41,38 +38,7 @@ export async function readRewards(
           WHERE day BETWEEN date_trunc('week',${day}::date)::date AND ${day}::date) AS week_count,
         (SELECT COALESCE(max(xp),0)::bigint FROM daily) AS best_day,
         COALESCE(max(length),0) AS longest,
-        COALESCE(max(length) FILTER (WHERE last_day>=${day}::date-1),0) AS current FROM runs`,
-        db.rewardEntry.findMany({
-          where: { userId },
-          orderBy: [
-            { createdAt: "desc" },
-            { source: "asc" },
-            { sequence: "desc" },
-          ],
-          take: 20,
-          select: { source: true, sequence: true, points: true, day: true },
-        }),
-        db.earnedAchievement.findMany({
-          where: { userId },
-          orderBy: { earnedAt: "desc" },
-          take: 10,
-          select: { key: true, earnedAt: true },
-        }),
-        db.recoveryDay.findMany({
-          where: { userId },
-          orderBy: { day: "desc" },
-          take: 14,
-          select: { day: true },
-        }),
-        db.personalReward.findMany({
-          where: { userId },
-          orderBy: [{ threshold: "asc" }, { id: "asc" }],
-          take: 50,
-          select: { id: true, title: true, threshold: true, claimedAt: true },
-        }),
-      ],
-      { isolationLevel: "RepeatableRead" },
-    );
+        COALESCE(max(length) FILTER (WHERE last_day>=${day}::date-1),0) AS current FROM runs`;
   const row = summary[0];
   if (!row) throw new Error("Missing reward summary");
   const xp = Number(row.xp);
@@ -81,14 +47,54 @@ export async function readRewards(
     ...progression(xp),
     current: Number(row.current),
     longest: Number(row.longest),
-    history,
-    achievements,
-    recoveryDays,
-    personalRewards,
     dailyCompletions: Number(row.today_count),
     weeklyCompletions: Number(row.week_count),
     bestDayXp: Number(row.best_day),
   };
+}
+
+export async function readRewards(
+  db: PrismaClient,
+  userId: string,
+  today: string,
+) {
+  const [summary, history, achievements, recoveryDays, personalRewards] =
+    await db.$transaction(
+      async (tx) =>
+        Promise.all([
+          rewardSummary(tx, userId, today),
+          tx.rewardEntry.findMany({
+            where: { userId },
+            orderBy: [
+              { createdAt: "desc" },
+              { source: "asc" },
+              { sequence: "desc" },
+            ],
+            take: 20,
+            select: { source: true, sequence: true, points: true, day: true },
+          }),
+          tx.earnedAchievement.findMany({
+            where: { userId },
+            orderBy: { earnedAt: "desc" },
+            take: 10,
+            select: { key: true, earnedAt: true },
+          }),
+          tx.recoveryDay.findMany({
+            where: { userId },
+            orderBy: { day: "desc" },
+            take: 14,
+            select: { day: true },
+          }),
+          tx.personalReward.findMany({
+            where: { userId },
+            orderBy: [{ threshold: "asc" }, { id: "asc" }],
+            take: 50,
+            select: { id: true, title: true, threshold: true, claimedAt: true },
+          }),
+        ]),
+      { isolationLevel: "RepeatableRead" },
+    );
+  return { ...summary, history, achievements, recoveryDays, personalRewards };
 }
 
 export async function setRecoveryDay(

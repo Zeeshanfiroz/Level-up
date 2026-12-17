@@ -4,7 +4,6 @@ import { localDay } from "@/features/routines/schedule";
 import type { AccountSettings } from "@/features/account/settings";
 import { getDatabase } from "@/server/db";
 import { readOverview } from "@/server/analytics";
-import { readRewards } from "@/server/rewards";
 import { ActivityChart } from "./activity-chart";
 import { summarize } from "./model";
 import { QuickAdd } from "./quick-add";
@@ -24,10 +23,8 @@ export async function Overview({
   const db = getDatabase(),
     now = new Date(),
     zone = settings.timeZone;
-  const [overview, rewards] = await Promise.all([
-    readOverview(db, userId, zone, now),
-    readRewards(db, userId, localDay(now, zone)),
-  ]);
+  const overview = await readOverview(db, userId, zone, now);
+  const { rewards, achievements } = overview;
   const { today, rows, day, tasks, missions, goals, blocks, deadlines } =
     overview;
   const progress = summarize([day]),
@@ -198,9 +195,9 @@ export async function Overview({
             <p className="text-muted">No upcoming milestones.</p>
           )}
           <h3 className="font-semibold">Recent achievements</h3>
-          {rewards.achievements.length ? (
+          {achievements.length ? (
             <ul>
-              {rewards.achievements.slice(0, 3).map((a) => (
+              {achievements.map((a) => (
                 <li key={a.key}>
                   {a.key === "first_focus"
                     ? "First focus session"

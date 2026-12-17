@@ -101,3 +101,9 @@ The roadmap builds a seven-day preview from weekly availability, open work, prer
 ## Dashboard and personal analytics
 
 Overview combines the day's ready work, schedule, recent achievements, active goals, XP, streaks, pending routine missions and weekly activity. Quick add creates a task due today. The seven and thirty day reports compare calendar time to recorded focus by date and goal. They include a subject breakdown, current milestone counts, completion, consistency, XP, recovery days, personal records and a seven-day review. The next gate extends the roadmap journey through the report on mobile and desktop. The optional template follows that gate.
+
+[PR #12](https://github.com/Zeeshanfiroz/Level-up/pull/12) merged at `04367fc`. [CI](https://github.com/Zeeshanfiroz/Level-up/actions/runs/49739767591) completed the full journey from a new goal through the recorded time by subject and goal.
+
+## Report measurement and consistency
+
+The performance suite now measures authenticated pages as well as the settings API and landing page. Each report reads just the required reward summary in the same transaction as its activity. The overview also reads up to three achievements. The rewards page retains its full history and reward management controls. See [performance measurements](PERFORMANCE.md).

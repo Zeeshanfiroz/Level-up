@@ -1,4 +1,5 @@
 import "server-only";
+import { rewardSummary } from "./rewards";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { localDay, shiftDate } from "@/features/routines/schedule";
 import { dailyActivity } from "./activity";
@@ -55,7 +56,8 @@ export function readAnalytics(
         AND "endedAt">=(${first}::timestamp AT TIME ZONE ${zone})
         AND "endedAt"<(${until}::timestamp AT TIME ZONE ${zone})
       GROUP BY subject ORDER BY actual DESC,subject LIMIT 21`;
-      return { rows, goals, subjects, today, first };
+      const rewards = await rewardSummary(tx, userId, today);
+      return { rows, goals, subjects, today, first, rewards };
     },
     { isolationLevel: "RepeatableRead" },
   );
@@ -118,7 +120,25 @@ export function readOverview(
       WHERE "userId"=${userId} AND start<(${shiftDate(today, 1)}::timestamp AT TIME ZONE ${zone})
         AND "end">(${today}::timestamp AT TIME ZONE ${zone})
       ORDER BY start,id LIMIT 11`;
-      return { rows, missions, day, today, tasks, goals, deadlines, blocks };
+      const rewards = await rewardSummary(tx, userId, today);
+      const achievements = await tx.earnedAchievement.findMany({
+        where: { userId },
+        orderBy: { earnedAt: "desc" },
+        take: 3,
+        select: { key: true, earnedAt: true },
+      });
+      return {
+        rows,
+        missions,
+        day,
+        today,
+        tasks,
+        goals,
+        deadlines,
+        blocks,
+        rewards,
+        achievements,
+      };
     },
     { isolationLevel: "RepeatableRead" },
   );
