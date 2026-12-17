@@ -3,6 +3,8 @@ import { workspaceSettings } from "@/server/session";
 import { localDay } from "@/features/routines/schedule";
 import { ChallengeBuilder } from "@/features/challenges/builder";
 
+export const metadata = { title: "Choose a challenge · LevelUp" };
+
 export default async function ChallengesPage() {
   const settings = await workspaceSettings();
   return (

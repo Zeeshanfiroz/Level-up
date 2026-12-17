@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ThemePicker } from "@/components/ui/theme-picker";
 import { GuestWorkspace } from "@/features/guest/workspace";
 
+export const metadata = { title: "Guest workspace · LevelUp" };
+
 export default function GuestPage() {
   return (
     <main className="mx-auto min-h-dvh max-w-4xl px-6 py-8 sm:px-10">

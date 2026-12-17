@@ -10,6 +10,8 @@ import { PracticeForm } from "@/features/challenges/practice";
 import { describePractice, trackerNames } from "@/features/challenges/trackers";
 import { TopicCoverage } from "@/features/challenges/coverage";
 
+export const metadata = { title: "Challenge details · LevelUp" };
+
 export default async function ChallengePage({
   params,
   searchParams,

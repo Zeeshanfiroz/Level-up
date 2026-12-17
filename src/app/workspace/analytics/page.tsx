@@ -3,6 +3,8 @@ import { getDatabase } from "@/server/db";
 import { readAnalytics } from "@/server/analytics";
 import { Analytics } from "@/features/analytics/report";
 
+export const metadata = { title: "Analytics · LevelUp" };
+
 export default async function AnalyticsPage({
   searchParams,
 }: {

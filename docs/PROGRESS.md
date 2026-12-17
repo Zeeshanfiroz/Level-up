@@ -115,3 +115,11 @@ The performance suite now measures authenticated pages as well as the settings A
 Goals now link to an optional challenge builder. Personal plans can last 30, 60 or 90 days. Only selecting Job-Ready loads the 30-day software preparation plan, ten editable targets, six example time slots and eight practice trackers. Creating a challenge leaves existing goals, availability, bookings and daily budget unchanged. Dated goals and milestones use the selected start. Reuse saved schedules by previewing a chosen date and explicitly booking individual blocks.
 
 The December 17 local restore drill verified a migration-two dump before applying the eleven pending migrations to the loopback development database. `prisma migrate status` now reports all thirteen there and in `levelup_test`. No production operation was performed.
+
+[PR #14](https://github.com/Zeeshanfiroz/Level-up/pull/14) merged at `6d2ac04` after [hosted verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/50040655193).
+
+## Local identity check and accessible navigation
+
+On December 17 the owner confirmed two successful sign-ins through the real Google client with a sign-out in between. A local existence check confirmed a verified provider link without printing account data. The callback returned to the private workspace.
+
+The workspace now includes current-page navigation, a scrollable mobile strip, a command dialog, page-specific titles and loading, error and unavailable states. Use Ctrl or Command plus K, filter the list, move with the arrow keys, press Enter to open or Escape to restore focus. The task and preferences commands take users directly to the relevant fields.

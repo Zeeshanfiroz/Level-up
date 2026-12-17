@@ -7,6 +7,8 @@ import { requireUser, workspaceSettings } from "@/server/session";
 import { getDatabase } from "@/server/db";
 import { readRoutines } from "@/server/routines";
 
+export const metadata = { title: "Habits and recurring tasks · LevelUp" };
+
 export default async function RoutinesPage({
   searchParams,
 }: {

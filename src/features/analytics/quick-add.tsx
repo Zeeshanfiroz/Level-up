@@ -44,6 +44,7 @@ export function QuickAdd({ today }: { today: string }) {
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           aria-label="Task for today"
+          id="quick-add"
           placeholder="Add a task for today"
           className="min-w-0 grow rounded-md border border-input bg-surface px-3 py-2"
         />
