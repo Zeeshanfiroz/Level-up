@@ -65,3 +65,7 @@ A challenge extends a standard goal. The builder saves milestones, targets and t
 ## Personal plans
 
 A personal plan uses the same goal and challenge relations without loading template content. Duration counts both civil dates. The author can edit the start, end or duration and see the resulting dates before saving. The server derives due dates from validated, one-based day numbers and creates tasks, milestones, targets and schedule version one atomically. An account row lock serializes goal range edits with linking, carrying and rescheduling dated tasks. A conflicting range change leaves the saved plan intact. The current goal dates drive the UI even after a deadline is removed.
+
+## Private account controls and document rendering
+
+Next.js Proxy supplies a new script nonce for each page response. The root layout awaits a request before rendering, including for public pages. The privacy screen identifies the account and passes a one-way session marker to the controls. A same-origin route rechecks authentication and session age before streaming an owner-scoped snapshot or calling the server-side account deletion API. The public authentication route exposes a limited set of paths. See the [security review](SECURITY.md).

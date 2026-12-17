@@ -8,7 +8,7 @@
 - Windows installations may require UAC approval, Docker first-run setup, or a restart. Actual outcomes will be recorded in SETUP_REPORT.md.
 - The workspace is under OneDrive. Sync and Windows filesystem overhead may affect dependency installation and build performance.
 - The standalone Codex CLI and desktop-bundled runtime have different versions. Existing CLI doctor warnings include sandbox provisioning and background-server state.
-- Production networking, CSP, TLS, distributed rate limits, observability, backups, and load testing are pending deployment and product decisions.
+- Application CSP is enabled. Edge policy, TLS, distributed limits, monitoring and production backup retention need target-environment review. Private downloads use a 60-second transaction and buffer the file in the browser.
 
 - Guest tasks are browser-local. Concurrent tab writes may lose edits. The account import preserves the original guest copy. Offline synchronization remains pending.
 

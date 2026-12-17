@@ -14,7 +14,7 @@ Universal planning and tracking are the current P0 priority. The 2026-12-16 prod
 | M07       | Bounded real-data analytics and dashboard                           | Verified in PR #12. Local report benchmarks recorded                        |
 | M08       | Optional templates, editable challenges and trackers                | Personal and opt-in Job-Ready challenges verified in PR #14                 |
 | M09       | Keyboard, responsive layout, contrast and theme checks              | Verified in PR #15 on desktop, tablet width and mobile                      |
-| M10       | Security, export/deletion and regressions                           | Pending                                                                     |
+| M10       | Security, export/deletion and regressions                           | Local verification passed, hosted checks pending                            |
 | M11       | Reproducible staging build, recovery and approval                   | Pending                                                                     |
 | M12       | Offline PWA, conflict and reconnect checks                          | Deferred                                                                    |
 | M13       | Notifications and background jobs                                   | Deferred                                                                    |

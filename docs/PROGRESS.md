@@ -131,3 +131,11 @@ The workspace now includes current-page navigation, a scrollable mobile strip, a
 December 17 · M04 and M08 follow-up. The Goals page and command menu now lead directly to a blank personal plan. Choose dates or enter a whole number of days. The date picker and duration stay in sync, including leap days and one-day plans. Enter custom milestones and tasks with a day number and a visible date. Shortening a draft keeps edits and flags invalid days. Opening the separate template chooser allows explicit selection of Job-Ready.
 
 The same timeline controls support edits and open-ended goals. Existing tasks remain accessible in My tasks, and a goal can receive additional dated tasks after creation. Calendar bookings still require explicit action. The next gates are hosted regression verification, privacy controls and release preparation.
+
+[PR #16](https://github.com/Zeeshanfiroz/Level-up/pull/16) merged at `4dc0239`. The [hosted run](https://github.com/Zeeshanfiroz/Level-up/actions/runs/50044710724) is green. Migration 14 is current in both loopback databases.
+
+## M10 · Account privacy and regression tests
+
+Data and privacy supports JSON export and explicit account deletion after a recent sign-in. Markers bind actions to the displayed session. The browser fixture uses the application's Prisma adapter and an isolated database. A per-response script nonce, origin validation, request limits and a restricted public auth route protect the workspace. The [security review](SECURITY.md) documents retention and deployment controls. Only synthetic accounts were deleted.
+
+The complete local suite passed after correcting the test fixture. Hosted verification and M11 release preparation follow.
