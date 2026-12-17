@@ -20,6 +20,12 @@ export default async function GoalsPage({
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-6 py-8">
       <h1 className="text-3xl font-semibold">Goals</h1>
+      <Link
+        href="/workspace/goals/challenges"
+        className="inline-block text-primary underline"
+      >
+        Explore optional challenges
+      </Link>
       <details className="space-y-3 rounded-lg border border-line bg-surface p-4">
         <summary className="cursor-pointer font-semibold">New goal</summary>
         <PlanForm action="goal" button="Create goal">

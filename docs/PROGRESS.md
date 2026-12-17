@@ -107,3 +107,11 @@ Overview combines the day's ready work, schedule, recent achievements, active go
 ## Report measurement and consistency
 
 The performance suite now measures authenticated pages as well as the settings API and landing page. Each report reads just the required reward summary in the same transaction as its activity. The overview also reads up to three achievements. The rewards page retains its full history and reward management controls. See [performance measurements](PERFORMANCE.md).
+
+[PR #13](https://github.com/Zeeshanfiroz/Level-up/pull/13) merged at `ac13d5d` after [hosted checks](https://github.com/Zeeshanfiroz/Level-up/actions/runs/50038634808).
+
+## 2026-12-17 · Optional challenges
+
+Goals now link to an optional challenge builder. Personal plans can last 30, 60 or 90 days. Only selecting Job-Ready loads the 30-day software preparation plan, ten editable targets, six example time slots and eight practice trackers. Creating a challenge leaves existing goals, availability, bookings and daily budget unchanged. Dated goals and milestones use the selected start. Reuse saved schedules by previewing a chosen date and explicitly booking individual blocks.
+
+The December 17 local restore drill verified a migration-two dump before applying the eleven pending migrations to the loopback development database. `prisma migrate status` now reports all thirteen there and in `levelup_test`. No production operation was performed.

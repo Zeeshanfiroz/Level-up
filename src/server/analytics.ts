@@ -1,4 +1,5 @@
 import "server-only";
+import { topicCoverage } from "./challenges";
 import { rewardSummary } from "./rewards";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { localDay, shiftDate } from "@/features/routines/schedule";
@@ -57,7 +58,8 @@ export function readAnalytics(
         AND "endedAt"<(${until}::timestamp AT TIME ZONE ${zone})
       GROUP BY subject ORDER BY actual DESC,subject LIMIT 21`;
       const rewards = await rewardSummary(tx, userId, today);
-      return { rows, goals, subjects, today, first, rewards };
+      const coverage = await topicCoverage(tx, userId, first, today);
+      return { rows, goals, subjects, today, first, rewards, coverage };
     },
     { isolationLevel: "RepeatableRead" },
   );

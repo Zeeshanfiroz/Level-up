@@ -11,6 +11,7 @@ export async function readGoalDetail(
   const goal = await db.goal.findUnique({
     where: { id, userId },
     include: {
+      challenge: { select: { days: true, mode: true } },
       measures: {
         orderBy: { id: "asc" },
         take: 20,

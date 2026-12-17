@@ -93,3 +93,15 @@ Migration eleven applied to the isolated PostgreSQL database. `npm run typecheck
 A local `next build` and `npm run measure:local` passed all four performance cases on the dashboard baseline. After consolidating reward queries, `vitest run tests/integration/analytics.test.ts tests/integration/rewards.test.ts`, `npm run lint` and the local production build passed again. The local builds warned about an unrelated package lock in the parent Desktop folder, which Next.js ignored.
 
 The follow-up `playwright test --config playwright.performance.config.ts dashboard.spec.ts` passed on both profiles against the isolated local database. The desktop overview had a 509.5 ms p95 navigation time to first byte. The complete baseline, follow-up and limits of this sample are in [PERFORMANCE.md](PERFORMANCE.md).
+
+[PR #13 verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/50038634808) passed the build, 26 unit tests, 12 PostgreSQL integration tests, 36 browser cases and an audit with zero reported vulnerabilities.
+
+## Optional challenges
+
+`docker desktop start` and `docker compose up -d --wait db` restored the existing local database. Prisma validation and client generation succeeded. Migration thirteen applied to `levelup_test` and `prisma migrate status` reported the schema up to date. Initial type checking caught missing metric IDs in the nested insert. Each metric now receives a server-generated UUID.
+
+After the UUID fix, `tsc --noEmit`, `npm run lint`, `next build` and `vitest run tests/unit/challenges.test.ts tests/integration/challenges.test.ts tests/integration/analytics.test.ts` passed. Four Vitest cases covered all tracker types, invalid values, retries, tenant isolation, leap-day milestones, preserving ordinary goals, concurrent schedule edits and topic reporting. The first `playwright test tests/e2e/challenges.spec.ts --workers=2 --reporter=list` run passed two personal cases and timed out on two exact label locators. The accessibility tree confirmed a combobox named Status. Selecting by role and name passed all four desktop and mobile cases on the same build.
+
+The local development database was still at migration two. A private custom-format dump restored into a fresh rehearsal database with matching counts for migrations, users, accounts, settings and sessions. This was an empty development account set. A synthetic user and settings row were added only to the restored copy. Migrations three through thirteen then passed on that copy. The synthetic account retained its 135-minute budget and dark theme. This drill verifies local schema restoration and upgrade only.
+
+After the successful rehearsal, guarded `prisma migrate deploy` and `prisma migrate status` completed against the development database `levelup` at `127.0.0.1:5432`. All thirteen migrations are current.

@@ -44,6 +44,16 @@ export default async function GoalPage({
         Goals
       </Link>
       <h1 className="text-3xl font-semibold wrap-anywhere">{goal.title}</h1>
+      {goal.challenge && (
+        <Link
+          className="inline-block text-primary underline"
+          href={path + "/challenge"}
+        >
+          {goal.challenge.mode === "job_ready"
+            ? "Challenge schedule and trackers"
+            : "Challenge schedule"}
+        </Link>
+      )}
       <p>
         {goal.start.toISOString().slice(0, 10)} –{" "}
         {goal.deadline?.toISOString().slice(0, 10) ?? "Open-ended"} ·{" "}

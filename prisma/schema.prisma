@@ -203,6 +203,7 @@ model Goal {
   state String @default("active")
   revision Int @default(1)
   versions GoalVersion[]
+  challenge Challenge?
   measures GoalMeasure[]
   focusSessions FocusSession[]
   dailyMinutes Int?
@@ -368,4 +369,37 @@ model PlanVersion {
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   @@id([userId,version])
   @@map("plan_version")
+}
+
+model Challenge {
+  goalId String @id @db.Uuid
+  goal Goal @relation(fields:[goalId], references:[id], onDelete:Cascade)
+  mode String
+  days Int
+  schedules ScheduleVersion[]
+  entries PracticeEntry[]
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  @@map("challenge")
+}
+
+model ScheduleVersion {
+  goalId String @db.Uuid
+  challenge Challenge @relation(fields:[goalId],references:[goalId],onDelete:Cascade)
+  revision Int
+  slots Json
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  @@id([goalId,revision])
+  @@map("schedule_version")
+}
+
+model PracticeEntry {
+  id String @id @db.Uuid
+  goalId String @db.Uuid
+  challenge Challenge @relation(fields:[goalId],references:[goalId],onDelete:Cascade)
+  day DateTime @db.Date
+  title String @db.VarChar(120)
+  details Json
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  @@index([goalId,day,createdAt,id])
+  @@map("practice_entry")
 }

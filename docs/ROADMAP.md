@@ -12,7 +12,7 @@ Universal planning and tracking are the current P0 priority. The 2026-12-16 prod
 | M05       | Transactional reward ledger, streaks and concurrency tests          | Task and routine XP, streaks, quests and personal rewards verified in PR #8 |
 | M06       | Persistent timer, history and actual duration by goal               | Timer and goal attribution verified in PRs #9 and #10                       |
 | M07       | Bounded real-data analytics and dashboard                           | Verified in PR #12. Local report benchmarks recorded                        |
-| M08       | Optional templates, editable challenges and trackers                | Universal flow verified. Next up with Job-Ready opt-in only                 |
+| M08       | Optional templates, editable challenges and trackers                | Personal and opt-in Job-Ready plans implemented. Verification in progress   |
 | M09       | Keyboard, responsive layout, contrast and theme checks              | Pending                                                                     |
 | M10       | Security, export/deletion and regressions                           | Pending                                                                     |
 | M11       | Reproducible staging build, recovery and approval                   | Pending                                                                     |
