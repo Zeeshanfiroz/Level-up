@@ -16,7 +16,7 @@ export async function createChallenge(
 ) {
   const parsed = challengeInput.safeParse(input);
   if (!parsed.success) return false;
-  const { id, start, mode, title, days, daysPlan, slots, targets } =
+  const { id, start, mode, title, days, daysPlan, tasks, slots, targets } =
     parsed.data;
   return db.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM "user" WHERE id=${userId} FOR UPDATE`;
@@ -33,14 +33,18 @@ export async function createChallenge(
         start: new Date(start),
         title,
         deadline: new Date(shiftDate(start, days - 1)),
-        milestones: {
-          createMany: {
-            data: daysPlan.map((m) => ({
-              title: m.title,
-              due: new Date(shiftDate(start, m.day - 1)),
-            })),
-          },
-        },
+        ...(daysPlan.length
+          ? {
+              milestones: {
+                createMany: {
+                  data: daysPlan.map((m) => ({
+                    title: m.title,
+                    due: new Date(shiftDate(start, m.day - 1)),
+                  })),
+                },
+              },
+            }
+          : {}),
         ...(targets.length
           ? {
               measures: {
@@ -55,6 +59,15 @@ export async function createChallenge(
         },
       },
     });
+    if (tasks.length)
+      await tx.task.createMany({
+        data: tasks.map((t) => ({
+          userId,
+          goalId: id,
+          title: t.title,
+          dueDate: new Date(shiftDate(start, t.day - 1)),
+        })),
+      });
     return true;
   });
 }

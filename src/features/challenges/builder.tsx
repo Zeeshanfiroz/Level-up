@@ -2,7 +2,9 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import { civilDate, shiftDate } from "@/features/routines/schedule";
+import { PlanTimeline } from "@/features/planning/timeline";
+import { timelineValues, type Timeline } from "@/features/planning/dates";
+import { PlanItems, type PlanItem } from "./plan-items";
 import {
   challengeInput,
   jobDays,
@@ -16,19 +18,24 @@ import { Slots, field, section } from "./schedule";
 type Mode = "personal" | "job_ready";
 
 export function ChallengeBuilder({
+  personal = false,
   today,
   budget,
 }: {
+  personal?: boolean;
   today: string;
   budget: number;
 }) {
-  const [mode, choose] = useState<Mode | null>(null);
+  const [mode, choose] = useState<Mode | null>(personal ? "personal" : null);
   if (!mode)
     return (
       <div className="grid gap-4 md:grid-cols-2">
         <section className={section}>
-          <h2 className="text-xl font-semibold">Personal challenge</h2>
-          <p>Choose your own outcome, dates, daily routine and targets.</p>
+          <h2 className="text-xl font-semibold">Personal plan</h2>
+          <p>
+            Set dates, milestones and tasks for exams, fitness, learning a skill
+            or finishing a project.
+          </p>
           <Button onClick={() => choose("personal")}>Build my own</Button>
         </section>
         <section className={section}>
@@ -67,18 +74,20 @@ function Editor({
   const router = useRouter(),
     request = useRef("");
   const [slots, update] = useState<Slot[]>(job ? jobSchedule : []);
-  const [start, setStart] = useState(today);
-  const [days, setDays] = useState(30);
+  const [timeline, changeTimeline] = useState<Timeline>({
+    start: today,
+    basis: "days",
+    value: "30",
+  });
+  const { start } = timeline;
+  const { days, end } = timelineValues(timeline);
+  const [tasks, setTasks] = useState<PlanItem[]>([]);
   const [message, setMessage] = useState("");
   const [pending, run] = useTransition();
-  const [plan, setPlan] = useState(
-    job
-      ? jobDays.map((title, i) => ({ title, day: i + 1 }))
-      : [{ day: 1, title: "Define my first step" }],
+  const [plan, setPlan] = useState<PlanItem[]>(
+    job ? jobDays.map((title, i) => ({ title, day: i + 1 })) : [],
   );
   const [targets, setTargets] = useState(job ? jobTargets : []);
-  const validStart =
-    civilDate.safeParse(start).success && start <= "9998-09-30";
   return (
     <form
       onSubmit={(e) => {
@@ -92,6 +101,7 @@ function Editor({
           mode: job ? "job_ready" : "personal",
           slots,
           daysPlan: plan,
+          tasks,
           targets,
         });
         if (!data.success) {
@@ -103,7 +113,7 @@ function Editor({
         run(async () => {
           try {
             if (!(await startChallenge(data.data))) {
-              setMessage("Check your challenge details and try again.");
+              setMessage("Check your plan details and try again.");
               return;
             }
             router.push("/workspace/goals/" + data.data.id);
@@ -120,18 +130,14 @@ function Editor({
           className="text-primary underline"
           type="button"
           onClick={() => {
-            if (
-              window.confirm(
-                "Discard this preview and choose another challenge?",
-              )
-            )
+            if (window.confirm("Discard this preview and choose another plan?"))
               back();
           }}
         >
           Change template
         </button>
         <label className="block">
-          Challenge title
+          {job ? "Challenge title" : "Plan title"}
           <input
             className={field}
             name="title"
@@ -140,113 +146,50 @@ function Editor({
             defaultValue={job ? "30-Day Job-Ready Challenge" : ""}
           />
         </label>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label>
+        {job ? (
+          <label className="block">
             Start date
             <input
               type="date"
-              required
               min="1900-01-01"
-              max="9998-09-30"
+              max="9998-12-02"
+              required
               className={field}
               value={start}
-              onChange={(e) => setStart(e.target.value)}
+              onChange={(e) =>
+                changeTimeline({ ...timeline, start: e.target.value })
+              }
             />
           </label>
-          <label>
-            Duration
-            <select
-              className={field}
-              disabled={job}
-              value={days}
-              onChange={(e) => setDays(Number(e.target.value))}
-            >
-              {[30, 60, 90].map((n) => (
-                <option key={n} value={n}>
-                  {n} days
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        {validStart && (
-          <p>
-            Through {shiftDate(start, days - 1)} · {plan.length} milestones ·{" "}
+        ) : (
+          <PlanTimeline value={timeline} onChange={changeTimeline} />
+        )}
+        {days && (
+          <p className="font-medium">
+            Through {end} · {plan.length} milestones · {tasks.length} tasks ·{" "}
             {targets.length} metrics
           </p>
         )}
+        <PlanItems
+          kind="Milestone"
+          items={plan}
+          update={setPlan}
+          start={start}
+          days={days}
+          template={job}
+        />
+        <PlanItems
+          kind="Task"
+          items={tasks}
+          update={setTasks}
+          start={start}
+          days={days}
+        />
         <details className={section} open>
           <summary className="cursor-pointer font-semibold">
             Daily schedule template
           </summary>
           <Slots value={slots} update={update} budget={budget} />
-        </details>
-        <details className={section}>
-          <summary className="cursor-pointer font-semibold">
-            Milestone preview ({plan.length})
-          </summary>
-          {plan.map((m, i) => (
-            <div
-              className="grid gap-2 sm:grid-cols-[6rem_1fr_auto] sm:items-end"
-              key={i}
-            >
-              <label>
-                Day
-                <input
-                  type="number"
-                  className={field}
-                  min={1}
-                  max={days}
-                  value={m.day || ""}
-                  onChange={(e) =>
-                    setPlan(
-                      plan.map((item, j) =>
-                        j === i
-                          ? { ...item, day: Number(e.target.value) }
-                          : item,
-                      ),
-                    )
-                  }
-                />
-              </label>
-              <label>
-                Milestone {i + 1}{" "}
-                {validStart &&
-                  m.day >= 1 &&
-                  m.day <= days &&
-                  " · " + shiftDate(start, m.day - 1)}
-                <input
-                  className={field}
-                  maxLength={120}
-                  value={m.title}
-                  onChange={(e) =>
-                    setPlan(
-                      plan.map((item, j) =>
-                        i === j ? { ...item, title: e.target.value } : item,
-                      ),
-                    )
-                  }
-                />
-              </label>
-              <Button
-                type="button"
-                variant="outline"
-                disabled={plan.length === 1}
-                onClick={() => setPlan(plan.filter((_, j) => i !== j))}
-              >
-                Remove
-              </Button>
-            </div>
-          ))}
-          {plan.length < 90 && (
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setPlan([...plan, { title: "", day: days }])}
-            >
-              Add milestone
-            </Button>
-          )}
         </details>
         <details className={section}>
           <summary className="cursor-pointer font-semibold">
@@ -315,7 +258,7 @@ function Editor({
           availability stays the same.
         </p>
         <Button type="submit">
-          {pending ? "Creating…" : "Create challenge"}
+          {pending ? "Creating…" : job ? "Create challenge" : "Create plan"}
         </Button>
         <p role="status">{message}</p>
       </fieldset>

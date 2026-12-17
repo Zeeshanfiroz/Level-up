@@ -109,7 +109,8 @@ export async function changeTasks(input: z.input<typeof mutation>) {
         )
           return {
             ok: false,
-            message: "Task changed. Refresh to see its latest due date.",
+            message:
+              "Check the latest task and make sure today is within its plan dates.",
           };
         message = "Task moved to today.";
         break;
@@ -118,7 +119,11 @@ export async function changeTasks(input: z.input<typeof mutation>) {
         break;
       case "edit":
         if (!(await editTask(db, user.id, command.id, command.fields)))
-          return { ok: false, message: "This task is no longer available." };
+          return {
+            ok: false,
+            message:
+              "Check that the task is available and its due date fits the linked plan.",
+          };
         break;
       case "delete":
         await deleteTask(db, user.id, command.id);

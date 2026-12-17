@@ -18,6 +18,10 @@ const destinations = [
 const commands = [
   { href: "/workspace#quick-add", label: "Add a task for today" },
   ...destinations,
+  {
+    href: "/workspace/goals/challenges?mode=personal",
+    label: "Create a personal plan",
+  },
   { href: "/workspace/goals/challenges", label: "Explore optional challenges" },
   { href: "/workspace#preferences", label: "Planning preferences" },
 ];

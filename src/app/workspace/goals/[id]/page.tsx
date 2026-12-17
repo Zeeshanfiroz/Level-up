@@ -10,6 +10,7 @@ import { readGoalDetail } from "@/server/goal-detail";
 import { GoalFields } from "@/features/planning/goal-fields";
 import { PlanForm } from "@/features/planning/form";
 import { Button } from "@/components/ui/button";
+import { countDays } from "@/features/planning/dates";
 
 const field = "block w-full rounded border border-input bg-surface p-2";
 export const metadata = { title: "Goal details · LevelUp" };
@@ -40,6 +41,12 @@ export default async function GoalPage({
   const { goal, milestones, links } = data,
     last = milestones.at(-1),
     path = "/workspace/goals/" + id;
+  const length = goal.deadline
+    ? countDays(
+        goal.start.toISOString().slice(0, 10),
+        goal.deadline.toISOString().slice(0, 10),
+      )
+    : null;
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-6 py-8">
       <Link className="text-primary underline" href="/workspace/goals">
@@ -53,13 +60,14 @@ export default async function GoalPage({
         >
           {goal.challenge.mode === "job_ready"
             ? "Challenge schedule and trackers"
-            : "Challenge schedule"}
+            : "Plan schedule"}
         </Link>
       )}
       <p>
         {goal.start.toISOString().slice(0, 10)} –{" "}
         {goal.deadline?.toISOString().slice(0, 10) ?? "Open-ended"} ·{" "}
         {goal.state} · {goal.priority} priority
+        {length && " · " + length + (length === 1 ? " day" : " days")}
         {goal.dailyMinutes && " · " + goal.dailyMinutes + " min/day"}
         {goal.weeklyMinutes && " · " + goal.weeklyMinutes + " min/week"}
       </p>
@@ -159,6 +167,29 @@ export default async function GoalPage({
       </section>
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Linked tasks and routines</h2>
+        <details>
+          <summary className="cursor-pointer font-medium text-primary">
+            New task for this goal
+          </summary>
+          <PlanForm action="planTask" button="Save task to goal">
+            <input type="hidden" name="goalId" value={id} />
+            <label className="block">
+              Task title
+              <input className={field} name="title" maxLength={120} required />
+            </label>
+            <label className="block">
+              Task due date
+              <input
+                className={field}
+                type="date"
+                name="due"
+                required
+                min={goal.start.toISOString().slice(0, 10)}
+                max={goal.deadline?.toISOString().slice(0, 10)}
+              />
+            </label>
+          </PlanForm>
+        </details>
         <form action={path}>
           <label>
             Find by title
@@ -177,7 +208,24 @@ export default async function GoalPage({
         {links.map((item) => (
           <div key={item.kind + item.id} className="py-2">
             <p>
-              {item.title} · {item.kind}
+              {item.kind === "task" ? (
+                <>
+                  <Link
+                    className="text-primary underline"
+                    href={{
+                      pathname: "/workspace/tasks",
+                      query: { q: item.title },
+                    }}
+                  >
+                    {item.title}
+                  </Link>{" "}
+                  · {item.completedAt ? "completed" : "task"}
+                  {item.dueDate &&
+                    " · " + item.dueDate.toISOString().slice(0, 10)}
+                </>
+              ) : (
+                item.title + " · routine"
+              )}
             </p>
             <PlanForm
               action={item.goalId === id ? "unlink" : "link"}

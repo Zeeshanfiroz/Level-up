@@ -13,7 +13,7 @@ Universal planning and tracking are the current P0 priority. The 2026-12-16 prod
 | M06       | Persistent timer, history and actual duration by goal               | Timer and goal attribution verified in PRs #9 and #10                       |
 | M07       | Bounded real-data analytics and dashboard                           | Verified in PR #12. Local report benchmarks recorded                        |
 | M08       | Optional templates, editable challenges and trackers                | Personal and opt-in Job-Ready challenges verified in PR #14                 |
-| M09       | Keyboard, responsive layout, contrast and theme checks              | Local desktop, tablet-width and mobile checks passed                        |
+| M09       | Keyboard, responsive layout, contrast and theme checks              | Verified in PR #15 on desktop, tablet width and mobile                      |
 | M10       | Security, export/deletion and regressions                           | Pending                                                                     |
 | M11       | Reproducible staging build, recovery and approval                   | Pending                                                                     |
 | M12       | Offline PWA, conflict and reconnect checks                          | Deferred                                                                    |
@@ -25,6 +25,8 @@ Universal planning and tracking are the current P0 priority. The 2026-12-16 prod
 | M18       | Release candidate and human approval                                | Deferred                                                                    |
 
 ## Universal planning acceptance order
+
+The December 17 M04 and M08 follow-up precedes the remaining release checks. Personal plans support inclusive date ranges or custom day counts. The 30, 60 and 90 day options are shortcuts. Dated tasks and milestones are user-defined. Preserve migration compatibility and template isolation.
 
 1. Extend existing goals with optional deadlines, descriptions, lifecycle, priorities, configurable measures and historical records. Verify compatibility with pre-migration records.
 2. Account for every booking against shared local-day capacity. Add availability windows and acyclic task dependencies. Test ordinary bookings, concurrent changes, edits, time-zone transitions and over-budget warnings.

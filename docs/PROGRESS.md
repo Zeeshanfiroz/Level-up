@@ -123,3 +123,11 @@ The December 17 local restore drill verified a migration-two dump before applyin
 On December 17 the owner confirmed two successful sign-ins through the real Google client with a sign-out in between. A local existence check confirmed a verified provider link without printing account data. The callback returned to the private workspace.
 
 The workspace now includes current-page navigation, a scrollable mobile strip, a command dialog, page-specific titles and loading, error and unavailable states. Use Ctrl or Command plus K, filter the list, move with the arrow keys, press Enter to open or Escape to restore focus. The task and preferences commands take users directly to the relevant fields.
+
+[PR #15](https://github.com/Zeeshanfiroz/Level-up/pull/15) merged at `c8ddd63` after [CI](https://github.com/Zeeshanfiroz/Level-up/actions/runs/50042254763).
+
+## Personal plans and inclusive timelines
+
+December 17 · M04 and M08 follow-up. The Goals page and command menu now lead directly to a blank personal plan. Choose dates or enter a whole number of days. The date picker and duration stay in sync, including leap days and one-day plans. Enter custom milestones and tasks with a day number and a visible date. Shortening a draft keeps edits and flags invalid days. Opening the separate template chooser allows explicit selection of Job-Ready.
+
+The same timeline controls support edits and open-ended goals. Existing tasks remain accessible in My tasks, and a goal can receive additional dated tasks after creation. Calendar bookings still require explicit action. The next gates are hosted regression verification, privacy controls and release preparation.

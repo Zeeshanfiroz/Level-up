@@ -43,8 +43,14 @@ export async function readGoalDetail(
           : { goalId: id }),
       },
       take: 26,
-      orderBy: { id: "asc" },
-      select: { id: true, title: true, goalId: true },
+      orderBy: [{ dueDate: "asc" }, { id: "asc" }],
+      select: {
+        id: true,
+        title: true,
+        goalId: true,
+        dueDate: true,
+        completedAt: true,
+      },
     }),
     db.routinePlan.findMany({
       where: {

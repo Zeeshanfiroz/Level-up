@@ -1,3 +1,4 @@
+import { GoalDates } from "./timeline";
 import { goalStates } from "./model";
 const field = "block w-full rounded border border-input bg-surface p-2";
 export function GoalFields({
@@ -65,25 +66,11 @@ export function GoalFields({
           <option value="low">Low</option>
         </select>
       </label>
-      <label>
-        Start date
-        <input
-          className={field}
-          name="start"
-          type="date"
-          required
-          defaultValue={goal?.start.toISOString().slice(0, 10) ?? today}
-        />
-      </label>
-      <label>
-        Deadline (optional)
-        <input
-          className={field}
-          name="deadline"
-          type="date"
-          defaultValue={goal?.deadline?.toISOString().slice(0, 10) ?? ""}
-        />
-      </label>
+      <GoalDates
+        key={goal?.revision ?? 0}
+        start={goal?.start.toISOString().slice(0, 10) ?? today}
+        deadline={goal?.deadline?.toISOString().slice(0, 10) ?? ""}
+      />
       <label>
         Daily target (minutes)
         <input

@@ -133,7 +133,7 @@ export function GuestWorkspace() {
                   maxLength={MAX_TASK_TITLE}
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
-                  placeholder="e.g. Solve two DSA problems"
+                  placeholder="e.g. Practice guitar for 20 minutes"
                   className="min-w-0 flex-1 rounded-md border border-input bg-background px-3 py-2"
                 />
                 <Button type="submit">Add task</Button>

@@ -12,7 +12,7 @@ import { localDay } from "@/features/routines/schedule";
 export async function startChallenge(input: unknown) {
   const user = await requireUser();
   const ok = await createChallenge(getDatabase(), user.id, input);
-  if (ok) revalidatePath("/workspace/goals", "layout");
+  if (ok) revalidatePath("/workspace", "layout");
   return ok;
 }
 export async function changeSchedule(input: unknown) {

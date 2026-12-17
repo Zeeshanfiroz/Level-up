@@ -1,5 +1,6 @@
 import "server-only";
-import type { PrismaClient } from "@/generated/prisma/client";
+import type { PrismaClient, Prisma } from "@/generated/prisma/client";
+import { writePlanTask, taskDateAllowed } from "./plan-tasks";
 import {
   guestImport,
   taskFields,
@@ -108,14 +109,27 @@ export async function createTask(
 }
 
 export async function editTask(
-  db: TasksDatabase,
+  db: PrismaClient | Prisma.TransactionClient,
   userId: string,
   id: string,
   input: TaskFields,
 ) {
-  return (
-    await db.task.updateMany({ where: { id, userId }, data: taskData(input) })
-  ).count;
+  const data = taskData(input);
+  return writePlanTask(
+    db,
+    userId,
+    async (tx) =>
+      (
+        await tx.task.updateMany({
+          where: {
+            id,
+            userId,
+            ...(data.dueDate && taskDateAllowed(data.dueDate)),
+          },
+          data,
+        })
+      ).count,
+  );
 }
 
 export async function setTaskCompletion(
