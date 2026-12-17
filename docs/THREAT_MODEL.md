@@ -22,3 +22,7 @@ Production deployment requires human approval and completion of RELEASE_CHECKLIS
 ## Private reports
 
 Dashboard and report queries use a session-derived owner for every aggregate and relation. Only a fixed seven or thirty day period is selectable. Presentation excludes notes, OAuth data and other accounts. Analytics tests seed a second owner and check that tasks and subjects stay isolated. A single repeatable-read transaction includes both the activity report and its reward summary.
+
+## Template and journal boundaries
+
+The server checks the goal owner before reading schedule history or adding practice entries. Only an explicitly chosen Job-Ready goal accepts specialized activity. A practice entry cannot predate the goal or be in the future. A stale revision cannot replace a newer saved schedule. Challenge creation, edits and practice history use bounded inputs. User-provided text is rendered as text. Journal updates never grant rewards or change timer sessions.

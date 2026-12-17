@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TopicCoverage } from "@/features/challenges/coverage";
 import type { readAnalytics } from "@/server/analytics";
 import { clockText } from "@/features/focus/model";
 import { ActivityChart } from "./activity-chart";
@@ -192,6 +193,9 @@ export function Analytics({
         )}
       </section>
       <section className={panel}>
+        {report.coverage.length > 0 && (
+          <TopicCoverage values={report.coverage} />
+        )}
         <h2 className={heading}>Daily activity · {summary.xp} XP</h2>
         <p className="text-sm text-muted">
           Completion counts tasks due that day and scheduled routine targets.

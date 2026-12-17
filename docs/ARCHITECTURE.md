@@ -57,3 +57,7 @@ Weekly availability and existing calendar commitments constrain a seven-day draf
 ## Dashboard and analytics
 
 Private Server Components obtain the owner from the session and the zone from saved settings. PostgreSQL computes seven or thirty civil dates within one repeatable-read transaction. Routine schedule versions intersecting that interval are processed 100 at a time by the same recurrence logic as the routine editor. Task due dates and completion timestamps have separate owner-first indexes. Rewards use the existing all-time ledger aggregate. No cross-user cache or external analytics service receives this data. See [metric definitions](DATA_MODEL.md#personal-analytics).
+
+## Optional templates
+
+A challenge extends a standard goal. The builder saves milestones, targets and the first schedule version in one transaction. Reusing a saved block calls the existing calendar action, including overlap protection and capacity warnings. Template editing has no calendar side effects. Job-Ready tracker fields are validated by activity type. Tracker minutes, goal observations and completed focus are separate so self-reports cannot double count timer activity or grant XP.
