@@ -47,14 +47,12 @@ test("creates an independent 60-day challenge and explicitly books an edited sch
   await signInToTestAccount();
   await page.goto("/workspace/goals/challenges");
   await page.getByRole("button", { name: "Build my own" }).click();
-  await page.getByLabel("Challenge title").fill("Practice music");
+  await page.getByLabel("Plan title").fill("Practice music");
   await page.getByLabel("Duration").selectOption("60");
   await page.getByRole("button", { name: "Add a block" }).click();
   await page.getByLabel("Block 1", { exact: true }).fill("Guitar");
-  await page.getByRole("button", { name: "Create challenge" }).click();
-  await page
-    .getByRole("link", { name: "Challenge schedule", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Create plan" }).click();
+  await page.getByRole("link", { name: "Plan schedule", exact: true }).click();
   await expect(page.getByText("Practice trackers")).toHaveCount(0);
   await page.getByText("Edit schedule").click();
   await page.getByLabel("Block 1", { exact: true }).fill("Guitar chords");

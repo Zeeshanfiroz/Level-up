@@ -61,3 +61,7 @@ Private Server Components obtain the owner from the session and the zone from sa
 ## Optional templates
 
 A challenge extends a standard goal. The builder saves milestones, targets and the first schedule version in one transaction. Reusing a saved block calls the existing calendar action, including overlap protection and capacity warnings. Template editing has no calendar side effects. Job-Ready tracker fields are validated by activity type. Tracker minutes, goal observations and completed focus are separate so self-reports cannot double count timer activity or grant XP.
+
+## Personal plans
+
+A personal plan uses the same goal and challenge relations without loading template content. Duration counts both civil dates. The author can edit the start, end or duration and see the resulting dates before saving. The server derives due dates from validated, one-based day numbers and creates tasks, milestones, targets and schedule version one atomically. An account row lock serializes goal range edits with linking, carrying and rescheduling dated tasks. A conflicting range change leaves the saved plan intact. The current goal dates drive the UI even after a deadline is removed.

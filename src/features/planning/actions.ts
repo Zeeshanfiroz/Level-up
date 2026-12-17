@@ -15,6 +15,7 @@ import {
 import { goalInput, milestoneInput, blockInput } from "./model";
 import { measureCommand, saveMeasure } from "@/server/goal-measures";
 import { localDay } from "@/features/routines/schedule";
+import { addPlanTask } from "@/server/plan-tasks";
 
 export async function changePlan(form: FormData) {
   const user = await requireUser(),
@@ -42,7 +43,7 @@ export async function changePlan(form: FormData) {
       });
       ok = parsed.success && (await saveGoal(db, user.id, parsed.data));
       message =
-        "Check the goal dates and milestones. If the goal changed, refresh and try again.";
+        "Keep milestones and dated plan tasks within the goal dates. If the goal changed, refresh and try again.";
     } else if (action === "measure" || action === "observe") {
       const parsed = measureCommand.safeParse({
         action,
@@ -70,15 +71,19 @@ export async function changePlan(form: FormData) {
         ));
       message =
         "Check the metric, target and date. Each goal can have up to 20 metrics.";
-    } else if (action === "milestone") {
+    } else if (action === "milestone" || action === "planTask") {
       const parsed = milestoneInput.safeParse({
         id: id.data,
         goalId: value("goalId"),
         title: value("title"),
         due: value("due"),
       });
-      ok = parsed.success && (await addMilestone(db, user.id, parsed.data));
-      message = "Choose a milestone date within the goal.";
+      const save = action === "planTask" ? addPlanTask : addMilestone;
+      ok = parsed.success && (await save(db, user.id, parsed.data));
+      message =
+        action === "planTask"
+          ? "Choose a task date within the goal."
+          : "Choose a milestone date within the goal.";
     } else if (action === "check") {
       const completed = z.enum(["true", "false"]).safeParse(value("completed"));
       ok =
@@ -99,7 +104,8 @@ export async function changePlan(form: FormData) {
           id.data,
           action === "link",
         ));
-      message = "The selected item is unavailable.";
+      message =
+        "Check that the item is available and its due date fits the plan.";
     } else if (action === "block") {
       const parsed = blockInput.safeParse({
         id: id.data,
@@ -133,6 +139,7 @@ export async function changePlan(form: FormData) {
   if (ok) {
     revalidatePath("/workspace/goals", "layout");
     revalidatePath("/workspace/calendar");
+    if (action === "planTask") revalidatePath("/workspace/tasks");
   }
   return { ok, message: ok ? "Saved." : message };
 }

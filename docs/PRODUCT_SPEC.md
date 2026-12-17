@@ -6,6 +6,8 @@ LevelUp helps people turn goals into daily missions. A person can work towards s
 
 ## Universal Dynamic Goal Management
 
+The 2026-12-17 update makes a personal plan the primary guided path. People can plan for any outcome, including exams, learning, fitness and projects. Choose a positive whole number of days or a start and end date. Both endpoints count. The 30, 60 and 90 day shortcuts are optional. Personal milestones and tasks are editable within the selected timeline. Date changes must preserve edits and surface out-of-range work before saving. Keep open-ended goals available and load Job-Ready content only through explicit template selection.
+
 - A goal has a title, description, start date, optional deadline, priority and lifecycle. Users can draft, activate, pause, resume, complete, cancel, archive or reopen their goals. Only active goals within their date range participate in new suggestions. Preserve existing goals, links, milestones, deadlines and completion history through migrations.
 - Support measurable outcomes with user-defined units and targets, dated observations, milestone progress, task completion and actual focus time. Show what each measure counts. Retain history when a target changes. Completion remains a deliberate user choice.
 - Use the user's local time zone, available windows, shared daily capacity, existing calendar commitments, estimated work, prerequisites and optional per-goal targets. Several goals draw from one time budget. Reject circular task dependencies. Explain blocked or unscheduled work. Warn on an ordinary booking that exceeds available time even if no other block overlaps. Allow a deliberate manual override of a workload warning while preventing double bookings.

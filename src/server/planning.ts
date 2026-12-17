@@ -9,6 +9,8 @@ import {
   type GoalInput,
 } from "@/features/planning/model";
 import { shiftDate } from "@/features/routines/schedule";
+import { countDays } from "@/features/planning/dates";
+import { writePlanTask } from "./plan-tasks";
 import { windows, withinAvailability } from "@/features/roadmap/model";
 import type { z } from "zod";
 
@@ -41,7 +43,13 @@ export async function saveGoal(
     await tx.$queryRaw`SELECT id FROM "user" WHERE id=${userId} FOR UPDATE`;
     const existing = await tx.goal.findUnique({
       where: { id },
-      select: { userId: true, revision: true },
+      select: {
+        userId: true,
+        revision: true,
+        start: true,
+        deadline: true,
+        challenge: { select: { mode: true } },
+      },
     });
     if (existing && existing.userId !== userId) return false;
     if (revision !== undefined && existing?.revision !== revision) return false;
@@ -57,6 +65,27 @@ export async function saveGoal(
         select: { id: true },
       });
       if (outside) return false;
+      if (
+        existing.challenge?.mode === "personal" &&
+        (existing.start.getTime() !== data.start.getTime() ||
+          existing.deadline?.getTime() !== data.deadline?.getTime())
+      ) {
+        const outsideTask = await tx.task.findFirst({
+          where: {
+            userId,
+            goalId: id,
+            OR: [
+              { dueDate: { lt: data.start } },
+              ...(data.deadline ? [{ dueDate: { gt: data.deadline } }] : []),
+            ],
+          },
+          select: { id: true },
+        });
+        if (outsideTask) return false;
+        const days = deadline && countDays(start, deadline);
+        if (days)
+          await tx.challenge.update({ where: { goalId: id }, data: { days } });
+      }
       await tx.goal.update({ where: { id, userId }, data });
     } else {
       await tx.goal.create({ data: { ...data, id, userId } });
@@ -114,19 +143,43 @@ export async function linkGoal(
   id: string,
   link: boolean,
 ) {
-  const goal = await db.goal.findUnique({
-    where: { id: goalId, userId },
-    select: { id: true },
+  return writePlanTask(db, userId, async (tx) => {
+    const goal = await tx.goal.findUnique({
+      where: { id: goalId, userId },
+      select: {
+        id: true,
+        start: true,
+        deadline: true,
+        challenge: { select: { mode: true } },
+      },
+    });
+    if (!goal) return false;
+    const where = { id, userId, ...(!link && { goalId }) },
+      data = { goalId: link ? goalId : null };
+    return (
+      (kind === "task"
+        ? await tx.task.updateMany({
+            where: {
+              ...where,
+              ...(link &&
+                goal.challenge?.mode === "personal" && {
+                  OR: [
+                    { dueDate: null },
+                    {
+                      dueDate: {
+                        gte: goal.start,
+                        ...(goal.deadline && { lte: goal.deadline }),
+                      },
+                    },
+                  ],
+                }),
+            },
+            data,
+          })
+        : await tx.routine.updateMany({ where, data })
+      ).count === 1
+    );
   });
-  if (!goal) return false;
-  const where = { id, userId, ...(!link && { goalId }) },
-    data = { goalId: link ? goalId : null };
-  return (
-    (kind === "task"
-      ? await db.task.updateMany({ where, data })
-      : await db.routine.updateMany({ where, data })
-    ).count === 1
-  );
 }
 export async function readGoals(
   db: PrismaClient,

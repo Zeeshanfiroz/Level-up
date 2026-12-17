@@ -22,6 +22,17 @@ export default async function GoalsPage({
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-6 py-8">
       <h1 className="text-3xl font-semibold">Goals</h1>
+      <p>
+        Plan for board exams, build a skill, improve your fitness or finish a
+        project. Choose your own timeline, or use New goal for an open-ended
+        goal.
+      </p>
+      <Link
+        href="/workspace/goals/challenges?mode=personal"
+        className="mr-4 inline-block rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground"
+      >
+        Create a personal plan
+      </Link>
       <Link
         href="/workspace/goals/challenges"
         className="inline-block text-primary underline"

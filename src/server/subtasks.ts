@@ -1,4 +1,5 @@
 import "server-only";
+import { writePlanTask, taskDateAllowed } from "./plan-tasks";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { localDay } from "@/features/routines/schedule";
 
@@ -60,14 +61,18 @@ export async function carryTaskToToday(
 ) {
   const today = localDay(now, zone);
   if (previous >= today) return false;
-  const result = await db.task.updateMany({
-    where: {
-      id,
-      userId,
-      completedAt: null,
-      dueDate: new Date(previous + "T00:00:00Z"),
-    },
-    data: { dueDate: new Date(today + "T00:00:00Z") },
-  });
+  const dueDate = new Date(today + "T00:00:00Z");
+  const result = await writePlanTask(db, userId, (tx) =>
+    tx.task.updateMany({
+      where: {
+        id,
+        userId,
+        completedAt: null,
+        dueDate: new Date(previous + "T00:00:00Z"),
+        ...taskDateAllowed(dueDate),
+      },
+      data: { dueDate },
+    }),
+  );
   return result.count === 1;
 }

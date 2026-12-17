@@ -13,3 +13,5 @@
 - Guest tasks are browser-local. Concurrent tab writes may lose edits. The account import preserves the original guest copy. Offline synchronization remains pending.
 
 - Reports show rolling seven and thirty day periods. Corrected task and routine data and current calendar edits can change previous totals. Plan versions preserve the original approved schedule separately. Goal detail and aggregate reports credit elapsed time on the local finish date. A long session crossing midnight is counted on that one day.
+
+- Plan creation accepts up to 100 milestones and 100 tasks in one submission. Add more from goal details. Personal timelines use supported civil dates from 1900 through 9998. Shortening a saved plan requires moving any affected dated work into range first.

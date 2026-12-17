@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { endForDays } from "@/features/planning/dates";
 import { civilDate } from "@/features/routines/schedule";
 import { clock, minutes } from "@/features/roadmap/model";
 
@@ -73,19 +74,19 @@ export function totalMinutes(slots: Slot[]) {
     0,
   );
 }
+const datedItem = z.strictObject({
+  day: z.number().int().positive(),
+  title: name,
+});
 export const challengeInput = z
   .strictObject({
     id: z.uuid(),
     mode: z.enum(["personal", "job_ready"]),
     title: name,
-    start: civilDate.refine((d) => d <= "9998-09-30"),
-    days: z.union([z.literal(30), z.literal(60), z.literal(90)]),
-    daysPlan: z
-      .array(
-        z.strictObject({ day: z.number().int().min(1).max(90), title: name }),
-      )
-      .min(1)
-      .max(90),
+    start: civilDate,
+    days: z.number().int().positive(),
+    daysPlan: z.array(datedItem).max(100),
+    tasks: z.array(datedItem).max(100).default([]),
     slots: slotList,
     targets: z
       .array(
@@ -99,8 +100,10 @@ export const challengeInput = z
   })
   .refine(
     (data) =>
-      (data.mode === "personal" || data.days === 30) &&
-      data.daysPlan.every((m) => m.day <= data.days),
+      (data.mode === "personal" ||
+        (data.days === 30 && data.daysPlan.length > 0)) &&
+      endForDays(data.start, data.days) !== null &&
+      [...data.daysPlan, ...data.tasks].every((m) => m.day <= data.days),
   );
 export type ChallengeInput = z.infer<typeof challengeInput>;
 export const scheduleChange = z.strictObject({
