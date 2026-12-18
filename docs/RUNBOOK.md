@@ -10,7 +10,7 @@ Register a Google OAuth **Web application** client with the exact local callback
 
 To check the real provider round trip, open My workspace, select Continue with Google, grant consent and confirm the return to the private workspace. Save a planning preference, sign out, then sign in again to confirm account continuity. Google handles identity verification and recovery. The guest workspace works independently of provider configuration.
 
-Retain failed-check evidence and fix root causes. Do not bypass checks or reset databases to resolve failures. No production deployment is authorized. The first local restore drill is recorded in TEST_REPORT.md. Production recovery controls and operational alerts remain pending M11.
+Retain failed-check evidence and fix root causes. Do not bypass checks or reset databases to resolve failures. No production deployment is authorized. Local restore evidence is in TEST_REPORT.md. The hosting owner needs to confirm recovery controls and alert destinations.
 
 ## Local restore and upgrade rehearsal
 
@@ -25,3 +25,25 @@ docker compose exec -T db pg_restore --exit-on-error --single-transaction -U lev
 ```
 
 Compare row counts and migration history with the source. Point a separate local process at the restored database and check the printed database name before running `npm run db:deploy` and `npm run db:status`. Verify expected records and relationships. If an upgrade fails, retain the source and restore a fresh copy for investigation. Use the prior compatible application build with its matching restored schema. A container-local dump is temporary and will not survive container replacement. A production recovery plan needs tested off-host encrypted backups, access controls, retention and a restore time objective before approval.
+
+## Reproducible recovery exercise
+
+Start the local Compose database and run `npm run db:rehearse`. This needs the local Docker socket, port 5432, the Compose role, a plain loopback database URL and permission to create databases. The command provisions two timestamped synthetic databases. It applies the full migration sequence, runs the fixture twice, creates a custom-format container-local dump and restores into the second blank database. Verification checks migration status, joins the goal, schedule, activity and reward data in a read-only transaction and compares totals. It never copies the development database. Both synthetic databases and the temporary container dump remain for inspection. Use `npm run db:seed` to create or verify only the synthetic fixture in a migrated `levelup_test`. The fixture cannot sign in.
+
+## Private staging configuration
+
+Use a clean checkout of the reviewed commit, Node 26 and PostgreSQL 18. Supply a distinct staging Google web client and callback, dedicated database, restricted application role, separate migration role, random auth secret and HTTPS origin. Use a host secret store and an isolated build directory without local dotenv files. Run the following in a private, approved staging environment only.
+
+1. Install with `npm ci`. Build with `npm run build` and check the browser bundle with `npm run verify:security`. Run `npm run test:staging` to exercise the configuration checks on synthetic environment values. Do not run the test database suite against staging.
+2. Review the SQL for locks, existing rows, compatibility and the previous build. Require a tested recovery copy and explicit authorization before any production migration. For the dedicated staging database check `npm run db:status`, apply the reviewed changes with `npm run db:deploy` under the migration role, then recheck status.
+3. Switch to runtime credentials. Run `npm run check:staging` to validate required fields and the built artifact. Run `npm run start:staging` behind an access-controlled HTTPS proxy on the same host. The application listens on loopback. Preflight checks do not contact Google, prove database isolation or provision infrastructure.
+4. Forward the canonical host and protocol from a trusted proxy. Limit bodies, connections and requests. Set TLS, HSTS and edge timeouts. Omit request bodies and query strings from access logs. Use separate staging cookies and exclude private HTML and API responses from shared caches.
+5. Check `/api/health` and `/api/ready`, exercise a fresh consent callback, confirm secure cookies and sign-out, then use synthetic accounts for ownership, planning, focus and export checks. Keep public traffic disabled pending review.
+
+## Monitoring and incident response
+
+The liveness endpoint checks the process. The readiness endpoint also requires database connectivity and read access to core planning tables. It deliberately reads no user rows. Use `npm run db:status` separately to check migration history. Sensitive failures log a category, timestamp, severity and random incident identifier. Avoid copying raw framework exceptions into tickets.
+
+Proposed starting alerts for the hosting owner are three failed readiness checks 30 seconds apart, more than 1% server errors over five minutes at meaningful request volume, a sustained authenticated read p95 above 300 ms and a missing daily recovery copy. Page the named operator for any suspected cross-account read. No alerts are routed by the local application.
+
+On an incident, record the UTC window, release commit and incident identifiers. Restrict traffic, stop affected writes, preserve evidence privately and check database connectivity, recent releases and provider status. For an application regression use the last compatible artifact. If compatibility is uncertain, restore to an isolated database, verify migration history and reconcile post-backup writes and deletions before switching traffic. Never reverse a migration in place on the strength of a failed health check. Recheck both probes and private smoke tests, then document the cause and recovery duration. Assign retention, recovery point and recovery time objectives before launch.

@@ -1,4 +1,5 @@
 import "server-only";
+import { reportFailure } from "./operations";
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
 
 type Page = { take: number; skip: number };
@@ -148,6 +149,7 @@ export function exportWorkspace(db: PrismaClient, userId: string) {
       await write("}");
       await writer.close();
     } catch {
+      reportFailure("account_export");
       await writer
         .abort(new Error("Export interrupted"))
         .catch(() => undefined);

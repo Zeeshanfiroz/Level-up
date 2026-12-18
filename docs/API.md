@@ -29,3 +29,7 @@ The server reads the owner from the session on every action. Goal, roadmap, sche
 `POST /api/account/privacy` requires a same-origin JSON body of at most 2048 bytes and a session created within five minutes. The signed-in privacy page supplies a session-bound marker. Send `action` equal to `export` or `delete` and the marker. Deletion additionally requires `confirmation` equal to `DELETE`. No owner field is accepted. Requests have a per-process limit of five per session per minute.
 
 Export returns a private, non-cacheable version 1 JSON attachment. A complete file has a profile and arrays for owned workspace collections. Treat an interrupted stream as a failed download. Delete returns `{"deleted":true}` and clears the session cookie. Failures include 400 for invalid commands, 401 for missing authentication, 403 for wrong origin or expired freshness, 409 for a replaced session, 415 for non-JSON, 429 for throttling and 503 for service failure. After a connection loss verify account status before retrying.
+
+## Operational probes
+
+`GET /api/health` reports process liveness. `GET /api/ready` returns 200 with `{"status":"ready"}` when the database accepts the schema probe. It returns 503 with `status` of `unavailable` and an incident ID on failure. Both responses disable caching. The probes expose no account data, schema names or exception text.

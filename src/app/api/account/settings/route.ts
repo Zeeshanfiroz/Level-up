@@ -5,6 +5,7 @@ import { readSettings, saveSettings } from "@/server/account-settings";
 import { getAuth } from "@/server/auth";
 import { getDatabase } from "@/server/db";
 import { getServerEnv } from "@/server/env";
+import { reportFailure } from "@/server/operations";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -24,7 +25,13 @@ export async function GET(request: Request) {
     if (!session) return reply({ error: "UNAUTHENTICATED" }, 401);
     return reply(await readSettings(getDatabase(), session.user.id));
   } catch {
-    return reply({ error: "SERVICE_UNAVAILABLE" }, 503);
+    return reply(
+      {
+        error: "SERVICE_UNAVAILABLE",
+        incident: reportFailure("account_settings"),
+      },
+      503,
+    );
   }
 }
 
@@ -55,6 +62,12 @@ export async function PUT(request: Request) {
     );
     return reply(settings);
   } catch {
-    return reply({ error: "SERVICE_UNAVAILABLE" }, 503);
+    return reply(
+      {
+        error: "SERVICE_UNAVAILABLE",
+        incident: reportFailure("account_settings"),
+      },
+      503,
+    );
   }
 }

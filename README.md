@@ -19,7 +19,7 @@ npm run verify:security
 npm run dev
 ```
 
-Open http://127.0.0.1:3000. The environment initializer preserves an existing .env and generates random credentials for a new one. Keep the credentials private.
+Open [LevelUp](http://127.0.0.1:3000). The environment initializer preserves an existing .env and generates random credentials for a new one. Keep the credentials private.
 
 To enable private workspaces, configure a Google OAuth web client as described in the [runbook](docs/RUNBOOK.md#google-sign-in).
 
@@ -27,4 +27,4 @@ Create `levelup_test` once. The example uses the default local database role. St
 
 `npm run db:down` stops the database while retaining its volume. Create development migrations with `npm run db:migrate -- --name descriptive_name` and review the SQL before committing it.
 
-See docs/SETUP_REPORT.md for actual verification status, docs/ARCHITECTURE.md for boundaries, and AGENTS.md for engineering conventions.
+Use `npm run db:seed` for optional synthetic test data and `npm run db:rehearse` for a self-contained local recovery check. Run `npm run measure:local` on a production build with port 3000 free. See the [project guide](docs/PROJECT_GUIDE.md), [architecture](docs/ARCHITECTURE.md), [runbook](docs/RUNBOOK.md), [test report](docs/TEST_REPORT.md) and [release checklist](docs/RELEASE_CHECKLIST.md).

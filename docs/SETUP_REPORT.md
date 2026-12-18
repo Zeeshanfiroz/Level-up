@@ -65,10 +65,10 @@ The model and supported reasoning levels were checked against the local catalog 
 ## Created and modified files
 
 - Root configuration includes package.json, lockfile after successful installation, tsconfig.json, Next.js, PostCSS, ESLint, Prettier, Vitest, Playwright, shadcn/ui, Docker Compose, Git ignore rules, editor conventions, .nvmrc, README.md, and AGENTS.md.
-- src/app contains the development placeholder, layout, health endpoint, and authentication route.
+- src/app now contains the public landing page, guest preview, authenticated workspace, account and authentication routes and operational probes.
 - src/components/ui contains the shadcn-compatible Button primitive. src/lib contains class merging.
 - src/server contains environment validation, server-only database access, and Better Auth initialization.
-- prisma contains the authentication schema and migration history after generation.
+- prisma contains the application schema and 14 reviewed migrations.
 - tests contains unit, PostgreSQL integration, and desktop/mobile browser verification.
 - scripts/init-env.mjs creates private local credentials without overwriting existing values.
 - .github/workflows/ci.yml defines local quality gates with read-only permissions and immutable action references.
@@ -77,4 +77,4 @@ The model and supported reasoning levels were checked against the local catalog 
 
 ## Verification and remaining work
 
-Docker Desktop and the Compose database were verified on 10 December 2026. The current main branch passed migration, unit and integration tests, lint, production build, Playwright, and security audit. Results are in TEST_REPORT.md. Hosted CI verification awaits a run on the pushed commit.
+Docker Desktop and the Compose database were verified again on December 18. Hosted verification through PR #17 and the populated restore drill are recorded in [the test report](TEST_REPORT.md). Use [the release checklist](RELEASE_CHECKLIST.md) for the current status of external controls.

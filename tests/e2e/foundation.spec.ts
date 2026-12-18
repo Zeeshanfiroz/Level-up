@@ -43,3 +43,12 @@ test("anonymous authentication session is empty", async ({ request }) => {
   expect(response.status()).toBe(200);
   expect(await response.json()).toBeNull();
 });
+
+test("readiness checks database access without returning any user data", async ({
+  request,
+}) => {
+  const response = await request.get("/api/ready");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["cache-control"]).toBe("no-store");
+  expect(await response.json()).toEqual({ status: "ready" });
+});

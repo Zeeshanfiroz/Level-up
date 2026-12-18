@@ -63,6 +63,9 @@ jobs:
         run: npm run verify
       - name: Audit dependencies
         run: npm run verify:security
+      - name: Measure production routes on request
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[performance]'))
+        run: npm run measure:local
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: failure()
         with:
