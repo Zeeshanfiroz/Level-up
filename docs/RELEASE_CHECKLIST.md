@@ -14,7 +14,7 @@ Use the [P0 evidence map](BETA_REVIEW.md) and [test report](TEST_REPORT.md) to i
 
 ## Candidate-specific and operational gates
 
-- [ ] Confirm the intended commit passed clean installation, formatting, lint, types, tests, production build and security checks. Use the exact SHA from GitHub Actions.
+- [x] Application revision `c3fad14` passed clean installation, formatting, lint, types, tests, production build, security checks and lab measurements in [CI](https://github.com/Zeeshanfiroz/Level-up/actions/runs/50241006967). Recheck the exact revision before any release.
 - [ ] Approve independent product and accessibility review, including physical devices and assistive technology. Confirm performance on the target host.
 - [ ] Review production data volumes, locks, compatibility and rollback. Authorize production migrations separately.
 - [ ] Verify target secrets, least privilege, network controls, HTTPS, HSTS, cookies, CSP, OAuth recovery and rate limits on the actual host.

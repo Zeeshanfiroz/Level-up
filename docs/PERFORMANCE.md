@@ -51,3 +51,14 @@ The first extended run passed four existing measurements and failed both new his
 | Pixel 7 |    123.08 ms |          176 ms |           896 ms |                 932 ms |              1,020 ms |                 88 ms |                     0 |
 
 Desktop overview LCP and API read latency exceeded the initial targets in this run. These numbers do not isolate the cause. The new test creates 500 synthetic tasks and 90 completed sessions over 90 days, opens the command dialog, types a search and dismisses it. It uses [web-vitals](https://github.com/GoogleChrome/web-vitals) 6.2.3 in the Playwright harness only, recording ten visits after one warm-up and observing the page for another second after interaction. CLS and INP describe this short interaction window. The other fixtures remain five dashboard tasks and a separate settings row with 50 timed reads. Browser, network, hardware and profile sizes match the December 16 loopback setup. Public pages now render on request for CSP nonces.
+
+## Isolated production benchmark on the CI runner
+
+[GitHub Actions run 50241006967](https://github.com/Zeeshanfiroz/Level-up/actions/runs/50241006967) verified commit `c3fad14` on December 18. The production server, disposable PostgreSQL 18 service and Chromium 159.0.8154.6 ran on the same Ubuntu runner over loopback. The runner executed the six measurements in sequence after compilation, tests and audit. Viewports were 1280 × 720 and Pixel 7 emulation at 412 × 839. No intentional network or CPU throttling was enabled. Sampling and dataset sizes follow the local protocol above. LCP, INP and CLS use p75.
+
+| Profile | API p95 | Landing LCP | Overview LCP | Report LCP | Large history LCP | Large history INP | Large history CLS |
+| ------- | ------: | ----------: | -----------: | ---------: | ----------------: | ----------------: | ----------------: |
+| Desktop | 8.51 ms |       52 ms |       352 ms |     356 ms |            352 ms |             24 ms |                 0 |
+| Pixel 7 |  9.5 ms |       44 ms |       380 ms |     356 ms |            364 ms |             16 ms |                 0 |
+
+All four lab targets were met for the recorded samples. The separate overview and report navigation TTFB p95 values were 15.8 and 13.7 ms on desktop and 13.3 and 12.2 ms in mobile emulation. The measurements cover local HTTP on a hosted runner. They do not establish a production SLA. The slower Windows measurements remain relevant to low-resource environments. Neither run measures production concurrency or external identity latency.

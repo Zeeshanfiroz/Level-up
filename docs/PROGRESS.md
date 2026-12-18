@@ -147,3 +147,9 @@ The complete local suite passed after correcting the test fixture. Hosted verifi
 The staging start command validates runtime configuration before binding to loopback. Readiness checks database access. Incident logs omit input and exception text. The [runbook](RUNBOOK.md) includes a synthetic restore drill, deployment boundaries, alert proposals and rollback steps. The [developer guide](PROJECT_GUIDE.md) follows a goal from planning through focus and reporting.
 
 Local M11 checks passed through staging preflight. The Windows browser run timed out in six desktop cases. Five passed on serial retry and one passed with longer diagnostic waits. A clean hosted run using the standard timeouts, plus the requested performance suite, is the next merge gate. See [the P0 review](BETA_REVIEW.md).
+
+### Verified M11 application revision
+
+[GitHub Actions run 50241006967](https://github.com/Zeeshanfiroz/Level-up/actions/runs/50241006967) passed for `c3fad14` on [PR #18](https://github.com/Zeeshanfiroz/Level-up/pull/18). All 58 Chromium cases passed under the normal configuration, including the six Windows timeout cases. All six measurements passed. The [performance report](PERFORMANCE.md) records the CI values and the slower Windows run separately.
+
+The P0 application is ready for human beta review. No public deployment, paid provisioning or production database changes were made. The target-environment and launch decisions remain open in [the checklist](RELEASE_CHECKLIST.md). P1 and P2 remain deferred.
