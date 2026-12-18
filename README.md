@@ -12,8 +12,10 @@ npm run env:init
 npm run db:up
 npm run db:generate
 npm run db:deploy
+docker compose exec -T db createdb -U levelup levelup_test
 npm run test:e2e:install
 npm run verify
+npm run verify:security
 npm run dev
 ```
 
@@ -21,7 +23,7 @@ Open http://127.0.0.1:3000. The environment initializer preserves an existing .e
 
 To enable private workspaces, configure a Google OAuth web client as described in the [runbook](docs/RUNBOOK.md#google-sign-in).
 
-`npm run verify` checks formatting, lint, schema, types, unit tests, migrations, database integration, production build, and Chromium browser tests. It requires the local database. It applies committed migrations to DATABASE_URL, which should point to a local or disposable test database. `npm run verify:security` audits dependencies.
+Create `levelup_test` once. The example uses the default local database role. Stop any server using port 3000 before verification. `npm run verify` checks formatting, lint, schema, types, unit tests, migrations, database integration, production build and Chromium browser tests. Its wrapper selects the loopback test database and temporary authentication settings. `npm run verify:security` checks tracked files and browser assets for selected credentials, then audits dependencies.
 
 `npm run db:down` stops the database while retaining its volume. Create development migrations with `npm run db:migrate -- --name descriptive_name` and review the SQL before committing it.
 

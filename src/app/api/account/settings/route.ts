@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readSmallJson } from "@/server/small-json";
 import { settingsSchema } from "@/features/account/settings";
 import { readSettings, saveSettings } from "@/server/account-settings";
 import { getAuth } from "@/server/auth";
@@ -13,31 +14,6 @@ function reply(body: object, status = 200) {
     status,
     headers: { "Cache-Control": "private, no-store" },
   });
-}
-
-async function readBody(request: Request) {
-  const reader = request.body?.getReader();
-  if (!reader) throw new Error("Missing body");
-  const decoder = new TextDecoder("utf-8", { fatal: true });
-  let size = 0;
-  let text = "";
-  try {
-    while (true) {
-      const chunk = await reader.read();
-      if (chunk.done) break;
-      size += chunk.value.byteLength;
-      if (size > 2048) {
-        await reader.cancel();
-        throw new Error("Body too large");
-      }
-      text += decoder.decode(chunk.value, { stream: true });
-    }
-    text += decoder.decode();
-    const value: unknown = JSON.parse(text);
-    return settingsSchema.safeParse(value);
-  } finally {
-    reader.releaseLock();
-  }
 }
 
 export async function GET(request: Request) {
@@ -66,7 +42,9 @@ export async function PUT(request: Request) {
     if (mediaType?.trim().toLowerCase() !== "application/json") {
       return reply({ error: "UNSUPPORTED_MEDIA_TYPE" }, 415);
     }
-    const parsed = await readBody(request).catch(() => null);
+    const parsed = settingsSchema.safeParse(
+      await readSmallJson(request).catch(() => null),
+    );
     if (!parsed?.success) {
       return reply({ error: "INVALID_SETTINGS" }, 400);
     }

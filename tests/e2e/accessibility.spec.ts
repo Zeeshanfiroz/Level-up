@@ -104,6 +104,7 @@ test("checks core workflows, contrast and responsive widths across themes", asyn
     "focus",
     "rewards",
     "analytics",
+    "privacy",
     "goals/challenges",
   ]) {
     await page.goto("/workspace/" + view);

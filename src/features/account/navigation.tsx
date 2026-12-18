@@ -14,6 +14,7 @@ const destinations = [
   { href: "/workspace/focus", label: "Focus timer" },
   { href: "/workspace/rewards", label: "Rewards and streaks" },
   { href: "/workspace/analytics", label: "Analytics" },
+  { href: "/workspace/privacy", label: "Data and privacy" },
 ];
 const commands = [
   { href: "/workspace#quick-add", label: "Add a task for today" },
