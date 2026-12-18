@@ -139,3 +139,11 @@ The same timeline controls support edits and open-ended goals. Existing tasks re
 Data and privacy supports JSON export and explicit account deletion after a recent sign-in. Markers bind actions to the displayed session. The browser fixture uses the application's Prisma adapter and an isolated database. A per-response script nonce, origin validation, request limits and a restricted public auth route protect the workspace. The [security review](SECURITY.md) documents retention and deployment controls. Only synthetic accounts were deleted.
 
 The complete local suite passed after correcting the test fixture. Hosted verification and M11 release preparation follow.
+
+[PR #17](https://github.com/Zeeshanfiroz/Level-up/pull/17) passed [hosted verification](https://github.com/Zeeshanfiroz/Level-up/actions/runs/50130339485) and merged at `0be6bea` after approval.
+
+## M11 · Recovery and operations
+
+The staging start command validates runtime configuration before binding to loopback. Readiness checks database access. Incident logs omit input and exception text. The [runbook](RUNBOOK.md) includes a synthetic restore drill, deployment boundaries, alert proposals and rollback steps. The [developer guide](PROJECT_GUIDE.md) follows a goal from planning through focus and reporting.
+
+Local M11 checks passed through staging preflight. The Windows browser run timed out in six desktop cases. Five passed on serial retry and one passed with longer diagnostic waits. A clean hosted run using the standard timeouts, plus the requested performance suite, is the next merge gate. See [the P0 review](BETA_REVIEW.md).

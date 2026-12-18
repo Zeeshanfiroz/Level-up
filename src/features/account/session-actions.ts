@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getAuth } from "@/server/auth";
+import { reportFailure } from "@/server/operations";
 
 export async function startGoogleSignIn() {
   const requestHeaders = await headers();
@@ -16,7 +17,10 @@ export async function startGoogleSignIn() {
         disableRedirect: true,
       },
     })
-    .catch(() => null);
+    .catch(() => {
+      reportFailure("google_sign_in");
+      return null;
+    });
   redirect(result?.url || "/sign-in?retry=1");
 }
 

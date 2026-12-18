@@ -15,3 +15,5 @@
 - Reports show rolling seven and thirty day periods. Corrected task and routine data and current calendar edits can change previous totals. Plan versions preserve the original approved schedule separately. Goal detail and aggregate reports credit elapsed time on the local finish date. A long session crossing midnight is counted on that one day.
 
 - Plan creation accepts up to 100 milestones and 100 tasks in one submission. Add more from goal details. Personal timelines use supported civil dates from 1900 through 9998. Shortening a saved plan requires moving any affected dated work into range first.
+
+- This Windows checkout experienced heavy local contention during M11. The default browser suite timed out in six desktop cases and required retesting. Local and hosted performance numbers describe their respective test machines. Off-host recovery, real-user latency and manual accessibility review remain unverified.

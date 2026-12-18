@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  logging: {
+    incomingRequests: false,
+    serverFunctions: false,
+    browserToTerminal: false,
+  },
   async headers() {
     return [
       {

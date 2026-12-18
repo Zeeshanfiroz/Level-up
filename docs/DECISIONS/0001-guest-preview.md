@@ -1,5 +1,3 @@
-# ADR 0001: Limited guest preview
+# ADR 0001 · Guest exploration
 
-Status: proposed, awaiting full application verification.
-
-Reuse the existing stack and lockfile. Guest tasks use versioned local storage for exploration only; future account data is server-authoritative. No guest XP, account migration, cloud sync or offline PWA is claimed. Concurrent tab edits can conflict. Invalid stored data is rejected rather than silently overwritten. System theme follows OS preference; manual theme controls remain pending.
+Accepted. Browser-local guest tasks use versioned storage. Invalid stored data triggers a warning. An explicit signed-in import copies eligible tasks into the private workspace and retains the browser copy. Guests earn no server XP. Guest edits in concurrent tabs can conflict. The public theme follows the device until the user chooses a light or dark override. Offline synchronization remains outside P0.

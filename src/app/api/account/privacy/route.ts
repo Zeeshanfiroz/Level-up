@@ -1,4 +1,5 @@
 import { getAuth } from "@/server/auth";
+import { reportFailure } from "@/server/operations";
 import { getDatabase } from "@/server/db";
 import { getServerEnv } from "@/server/env";
 import { readSmallJson } from "@/server/small-json";
@@ -62,6 +63,12 @@ export async function POST(request: Request) {
       headers.append("Set-Cookie", cookie);
     return Response.json({ deleted: true }, { headers });
   } catch {
-    return error(503, "SERVICE_UNAVAILABLE");
+    return Response.json(
+      {
+        error: "SERVICE_UNAVAILABLE",
+        incident: reportFailure("account_privacy"),
+      },
+      { status: 503, headers: noStore },
+    );
   }
 }

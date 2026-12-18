@@ -10,6 +10,7 @@ import { serverEnvSchema } from "../../src/server/env-schema";
 export const test = base.extend<{
   signInToTestAccount: (options?: {
     expiredFreshness?: boolean;
+    prepare?: (db: PrismaClient, userId: string) => Promise<void>;
   }) => Promise<void>;
 }>({
   signInToTestAccount: async ({ context }, runTest) => {
@@ -47,6 +48,7 @@ export const test = base.extend<{
             }),
           );
           users.push(user.id);
+          await options?.prepare?.(db, user.id);
           const cookies = await helpers.getCookies({ userId: user.id });
           if (options?.expiredFreshness) {
             await db.session.updateMany({
