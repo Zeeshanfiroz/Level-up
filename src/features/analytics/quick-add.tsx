@@ -46,7 +46,7 @@ export function QuickAdd({ today }: { today: string }) {
           aria-label="Task for today"
           id="quick-add"
           placeholder="Add a task for today"
-          className="min-w-0 grow rounded-md border border-input bg-surface px-3 py-2"
+          className="min-w-0 flex-1 rounded-md border border-input bg-surface px-3 py-2"
         />
         <Button disabled={pending || !title.trim()} type="submit">
           {pending ? "Adding…" : "Add task"}

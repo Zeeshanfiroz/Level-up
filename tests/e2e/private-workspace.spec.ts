@@ -28,14 +28,16 @@ test("private preferences persist and sign-out revokes the session", async ({
   await signInToTestAccount();
   await page.goto("/workspace");
   await expect(
-    page.getByRole("heading", { name: "My workspace" }),
+    page.getByRole("heading", { name: "Today", exact: true }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Profile and settings" }).click();
   await page.getByLabel("Daily time budget (minutes)").fill("90");
   await page.getByLabel("Time zone", { exact: true }).fill("Asia/Kolkata");
   await page.getByLabel("Workspace theme").selectOption("dark");
   await page.getByRole("button", { name: "Save settings" }).click();
   await expect(page.getByRole("status")).toHaveText("Settings saved.");
   await page.reload();
+  await page.getByRole("button", { name: "Profile and settings" }).click();
   await expect(page.getByLabel("Daily time budget (minutes)")).toHaveValue(
     "90",
   );
@@ -48,6 +50,7 @@ test("private preferences persist and sign-out revokes the session", async ({
   await expect(page).toHaveURL(/\/sign-in$/);
   await signInToTestAccount();
   await page.goto("/workspace");
+  await page.getByRole("button", { name: "Profile and settings" }).click();
   await expect(page.getByLabel("Daily time budget (minutes)")).toHaveValue(
     "60",
   );

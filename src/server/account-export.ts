@@ -63,6 +63,7 @@ function collections(
         orderBy: { version: "asc" },
         select: {
           version: true,
+          breakMinutes: true,
           status: true,
           start: true,
           items: true,
@@ -116,6 +117,7 @@ export function exportWorkspace(db: PrismaClient, userId: string) {
               createdAt: true,
               updatedAt: true,
               settings: true,
+              coachUsage: { select: { day: true, requests: true } },
               accounts: {
                 select: { providerId: true, createdAt: true },
                 orderBy: { providerId: "asc" },

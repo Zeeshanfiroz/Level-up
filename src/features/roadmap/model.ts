@@ -35,6 +35,15 @@ export const step = z.strictObject({
   to: clock,
   edited: z.boolean(),
   omitted: z.boolean(),
+  original: z
+    .strictObject({
+      id: z.uuid(),
+      revision: z.number().int().positive(),
+      day: civilDate,
+      from: clock,
+      to: clock,
+    })
+    .optional(),
 });
 export const steps = z
   .array(step)
@@ -48,10 +57,11 @@ export const dependencyInput = z
   })
   .refine((i) => i.taskId !== i.prerequisiteId);
 export const roadmapInput = z.strictObject({
-  action: z.enum(["generate", "save", "approve", "discard"]),
+  action: z.enum(["replan", "generate", "save", "approve", "discard"]),
   version: z.number().int().nonnegative(),
   start: civilDate.refine((day) => day <= "9998-12-20"),
   items: steps,
+  breakMinutes: z.number().int().min(0).max(60).optional(),
 });
 export type RoadmapInput = z.infer<typeof roadmapInput>;
 export type Step = z.infer<typeof step>;
@@ -81,6 +91,7 @@ export type Context = {
   today: string;
   now: string;
   capacity: number;
+  breakMinutes?: number;
   availability: Availability;
   busy: Reservation[];
   work: Work[];
@@ -136,6 +147,16 @@ export function problem(context: Context, booked: Reservation[], item: Step) {
   const sameDay = booked.filter((b) => b.day === day);
   if (sameDay.some((b) => b.from < to && b.to > from))
     return "This time overlaps another booking.";
+  const gap = context.breakMinutes ?? 0;
+  if (
+    gap &&
+    sameDay.some(
+      (b) =>
+        minutes(b.from) < minutes(to) + gap &&
+        minutes(b.to) + gap > minutes(from),
+    )
+  )
+    return `Leave a ${gap}-minute break between blocks.`;
   if (sameDay.reduce((n, b) => n + b.minutes, 0) + duration > context.capacity)
     return "This exceeds your shared daily budget.";
   if (
@@ -206,9 +227,10 @@ function findSlot(
         if (b.taskId && work.after.includes(b.taskId))
           start = Math.max(start, minutes(b.to));
       }
+      const gap = context.breakMinutes ?? 0;
       for (const b of reservations) {
-        if (minutes(b.from) >= start + work.minutes) break;
-        start = Math.max(start, minutes(b.to));
+        if (minutes(b.from) >= start + work.minutes + gap) break;
+        start = Math.max(start, minutes(b.to) + gap);
       }
       if (start + work.minutes > minutes(window.to)) continue;
       const item = {

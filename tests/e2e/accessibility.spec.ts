@@ -69,7 +69,7 @@ test("supports keyboard commands, visible focus, dismissal and skip navigation",
   ).toHaveAttribute("aria-current", "page");
   await page.getByRole("link", { name: "Overview", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "My workspace" }),
+    page.getByRole("heading", { name: "Today", exact: true }),
   ).toBeVisible();
   await page.keyboard.press("Control+k");
   await search.press("Enter");
@@ -90,12 +90,16 @@ test("checks core workflows, contrast and responsive widths across themes", asyn
   await expect(page.getByRole("dialog")).toBeVisible();
   await audit(page, "Commands dialog");
   await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Profile and settings" }).click();
   await page.getByLabel("Workspace theme").selectOption("dark");
   await page.getByRole("button", { name: "Save settings" }).click();
   await expect(page.getByText("Settings saved.")).toBeVisible();
   await expect(page.locator("aside")).toHaveCSS("color-scheme", "dark");
+  await page.keyboard.press("Escape");
   await audit(page, "Dark overview");
   for (const view of [
+    "planner",
+    "coach",
     "tasks",
     "routines",
     "goals",
@@ -116,7 +120,7 @@ test("checks core workflows, contrast and responsive widths across themes", asyn
   await audit(page, "Tablet challenge editor");
   await page.getByRole("link", { name: "Overview", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "My workspace" }),
+    page.getByRole("heading", { name: "Today", exact: true }),
   ).toBeVisible();
   await audit(page, "Tablet overview");
 });

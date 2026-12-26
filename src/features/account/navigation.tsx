@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "@/components/ui/identity";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -19,50 +20,77 @@ const destinations = [
 const commands = [
   { href: "/workspace#quick-add", label: "Add a task for today" },
   ...destinations,
+  { href: "/workspace/coach", label: "AI Coach" },
+  { href: "/workspace/planner", label: "Planner" },
   {
     href: "/workspace/goals/challenges?mode=personal",
     label: "Create a personal plan",
   },
   { href: "/workspace/goals/challenges", label: "Explore optional challenges" },
-  { href: "/workspace#preferences", label: "Planning preferences" },
+  { href: "#profile", label: "Planning preferences" },
 ];
 
 export function WorkspaceNavigation() {
   const path = usePathname();
-  const nav = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const node = nav.current?.querySelector('[aria-current="page"]');
-    if (
-      node instanceof HTMLElement &&
-      nav.current &&
-      nav.current.scrollWidth > nav.current.clientWidth
-    ) {
-      const offset =
-        node.offsetLeft - (nav.current.clientWidth - node.offsetWidth) / 2;
-      nav.current.scrollLeft = Math.max(0, offset);
-    }
-  }, [path]);
+  const active =
+    path === "/workspace" || path === "/workspace/focus"
+      ? "today"
+      : path === "/workspace/coach"
+        ? "coach"
+        : ["/workspace/analytics", "/workspace/rewards"].includes(path)
+          ? "progress"
+          : "planner";
   return (
     <nav
-      ref={nav}
-      aria-label="Workspace tools"
-      className="relative -mx-1 flex gap-1 overflow-x-auto p-1 lg:flex-col lg:overflow-visible"
+      aria-label="Main sections"
+      className="fixed inset-x-0 bottom-0 z-20 flex justify-around gap-1 border-t border-line bg-surface px-2 py-2 pb-[max(.5rem,env(safe-area-inset-bottom))] md:static md:border-0 md:p-0"
     >
-      {destinations.map(({ label, href }) => {
-        const current =
-          path === href ||
-          (href !== "/workspace" && path.startsWith(href + "/"));
-        return (
+      {(
+        [
+          ["today", "Today", "/workspace"],
+          ["planner", "Planner", "/workspace/planner"],
+          ["coach", "AI Coach", "/workspace/coach"],
+          ["progress", "Progress", "/workspace/analytics"],
+        ] as const
+      ).map(([icon, label, url]) => (
+        <Link
+          key={url}
+          href={url}
+          aria-current={active === icon ? "page" : undefined}
+          className="flex min-w-[21%] flex-col items-center gap-1 rounded-xl px-2 py-2 text-xs font-semibold text-muted hover:bg-background aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground md:min-w-0 md:flex-row md:gap-2 md:px-2 lg:px-4 md:py-2.5 md:text-sm"
+        >
+          <Icon name={icon} />
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+export function Tools() {
+  const path = usePathname();
+  return (
+    <nav
+      aria-label="Workspace tools"
+      className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-5 gap-y-3 border-t border-line p-6 text-xs text-muted"
+    >
+      {destinations
+        .filter(
+          (d) =>
+            !d.href.endsWith("privacy") &&
+            !(d.href.endsWith("focus") && path === "/workspace"),
+        )
+        .map((d) => (
           <Link
-            key={href}
-            href={href}
-            aria-current={current ? "page" : undefined}
-            className="shrink-0 rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-background hover:text-foreground aria-current:bg-accent aria-current:font-semibold aria-current:text-accent-foreground"
+            key={d.href}
+            className="hover:text-primary hover:underline aria-[current=page]:font-bold"
+            aria-current={path === d.href ? "page" : undefined}
+            href={d.href}
+            prefetch={false}
           >
-            {label}
+            {d.label}
           </Link>
-        );
-      })}
+        ))}
     </nav>
   );
 }
@@ -112,6 +140,10 @@ export function Commands() {
   function go(href: string) {
     previousFocus.current = null;
     modal.current?.close();
+    if (href === "#profile") {
+      document.getElementById("profile")?.click();
+      return;
+    }
     const [base, hash] = href.split("#");
     if (hash && base === window.location.pathname) {
       document.getElementById(hash)?.focus();
@@ -136,10 +168,11 @@ export function Commands() {
         className="lg:w-full lg:justify-between"
         onClick={open}
       >
-        Commands{" "}
+        <Icon name="search" size={17} />
+        <span className="sr-only">Commands</span>
         <kbd
           aria-hidden="true"
-          className="ml-2 hidden text-xs text-muted sm:inline"
+          className="ml-2 hidden text-xs text-muted lg:inline"
         >
           Ctrl K
         </kbd>

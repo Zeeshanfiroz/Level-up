@@ -23,6 +23,7 @@ const signatures = [
 ];
 const secrets = [
   "GOOGLE_CLIENT_SECRET",
+  "LEVELUP_AI_KEY",
   "BETTER_AUTH_SECRET",
   "POSTGRES_PASSWORD",
   "DATABASE_URL",
