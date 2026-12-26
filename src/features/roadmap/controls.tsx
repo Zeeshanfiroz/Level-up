@@ -354,8 +354,9 @@ export function Preview({
                   )}
                   <label className="block">
                     Roadmap step
-                    <input
-                      className={field}
+                    <textarea
+                      rows={2}
+                      className={field + " resize-y [field-sizing:content]"}
                       required
                       maxLength={120}
                       value={item.title}

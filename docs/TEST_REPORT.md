@@ -161,3 +161,5 @@ Targeted Vitest cases passed for provider contract, quota, fallback, dependencie
 The focused daily, analytics and account privacy PostgreSQL tests passed. Browser tests exercise a reminder, explicit offline note storage, completion after reconnect, note recovery, save and weekly review. See PERFORMANCE.md for the 500-task database comparison.
 
 Local `npm run verify` passed 38 unit, 18 database, 2 staging and 62 browser cases, schema and migration checks, formatting, lint, types and production build. `npm run verify:security` scanned 243 tracked files and 32 browser assets and reported zero vulnerabilities. Rendered checks at 390, 768 and 1360 pixels found no document overflow. The phone preview exposed long step names in single-line fields. A follow-up adjusts the editors to wrap titles.
+
+The wrapping editor passed both roadmap cases. The coach test then found an ambiguous implicit textarea label. Explicit label association fixed it. Both coach cases passed on the rebuilt app. Inspected the wrapped draft at phone width and rechecked all three viewport sizes.

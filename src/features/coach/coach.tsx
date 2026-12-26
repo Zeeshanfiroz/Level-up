@@ -203,11 +203,16 @@ export function Coach(props: Props) {
                   Each task depends on the previous one.
                 </p>
                 {plan.tasks.map((t, i) => (
-                  <div key={i} className="flex items-end gap-2">
-                    <label className="min-w-0 flex-1">
-                      Step {i + 1}
-                      <input
-                        className="field"
+                  <div
+                    key={i}
+                    className="grid grid-cols-[1fr_auto] items-end gap-2 rounded-xl border border-line p-3 sm:grid-cols-[1fr_auto_auto] sm:items-start sm:border-0 sm:p-0"
+                  >
+                    <div className="col-span-2 min-w-0 sm:col-span-1">
+                      <label htmlFor={"coach-step-" + i}>Step {i + 1}</label>
+                      <textarea
+                        id={"coach-step-" + i}
+                        rows={2}
+                        className="field resize-y [field-sizing:content]"
                         required
                         maxLength={120}
                         value={t.title}
@@ -219,11 +224,11 @@ export function Coach(props: Props) {
                           })
                         }
                       />
-                    </label>
-                    <label className="w-20">
+                    </div>
+                    <label className="flex items-center gap-2 sm:block sm:w-22">
                       Minutes
                       <input
-                        className="field"
+                        className="field max-w-22"
                         type="number"
                         required
                         min={5}
@@ -243,6 +248,7 @@ export function Coach(props: Props) {
                     <Button
                       type="button"
                       variant="outline"
+                      className="sm:mt-7"
                       disabled={plan.tasks.length === 1}
                       aria-label={"Remove step " + (i + 1)}
                       onClick={() =>
