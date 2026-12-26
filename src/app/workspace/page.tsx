@@ -1,17 +1,26 @@
-import { AccountPreferences } from "@/features/account/preferences";
-import { requireUser, workspaceSettings } from "@/server/session";
+import { sessionMarker } from "@/server/account-privacy";
+import {
+  currentSession,
+  requireUser,
+  workspaceSettings,
+} from "@/server/session";
 import { Overview } from "@/features/analytics/overview";
 
-export const metadata = { title: "My workspace · LevelUp" };
-
+export const metadata = { title: "Today · LevelUp" };
 export default async function WorkspacePage() {
-  const settings = await workspaceSettings();
-  const user = await requireUser();
+  const [settings, user, session] = await Promise.all([
+    workspaceSettings(),
+    requireUser(),
+    currentSession(),
+  ]);
+  if (!session) return null;
   return (
-    <main className="mx-auto max-w-4xl space-y-8 px-6 py-8">
-      <h1 className="text-3xl font-semibold">My workspace</h1>
-      <Overview userId={user.id} settings={settings} />
-      <AccountPreferences initial={settings} />
+    <main className="wrap max-w-6xl space-y-6">
+      <Overview
+        marker={sessionMarker(session.session.id)}
+        userId={user.id}
+        settings={settings}
+      />
     </main>
   );
 }

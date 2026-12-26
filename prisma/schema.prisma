@@ -28,6 +28,8 @@ model User {
   personalRewards PersonalReward[]
   focusSessions FocusSession[]
   planVersions PlanVersion[]
+  coachUsage CoachUsage?
+  dailyNotes DailyNote[]
 
   @@map("user")
 }
@@ -359,6 +361,7 @@ model TaskDependency {
 }
 
 model PlanVersion {
+  breakMinutes Int @default(0)
   userId String
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
   version Int
@@ -402,4 +405,22 @@ model PracticeEntry {
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   @@index([goalId,day,createdAt,id])
   @@map("practice_entry")
+}
+
+model CoachUsage {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  day DateTime @db.Date
+  requests Int
+  @@map("coach_usage")
+}
+
+model DailyNote {
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  day DateTime @db.Date
+  body String @db.VarChar(2000)
+  revision Int @default(1)
+  @@id([userId,day])
+  @@map("daily_note")
 }

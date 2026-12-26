@@ -1,3 +1,4 @@
+import { coachConfig } from "@/server/coach-provider";
 import Link from "next/link";
 import { requireUser, workspaceSettings } from "@/server/session";
 import { getDatabase } from "@/server/db";
@@ -12,7 +13,16 @@ import { roadmapContext } from "@/server/roadmap-context";
 
 export const metadata = { title: "Roadmap · LevelUp" };
 
-export default async function RoadmapPage() {
+export default async function RoadmapPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ gap?: string }>;
+}) {
+  const requested = Number((await searchParams).gap);
+  const gap =
+    Number.isInteger(requested) && requested >= 0 && requested <= 60
+      ? requested
+      : 5;
   const user = await requireUser(),
     db = getDatabase(),
     now = new Date();
@@ -50,7 +60,16 @@ export default async function RoadmapPage() {
   const first =
     draft?.start.toISOString().slice(0, 10) ?? localDay(now, settings.timeZone);
   const items = draft ? steps.parse(draft.items) : [];
-  const current = draft ? await roadmapContext(db, userId, first, now) : null;
+  const current = draft
+    ? await roadmapContext(
+        db,
+        userId,
+        first,
+        now,
+        items.some((i) => i.original),
+      )
+    : null;
+  if (current) current.context.breakMinutes = draft?.breakMinutes ?? 0;
   const unavailable =
     current?.context.work.filter(
       (w) => !items.some((item) => item.key === w.key),
@@ -111,7 +130,9 @@ export default async function RoadmapPage() {
             href={{
               pathname: "/workspace/calendar",
               query: {
-                day: latest.start.toISOString().slice(0, 10),
+                day:
+                  steps.parse(latest.items).find((i) => !i.omitted)?.day ??
+                  latest.start.toISOString().slice(0, 10),
                 view: "week",
               },
             }}
@@ -145,6 +166,8 @@ export default async function RoadmapPage() {
           capacity={settings.dailyMinutes}
           draft={Boolean(draft)}
           initial={items}
+          gap={draft?.breakMinutes ?? gap}
+          aiAvailable={Boolean(coachConfig())}
           goalNames={Object.fromEntries(
             goals.map((goal) => [goal.id, goal.title]),
           )}
@@ -164,7 +187,9 @@ export default async function RoadmapPage() {
                       !current?.context.busy.some((b) => b.taskId === id),
                   )
                     ? "Waiting for a prerequisite"
-                    : "No available slot within the dates and budget"}
+                    : "No slot before " +
+                      work.latest +
+                      " within your hours, breaks and budget"}
                 </li>
               ))}
             </ul>

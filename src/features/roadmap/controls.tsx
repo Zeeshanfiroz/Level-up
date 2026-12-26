@@ -1,6 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
+import { Conversation } from "@/features/coach/conversation";
 import { changeRoadmap } from "./actions";
 import {
   type Availability,
@@ -52,11 +53,6 @@ export function AvailabilityForm({
 }) {
   const [slots, setSlots] = useState(rows);
   const { save, pending, status } = useSave();
-  function update(index: number, values: Partial<Availability[number]>) {
-    setSlots(
-      slots.map((row, i) => (i === index ? { ...row, ...values } : row)),
-    );
-  }
   return (
     <form
       onSubmit={(e) => {
@@ -65,78 +61,95 @@ export function AvailabilityForm({
       }}
     >
       <fieldset className="space-y-3 py-3" disabled={pending}>
-        {slots.map((row, index) => (
-          <div
-            key={index}
-            className="grid grid-cols-2 items-end gap-2 sm:grid-cols-4"
-          >
-            <label>
-              Weekday
-              <select
-                className={field}
-                value={row.weekday}
-                onChange={(e) =>
-                  update(index, { weekday: Number(e.target.value) })
-                }
-              >
-                {weekdays.map((name, i) => (
-                  <option key={name} value={i}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Available from
-              <input
-                required
-                type="time"
-                className={field}
-                value={row.from}
-                onChange={(e) => update(index, { from: e.target.value })}
-              />
-            </label>
-            <label>
-              Available until
-              <input
-                required
-                type="time"
-                className={field}
-                value={row.to}
-                onChange={(e) => update(index, { to: e.target.value })}
-              />
-            </label>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setSlots(slots.filter((_, i) => i !== index))}
-            >
-              Remove window
-            </Button>
-          </div>
-        ))}
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={slots.length >= 28}
-            onClick={() =>
-              setSlots([
-                ...slots,
-                { weekday: (slots.length + 1) % 7, from: "09:00", to: "10:00" },
-              ])
-            }
-          >
-            Add window
-          </Button>
-          <Button type="submit">Save availability</Button>
-        </div>
+        <WindowEditor slots={slots} setSlots={setSlots} />
+        <Button type="submit">Save availability</Button>
       </fieldset>
       {status}
     </form>
   );
 }
 
+export function WindowEditor({
+  slots,
+  setSlots,
+}: {
+  slots: Availability;
+  setSlots: (v: Availability) => void;
+}) {
+  function update(index: number, values: Partial<Availability[number]>) {
+    setSlots(
+      slots.map((row, i) => (i === index ? { ...row, ...values } : row)),
+    );
+  }
+  return (
+    <div className="space-y-2">
+      {slots.map((row, index) => (
+        <div
+          key={index}
+          className="grid grid-cols-2 items-end gap-2 sm:grid-cols-4"
+        >
+          <label>
+            Weekday
+            <select
+              className={field}
+              value={row.weekday}
+              onChange={(e) =>
+                update(index, { weekday: Number(e.target.value) })
+              }
+            >
+              {weekdays.map((name, i) => (
+                <option key={name} value={i}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Available from
+            <input
+              required
+              type="time"
+              className={field}
+              value={row.from}
+              onChange={(e) => update(index, { from: e.target.value })}
+            />
+          </label>
+          <label>
+            Available until
+            <input
+              required
+              type="time"
+              className={field}
+              value={row.to}
+              onChange={(e) => update(index, { to: e.target.value })}
+            />
+          </label>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setSlots(slots.filter((_, i) => i !== index))}
+          >
+            Remove window
+          </Button>
+        </div>
+      ))}
+
+      <Button
+        type="button"
+        variant="outline"
+        disabled={slots.length >= 28}
+        onClick={() =>
+          setSlots([
+            ...slots,
+            { weekday: (slots.length + 1) % 7, from: "09:00", to: "10:00" },
+          ])
+        }
+      >
+        Add window
+      </Button>
+    </div>
+  );
+}
 type Task = { id: string; title: string };
 export function Dependencies({
   tasks,
@@ -230,6 +243,8 @@ export function Preview({
   draft,
   goalNames,
   capacity,
+  gap,
+  aiAvailable,
 }: {
   initial: Step[];
   version: number;
@@ -238,8 +253,11 @@ export function Preview({
   draft: boolean;
   goalNames: Record<string, string>;
   capacity: number;
+  gap: number;
+  aiAvailable: boolean;
 }) {
   const [items, setItems] = useState(initial);
+  const [pause, setPause] = useState(gap);
   const [start, setStart] = useState(first);
   const { save, pending, status } = useSave();
   function update(key: string, values: Partial<Step>) {
@@ -258,7 +276,7 @@ export function Preview({
     )
       return;
     save(
-      { action, version, start, items },
+      { action, version, start, items, breakMinutes: pause },
       action === "approve"
         ? "Plan approved. Open the calendar to review it."
         : "Plan saved.",
@@ -269,6 +287,18 @@ export function Preview({
   return (
     <div className="space-y-4">
       <fieldset disabled={pending} className="space-y-4">
+        <label className="block max-w-xs">
+          Break between blocks (minutes)
+          <input
+            type="number"
+            min={0}
+            max={60}
+            className={field}
+            value={pause}
+            disabled={draft}
+            onChange={(e) => setPause(Number(e.target.value))}
+          />
+        </label>
         {!draft ? (
           <label className="block max-w-xs">
             Week starting
@@ -287,19 +317,27 @@ export function Preview({
               Draft {version} · {first} – {last}. Edit a title or time to keep
               that step during regeneration.
             </p>
+            {items.length > 0 && (
+              <Conversation
+                items={items}
+                apply={setItems}
+                available={aiAvailable}
+              />
+            )}
             <ol className="space-y-3">
-              {items.map((item) => (
+              {items.map((item, index) => (
                 <li
                   key={item.key}
                   className="space-y-3 rounded-lg border border-line bg-surface p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <strong className="wrap-anywhere">
-                      {goalNames[item.goalId] ?? "Inactive goal"}
+                      {index + 1}. {goalNames[item.goalId] ?? "Inactive goal"}
                     </strong>
                     <label>
                       <input
                         type="checkbox"
+                        disabled={Boolean(item.original)}
                         checked={!item.omitted}
                         onChange={(e) =>
                           update(item.key, { omitted: !e.target.checked })
@@ -308,10 +346,17 @@ export function Preview({
                       Include step
                     </label>
                   </div>
+                  {item.original && (
+                    <p className="text-sm text-muted">
+                      Currently booked {item.original.day} ·{" "}
+                      {item.original.from}–{item.original.to}
+                    </p>
+                  )}
                   <label className="block">
                     Roadmap step
-                    <input
-                      className={field}
+                    <textarea
+                      rows={2}
+                      className={field + " resize-y [field-sizing:content]"}
                       required
                       maxLength={120}
                       value={item.title}
@@ -367,7 +412,7 @@ export function Preview({
             </ol>
             {days.length > 0 && (
               <section>
-                <h3 className="font-semibold">Proposed additions</h3>
+                <h3 className="font-semibold">Proposed schedule</h3>
                 {days.map((day) => (
                   <p key={day}>
                     {day} ·{" "}
@@ -395,6 +440,11 @@ export function Preview({
           >
             {draft ? "Regenerate suggestions" : "Preview roadmap"}
           </Button>
+          {!draft && (
+            <Button variant="outline" onClick={() => act("replan")}>
+              Replan upcoming tasks
+            </Button>
+          )}
           {draft && (
             <>
               <Button variant="outline" onClick={() => act("save")}>

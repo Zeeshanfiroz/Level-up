@@ -17,6 +17,13 @@ The 2026-12-17 update makes a personal plan the primary guided path. People can 
 
 P0 also includes landing, authentication, onboarding, tasks and habits, recurrence, calendar, transactional XP and streaks, a real-data dashboard, responsive UI, export and deletion, testing, security review and deployment configuration. Reusable schedules and optional challenges build on the universal planner. The Job-Ready Challenge is an opt-in example with editable milestones, trackers and times. Universal planning and tracking must work end to end before extending templates or adding unrelated features.
 
-P1 adds offline synchronization, notifications, journal, coaching, weekly reviews, support, admin, analytics and entitlements. P2 requires explicit product review and approval. No paid services or public deployment without approval.
+## Approved AI-first experience
+
+The following scope supersedes the earlier deferrals for coaching, notes, reminders, weekly review and limited offline use. Preserve the verified foundation, private workspaces, manual tools, exports and accessibility.
+
+- Today shows ready tasks with one-click completion, the local timeline and focus. Planner brings together goals, tasks, routines, availability and the calendar. AI Coach asks goal-specific questions and proposes editable work. Progress compares actual time and completion with the plan. Settings live in the profile menu. Rewards are optional.
+- Collect constraints, a deadline and an optional custom metric. Show the steps and estimates before creating any goal or tasks. Preview seven days of work across goals with availability, shared capacity, breaks, deadlines and dependencies. Allow conversational and manual edits. Only explicit approval may change the calendar. Preserve existing bookings and reject stale previews.
+- Use real progress to suggest adjustments. The coach can recommend changes but cannot execute actions. Use an opt-in server-only provider with bounded costs, validated JSON and a deterministic local fallback. Never enable billing or publish credentials.
+- Then support lightweight notes, reminders, a weekly review and useful offline work with visible reconnect and conflict handling. Keep private data out of public caches. Defer payments, community and nonessential administration. No paid services, production migration or public deployment without approval.
 
 Follow the milestone acceptance criteria in ROADMAP.md and the verification and approval rules in AGENTS.md. M01 is a limited local guest preview, not a release candidate.

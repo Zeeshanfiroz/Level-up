@@ -8,6 +8,16 @@
 - Keep docs/PROGRESS.md and docs/TEST_REPORT.md accurate. Record commands, outcomes, unresolved blockers, and next steps. Never claim a check passed without execution evidence.
 - Continue independent authorized work when blocked. After three materially different unsuccessful repairs, document the blocker and proceed with independent work.
 
+## Efficiency
+
+- Read only documentation and source files relevant to the current task. Avoid unnecessary exhaustive repository scans.
+- Reuse existing implementations and components.
+- Keep progress summaries concise.
+- Prefer targeted tests during development. Avoid repeating successful checks unless relevant changes warrant a rerun.
+- Run all mandatory verification before completing a milestone or merging.
+- Preserve security, correctness, and existing test coverage.
+- Set measurable acceptance criteria and bound the number of improvement iterations. Stop when the approved requirements are verified.
+
 ## Code and architecture
 
 - Use strict TypeScript. Avoid any, unsafe casts, unchecked assertions, and suppressed compiler errors.

@@ -153,3 +153,11 @@ Local M11 checks passed through staging preflight. The Windows browser run timed
 [GitHub Actions run 50241006967](https://github.com/Zeeshanfiroz/Level-up/actions/runs/50241006967) passed for `c3fad14` on [PR #18](https://github.com/Zeeshanfiroz/Level-up/pull/18). All 58 Chromium cases passed under the normal configuration, including the six Windows timeout cases. All six measurements passed. The [performance report](PERFORMANCE.md) records the CI values and the slower Windows run separately.
 
 The P0 application is ready for human beta review. No public deployment, paid provisioning or production database changes were made. The target-environment and launch decisions remain open in [the checklist](RELEASE_CHECKLIST.md). P1 and P2 remain deferred.
+
+## M12 · Four sections and coached planning
+
+Today, Planner, AI Coach and Progress retain the private tools and the manual workflow. Profile contains settings. Goal creation and calendar changes require separate approval. The coach defaults to local suggestions. Approved providers require server configuration and user opt-in. The planner enforces due dates and breaks and can replan future task bookings in place. See the runbook for operating limits.
+
+## M13 · Daily tools
+
+Today supports a daily note, optional booking reminders and reconnect review for pending completions. Progress combines weekly review, notes and coach suggestions. The runbook describes tab lifetime, browser permissions and conflict handling. Saved notes use owner-scoped revisions and participate in export and account deletion.

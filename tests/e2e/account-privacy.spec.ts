@@ -13,6 +13,7 @@ test("downloads private data, allows cancellation and revokes the deleted synthe
   await signInToTestAccount();
   const saved = await context.cookies();
   await page.goto("/workspace");
+  await page.getByRole("button", { name: "Profile and settings" }).click();
   await page.getByRole("link", { name: "Data and privacy" }).click();
   await expect(
     page.getByRole("button", { name: "Download my data" }),

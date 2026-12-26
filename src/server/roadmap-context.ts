@@ -18,6 +18,7 @@ export async function roadmapContext(
   userId: string,
   start: string,
   now: Date,
+  replan = false,
 ) {
   const settings = await tx.userSettings.findUnique({ where: { userId } });
   const zone = settings?.timeZone ?? "UTC",
@@ -77,14 +78,19 @@ export async function roadmapContext(
     },
   });
   const busy = await tx.$queryRaw<
-    (Reservation & { id: string; revision: number })[]
+    (Reservation & {
+      id: string;
+      revision: number;
+      title: string;
+      future: boolean;
+    })[]
   >`
     WITH days AS (
       SELECT ${weekStart}::date+n AS d FROM generate_series(0,${end}::date-${weekStart}::date-1) n
     ), bounds AS (
       SELECT d,d::timestamp AT TIME ZONE ${zone} AS lo,(d+1)::timestamp AT TIME ZONE ${zone} AS hi FROM days
     )
-    SELECT b.id,b.revision,b."goalId",b."taskId",d::text AS day,
+    SELECT b.id,b.revision,b.title,b.start > ${now} AS future,b."goalId",b."taskId",d::text AS day,
       to_char(greatest(start,lo) AT TIME ZONE ${zone},'HH24:MI') AS "from",
       CASE WHEN b."end">=hi THEN '24:00' ELSE to_char(b."end" AT TIME ZONE ${zone},'HH24:MI') END AS "to",
       extract(epoch FROM least(b."end",hi)-greatest(start,lo))::float8/60 AS minutes
@@ -101,6 +107,20 @@ export async function roadmapContext(
     _avg: { elapsedMs: true },
     orderBy: { goalId: "asc" },
   });
+  // Only single, unstarted, task-linked bookings in this week can move.
+  const movable = replan
+    ? busy.filter(
+        (b) =>
+          b.future &&
+          b.day >= start &&
+          b.day <= last &&
+          b.to !== "24:00" &&
+          b.taskId &&
+          tasks.some((t) => t.id === b.taskId && t.goalId === b.goalId) &&
+          busy.filter((other) => other.taskId === b.taskId).length === 1,
+      )
+    : [];
+  const fixed = busy.filter((b) => !movable.includes(b));
   const byGoal: Work[][] = [];
   for (const goal of goals) {
     const work: Work[] = [];
@@ -118,14 +138,19 @@ export async function roadmapContext(
       daily: goal.dailyMinutes,
       weekly: goal.weeklyMinutes,
     };
+    const latest = (due: Date | null) =>
+      due && dateText(due) < defaults.latest ? dateText(due) : defaults.latest;
     for (const task of assigned) {
-      if (busy.some((b) => b.taskId === task.id && b.day >= start)) continue;
+      if (fixed.some((b) => b.taskId === task.id && b.day >= start)) continue;
+      const original = movable.find((b) => b.taskId === task.id);
       work.push({
         ...defaults,
+        latest: latest(task.dueDate),
         key: task.id,
         taskId: task.id,
-        title: task.title,
+        title: original?.title ?? task.title,
         minutes:
+          original?.minutes ??
           task.estimateMinutes ??
           Math.min(estimate, goal.dailyMinutes ?? estimate),
         after: task.dependencies.map((link) => link.prerequisiteId),
@@ -137,6 +162,7 @@ export async function roadmapContext(
         : [
             {
               id: goal.id,
+              due: null,
               title: ("Define the next step for " + goal.title).slice(0, 120),
             },
           ];
@@ -147,6 +173,7 @@ export async function roadmapContext(
           break;
         work.push({
           ...defaults,
+          latest: latest(item.due),
           key: "step/" + item.id,
           taskId: null,
           title: item.title,
@@ -178,7 +205,7 @@ export async function roadmapContext(
     now: clock,
     capacity,
     availability,
-    busy,
+    busy: fixed,
     work,
   };
   const hash = createHash("sha256")
@@ -188,7 +215,17 @@ export async function roadmapContext(
         tasks,
         availability,
         zone,
-        busy,
+        busy: busy.map((b) => [
+          b.id,
+          b.revision,
+          b.taskId,
+          b.day,
+          b.from,
+          b.to,
+          b.minutes,
+          b.goalId,
+        ]),
+        moving: movable.map((b) => b.id),
         capacity,
         work,
       }),
@@ -196,6 +233,7 @@ export async function roadmapContext(
     .digest("hex");
   return {
     context,
+    movable,
     zone,
     hash,
     tooLarge:

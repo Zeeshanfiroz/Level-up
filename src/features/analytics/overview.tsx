@@ -1,225 +1,269 @@
+import { NotePad } from "@/features/daily/note";
+import { Reminders } from "@/features/daily/reminders";
 import Link from "next/link";
-import { clockText } from "@/features/focus/model";
 import { localDay } from "@/features/routines/schedule";
 import type { AccountSettings } from "@/features/account/settings";
 import { getDatabase } from "@/server/db";
 import { readOverview } from "@/server/analytics";
-import { ActivityChart } from "./activity-chart";
-import { summarize } from "./model";
+import { Landscape, Icon } from "@/components/ui/identity";
+import { Button } from "@/components/ui/button";
 import { QuickAdd } from "./quick-add";
+import { summarize } from "./model";
+import { DailyTasks } from "./daily-tasks";
 
-const panel =
-  "min-w-0 space-y-3 rounded-xl border border-line bg-surface p-5 [overflow-wrap:anywhere]";
-const link = "font-medium text-primary hover:underline";
-const date = (d: Date) => d.toISOString().slice(0, 10);
-
+const link = "text-sm font-semibold text-primary hover:underline";
 export async function Overview({
+  marker,
   userId,
   settings,
 }: {
+  marker: string;
   userId: string;
   settings: AccountSettings;
 }) {
-  const db = getDatabase(),
-    now = new Date(),
+  const now = new Date(),
     zone = settings.timeZone;
-  const overview = await readOverview(db, userId, zone, now);
-  const { rewards, achievements } = overview;
-  const { today, rows, day, tasks, missions, goals, blocks, deadlines } =
-    overview;
-  const progress = summarize([day]),
-    week = summarize(rows);
+  const {
+    note,
+    today,
+    day,
+    tasks,
+    goals,
+    missions,
+    blocks,
+    activeFocus,
+    deadlines,
+  } = await readOverview(getDatabase(), userId, zone, now);
+  const progress = summarize([day]);
   const clock = new Intl.DateTimeFormat("en-GB", {
     timeZone: zone,
     hour: "2-digit",
     minute: "2-digit",
     hourCycle: "h23",
   });
-  const time = (d: Date) =>
-    localDay(d, zone) === today
-      ? clock.format(d)
-      : localDay(d, zone) + " " + clock.format(d);
+  const time = (date: Date) =>
+    (localDay(date, zone) === today ? "" : localDay(date, zone) + " ") +
+    clock.format(date);
+  const label = new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    timeZone: zone,
+  }).format(now);
+  const booked = Math.round(day.planned / 60000);
   const current = blocks.find((b) => b.start <= now && now < b.end);
-  const next = current
-    ? { href: "/workspace/focus", text: "Start focus for " + current.title }
-    : tasks[0]
-      ? {
-          href: "/workspace/tasks?q=" + encodeURIComponent(tasks[0].title),
-          text: tasks[0].title,
-        }
-      : missions[0]
-        ? { href: "/workspace/routines", text: missions[0].title }
-        : goals.length
-          ? { href: "/workspace/roadmap", text: "Review your next week" }
-          : { href: "/workspace/goals", text: "Set your first goal" };
   return (
     <>
-      <section className="space-y-4 rounded-xl bg-accent p-5 text-accent-foreground [overflow-wrap:anywhere]">
-        <p className="text-sm font-medium">
-          {today} · {zone}
-        </p>
-        <h2 className="text-lg">
-          Up next{" "}
-          <Link
-            className="block text-2xl font-semibold underline decoration-1 underline-offset-4"
-            href={next.href}
-          >
-            {next.text}
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="eyebrow">{label}</p>
+          <h1>Today</h1>
+        </div>
+        <Button asChild className="max-w-full">
+          <Link href="/workspace/focus">
+            <Icon name="timer" />
+            {activeFocus ? "Open timer" : "Focus timer"}
           </Link>
-        </h2>
-        <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-          <div>
-            <dt>Today’s progress</dt>
-            <dd className="text-lg font-semibold">
-              {progress.total
-                ? progress.done +
-                  " / " +
-                  progress.total +
-                  " · " +
-                  progress.completion
-                : "No items due"}
-            </dd>
+        </Button>
+      </header>
+      <div className="grid items-stretch gap-5 lg:grid-cols-[1.5fr_1fr]">
+        <section className="relative isolate overflow-hidden rounded-3xl bg-[#e3f4e8] p-6 text-[#123e34] sm:p-8">
+          <Landscape />
+          <div className="absolute inset-0 bg-linear-to-r from-[#e3f4e8] via-[#e3f4e8]/75 to-transparent sm:via-[#e3f4e8]/30" />
+          <div className="relative max-w-[78%] space-y-3 sm:max-w-[62%]">
+            <p className="flex items-center gap-2 text-sm font-semibold">
+              <Icon name="coach" />
+              AI Coach
+            </p>
+            <h2 className="text-2xl leading-tight font-semibold wrap-anywhere sm:text-[1.8rem]">
+              {activeFocus
+                ? "In focus · " + activeFocus.subject
+                : current
+                  ? current.title
+                  : goals.length
+                    ? "Make space for your goals."
+                    : "What’s your next goal?"}
+            </h2>
+            <Link
+              className="inline-flex items-center gap-2 rounded-xl bg-[#145747] px-4 py-3 text-sm font-semibold text-white hover:bg-[#103f34]"
+              href={
+                activeFocus || current ? "/workspace/focus" : "/workspace/coach"
+              }
+            >
+              {activeFocus || current
+                ? "Open focus"
+                : goals.length
+                  ? "Review with Coach"
+                  : "Build my plan"}
+              <Icon name="arrow" size={17} />
+            </Link>
           </div>
-          <div>
-            <dt>Focused today</dt>
-            <dd className="text-lg font-semibold tabular-nums">
-              {clockText(day.actual)}
-            </dd>
+        </section>
+        <section className="panel flex flex-col justify-between gap-2 sm:gap-5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-semibold">Today’s progress</h2>
+            <Link href="/workspace/analytics" className={link}>
+              View report
+            </Link>
           </div>
-          <div>
-            <dt>
-              Level {rewards.level} · {rewards.name}
-            </dt>
-            <dd className="text-lg font-semibold">{rewards.xp} XP</dd>
+          <div className="flex flex-wrap items-center gap-6">
+            <div
+              className="grid size-16 sm:size-25 shrink-0 place-items-center rounded-full bg-accent"
+              style={{
+                background:
+                  "conic-gradient(var(--primary) " +
+                  (progress.total ? progress.completion : "0%") +
+                  ",var(--accent) 0)",
+              }}
+            >
+              <span className="grid size-13 sm:size-20 place-items-center rounded-full bg-surface text-xl font-bold">
+                {progress.total ? progress.completion : "0%"}
+              </span>
+            </div>
+            <div className="space-y-1">
+              <div className="font-semibold tabular-nums">
+                {progress.total
+                  ? progress.done +
+                    " / " +
+                    progress.total +
+                    " · " +
+                    progress.completion
+                  : "No items due"}
+              </div>
+              <p className="text-sm text-muted">
+                {Math.round(day.actual / 60000)} min focused
+              </p>
+              <p className="text-sm text-muted">
+                {day.completed} tasks completed
+              </p>
+            </div>
           </div>
-          <div>
-            <dt>Streak · best {rewards.longest}</dt>
-            <dd className="text-lg font-semibold">
-              {rewards.current} active days
-            </dd>
-          </div>
-        </dl>
-      </section>
-      <QuickAdd today={today} />
-      <div className="grid gap-4 md:grid-cols-2">
-        <section className={panel}>
-          <h2 className="text-lg font-semibold">Today’s priorities</h2>
-          {tasks.length ? (
-            <ol className="divide-y divide-line">
-              {tasks.map((t) => (
-                <li key={t.id} className="py-2">
+        </section>
+      </div>
+      <div className="grid items-start gap-5 lg:grid-cols-[1.5fr_1fr]">
+        <div className="space-y-5">
+          <section className="panel space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-xl font-semibold">Priorities</h2>
+              <Link href="/workspace/tasks" className={link}>
+                All tasks →
+              </Link>
+            </div>
+            <QuickAdd today={today} />
+            <DailyTasks
+              key={marker}
+              marker={marker}
+              tasks={tasks.map((t) => ({
+                id: t.id,
+                updatedAt: t.updatedAt.toISOString(),
+                title: t.title,
+                due: t.dueDate?.toISOString().slice(0, 10) ?? null,
+              }))}
+              today={today}
+            />
+            {missions.length > 0 && (
+              <div className="border-t border-line pt-3">
+                <h3 className="font-semibold">Routines</h3>
+                {missions.map((m) => (
                   <Link
-                    className={link}
-                    href={"/workspace/tasks?q=" + encodeURIComponent(t.title)}
+                    key={m.id}
+                    className={link + " block py-1"}
+                    href="/workspace/routines"
                   >
-                    {t.title}
-                  </Link>
-                  <p className="text-sm text-muted">
-                    {t.priority} priority
-                    {t.dueDate && " · Due " + date(t.dueDate)}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="text-muted">No ready tasks due today.</p>
-          )}
-          <h3 className="font-semibold">Routine missions</h3>
-          {missions.length ? (
-            <ul>
-              {missions.map((m) => (
-                <li key={m.id}>
-                  <Link href="/workspace/routines" className={link}>
                     {m.title}
                   </Link>
-                </li>
+                ))}
+              </div>
+            )}
+          </section>
+          <NotePad
+            key={marker + today}
+            marker={marker}
+            today={today}
+            saved={note ?? { body: "", revision: 0 }}
+          />
+          {(goals.length > 0 || deadlines.length > 0) && (
+            <section className="panel space-y-3">
+              <h2 className="text-xl font-semibold">Active goals</h2>
+              {goals.map((g) => (
+                <Link
+                  key={g.id}
+                  className={link + " flex justify-between gap-2"}
+                  href={"/workspace/goals/" + g.id}
+                >
+                  {g.title}
+                  <span className="text-muted">
+                    {g.deadline?.toISOString().slice(0, 10)}
+                  </span>
+                </Link>
               ))}
-            </ul>
-          ) : (
-            <p className="text-muted">No pending routines today.</p>
+              {deadlines.length > 0 && (
+                <h3 className="text-sm font-semibold">Upcoming milestones</h3>
+              )}
+              {deadlines.map((m) => (
+                <p key={m.id} className="text-sm">
+                  {m.due.toISOString().slice(0, 10)} · {m.title}
+                </p>
+              ))}
+            </section>
           )}
-        </section>
-        <section className={panel}>
-          <h2 className="text-lg font-semibold">Today’s schedule</h2>
-          <p className="text-sm text-muted">
-            {Math.round(day.planned / 60000)} of {settings.dailyMinutes} minutes
-            booked
-          </p>
+        </div>
+        <section className="panel space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xl font-semibold">Timeline</h2>
+            <Link href="/workspace/calendar" className={link}>
+              Open calendar
+            </Link>
+          </div>
+          <div className="space-y-1">
+            <div className="h-1.5 overflow-hidden rounded-full bg-accent">
+              <div
+                className="h-full rounded-full bg-primary"
+                style={{
+                  width:
+                    Math.min(100, (100 * booked) / settings.dailyMinutes) + "%",
+                }}
+              />
+            </div>
+            <p className="text-sm text-muted">
+              {booked} of {settings.dailyMinutes} minutes booked · {zone}
+            </p>
+          </div>
+          <Reminders
+            bookings={blocks
+              .slice(0, 10)
+              .filter((b) => b.start > now)
+              .map((b) => ({
+                id: b.id,
+                title: b.title,
+                start: b.start.getTime(),
+              }))}
+          />
           {blocks.length ? (
             <ol className="space-y-3">
               {blocks.slice(0, 10).map((b) => (
-                <li key={b.id} className="border-l-2 border-primary pl-3">
+                <li
+                  key={b.id}
+                  className={
+                    "rounded-xl border-l-4 border-primary p-3 " +
+                    (b.id === current?.id ? "bg-accent" : "bg-background")
+                  }
+                >
                   <div className="text-sm text-muted">
                     {time(b.start)} – {time(b.end)}
+                    {b.id === current?.id ? " · Now" : ""}
                   </div>
-                  {b.title}
+                  <span className="font-semibold">{b.title}</span>
                 </li>
               ))}
             </ol>
           ) : (
-            <p>No bookings yet.</p>
-          )}
-          <Link className={link} href="/workspace/calendar">
-            {blocks.length > 10 ? "See all bookings" : "Manage schedule"}
-          </Link>
-        </section>
-        <section className={panel}>
-          <h2 className="text-lg font-semibold">Active goals</h2>
-          {goals.length ? (
-            <ul className="space-y-2">
-              {goals.map((g) => (
-                <li key={g.id}>
-                  <Link className={link} href={"/workspace/goals/" + g.id}>
-                    {g.title}
-                  </Link>
-                  {g.deadline && " · " + date(g.deadline)}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>No active goals yet.</p>
-          )}
-          <h3 className="font-semibold">Upcoming milestones</h3>
-          {deadlines.length ? (
-            <ul>
-              {deadlines.map((m) => (
-                <li key={m.id}>
-                  {date(m.due)} ·{" "}
-                  <Link className={link} href={"/workspace/goals/" + m.goalId}>
-                    {m.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-muted">No upcoming milestones.</p>
-          )}
-          <h3 className="font-semibold">Recent achievements</h3>
-          {achievements.length ? (
-            <ul>
-              {achievements.map((a) => (
-                <li key={a.key}>
-                  {a.key === "first_focus"
-                    ? "First focus session"
-                    : "First completion"}{" "}
-                  · {localDay(a.earnedAt, zone)}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-muted">
-              Your first achievement will appear here.
+            <p className="py-3 text-sm text-muted">
+              Your timeline is open. Book a block or preview your week.
             </p>
           )}
-        </section>
-        <section className={panel}>
-          <h2 className="text-lg font-semibold">Last 7 days</h2>
-          <p>
-            {clockText(week.actual)} focused · {week.xp} XP
-          </p>
-          <ActivityChart rows={rows} />
-          <Link href="/workspace/analytics" className={link}>
-            Review activity
+          <Link className={link} href="/workspace/roadmap">
+            Plan my week →
           </Link>
         </section>
       </div>

@@ -29,7 +29,7 @@ test("measures the populated private dashboard and monthly report", async ({
       const response = await page.goto(path);
       expect(response?.ok()).toBe(true);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        path === "/workspace" ? "My workspace" : "Analytics",
+        path === "/workspace" ? "Today" : "Progress",
       );
       const sample = await page.evaluate(async () => {
         let lcp = 0,

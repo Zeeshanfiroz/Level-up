@@ -16,6 +16,8 @@ function collections(
     challenge = { challenge: goal };
   const byId = { id: "asc" } as const;
   return {
+    dailyNotes: (p) =>
+      tx.dailyNote.findMany({ ...p, where, orderBy: { day: "asc" } }),
     tasks: (p) => tx.task.findMany({ ...p, where, orderBy: byId }),
     subtasks: (p) =>
       tx.subtask.findMany({ ...p, where: { task: where }, orderBy: byId }),
@@ -63,6 +65,7 @@ function collections(
         orderBy: { version: "asc" },
         select: {
           version: true,
+          breakMinutes: true,
           status: true,
           start: true,
           items: true,
@@ -116,6 +119,7 @@ export function exportWorkspace(db: PrismaClient, userId: string) {
               createdAt: true,
               updatedAt: true,
               settings: true,
+              coachUsage: { select: { day: true, requests: true } },
               accounts: {
                 select: { providerId: true, createdAt: true },
                 orderBy: { providerId: "asc" },

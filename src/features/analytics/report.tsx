@@ -1,3 +1,5 @@
+import { WeeklyCoach } from "@/features/coach/weekly";
+import { coachConfig } from "@/server/coach-provider";
 import Link from "next/link";
 import { TopicCoverage } from "@/features/challenges/coverage";
 import type { readAnalytics } from "@/server/analytics";
@@ -23,7 +25,7 @@ export function Analytics({
     <main className="mx-auto max-w-5xl space-y-6 px-5 py-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-semibold">Analytics</h1>
+          <h1 className="text-3xl font-semibold">Progress</h1>
           <p className="text-sm text-muted">
             {report.first} – {report.today} · {zone}
           </p>
@@ -36,7 +38,7 @@ export function Analytics({
             <Link
               key={days}
               href={"/workspace/analytics?days=" + days}
-              className="rounded-md px-4 py-2 text-sm font-medium aria-current:bg-primary aria-current:text-primary-foreground"
+              className="rounded-md px-4 py-2 text-sm font-medium aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground"
               aria-current={rows.length === days ? "page" : undefined}
             >
               Last {days} days
@@ -81,13 +83,32 @@ export function Analytics({
           minutes and seconds. Calendar blocks split at local midnight.
         </p>
       </section>
+      <WeeklyCoach available={Boolean(coachConfig())} />
+      {report.notes.length > 0 && (
+        <details className={panel}>
+          <summary className={heading}>
+            Daily notes · {report.notes.length}
+          </summary>
+          {report.notes.map((note) => (
+            <article
+              className="space-y-2 border-t border-line pt-3"
+              key={note.day.toISOString()}
+            >
+              <h3 className="text-sm font-semibold">
+                {note.day.toISOString().slice(0, 10)}
+              </h3>
+              <p className="whitespace-pre-wrap">{note.body}</p>
+            </article>
+          ))}
+        </details>
+      )}
       <div className="grid gap-4 md:grid-cols-2">
         <section className={panel}>
           <h2 className={heading}>Weekly review</h2>
           <p>
             In the last 7 days you completed {week.completed} tasks and met{" "}
             {week.met} routine targets. You recorded {clockText(week.actual)} of
-            focus time and earned {week.xp} XP.
+            focus time.
           </p>
           <p>
             {week.total
@@ -101,8 +122,8 @@ export function Analytics({
             Preview next week
           </Link>
         </section>
-        <section className={panel}>
-          <h2 className={heading}>Streaks and records</h2>
+        <details className={panel}>
+          <summary className={heading}>Streaks and records</summary>
           <p>
             Current streak · {rewards.current} active days
             <br />
@@ -121,7 +142,7 @@ export function Analytics({
           <p className="text-sm text-muted">
             Earning XP adds a streak day. A recovery day keeps the streak open.
           </p>
-        </section>
+        </details>
       </div>
       <section className={panel}>
         <h2 className={heading}>Time by goal</h2>
@@ -196,7 +217,7 @@ export function Analytics({
         {report.coverage.length > 0 && (
           <TopicCoverage values={report.coverage} />
         )}
-        <h2 className={heading}>Daily activity · {summary.xp} XP</h2>
+        <h2 className={heading}>Daily activity</h2>
         <p className="text-sm text-muted">
           Completion counts tasks due that day and scheduled routine targets.
           Skips remain due. Cancellations and pauses are excluded. No due items
@@ -230,9 +251,7 @@ export function Analytics({
                     <span>
                       {d.completed} tasks · {d.met} targets
                     </span>
-                    <span>
-                      {d.xp} XP{d.recovery ? " · Recovery" : ""}
-                    </span>
+                    <span>{d.recovery ? "Recovery" : ""}</span>
                   </>
                 ) : (
                   <span className="text-muted">No history</span>

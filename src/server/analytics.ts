@@ -58,8 +58,18 @@ export function readAnalytics(
         AND "endedAt"<(${until}::timestamp AT TIME ZONE ${zone})
       GROUP BY subject ORDER BY actual DESC,subject LIMIT 21`;
       const rewards = await rewardSummary(tx, userId, today);
+      const notes = await tx.dailyNote.findMany({
+        where: {
+          userId,
+          day: { gte: new Date(first), lte: new Date(today) },
+          body: { not: "" },
+        },
+        orderBy: { day: "desc" },
+        take: days,
+        select: { day: true, body: true },
+      });
       const coverage = await topicCoverage(tx, userId, first, today);
-      return { rows, goals, subjects, today, first, rewards, coverage };
+      return { rows, goals, subjects, today, first, rewards, coverage, notes };
     },
     { isolationLevel: "RepeatableRead" },
   );
@@ -83,11 +93,40 @@ export function readOverview(
       );
       const day = rows.at(-1);
       if (!day) throw Error("Workspace unavailable");
+      const blocks = await tx.$queryRaw<
+        {
+          id: string;
+          start: Date;
+          end: Date;
+          title: string;
+          taskId: string | null;
+        }[]
+      >`
+      SELECT id,start,"end",title,"taskId" FROM time_block
+      WHERE "userId"=${userId} AND start<(${shiftDate(today, 1)}::timestamp AT TIME ZONE ${zone})
+        AND "end">(${today}::timestamp AT TIME ZONE ${zone})
+      ORDER BY start,id LIMIT 11`;
+      const activeFocus = await tx.focusSession.findFirst({
+        where: { userId, endedAt: null },
+        select: { subject: true },
+      });
       const tasks = await tx.task.findMany({
         where: {
           userId,
           completedAt: null,
-          OR: [{ dueDate: { lte: new Date(today) } }, { dueDate: null }],
+          OR: [
+            { dueDate: { lte: new Date(today) } },
+            { dueDate: null },
+            { id: { in: blocks.flatMap((b) => (b.taskId ? [b.taskId] : [])) } },
+          ],
+          AND: [
+            {
+              OR: [
+                { goalId: null },
+                { goal: { state: "active", start: { lte: new Date(today) } } },
+              ],
+            },
+          ],
           dependencies: { none: { prerequisite: { completedAt: null } } },
         },
         orderBy: [
@@ -97,7 +136,13 @@ export function readOverview(
           { id: "asc" },
         ],
         take: 5,
-        select: { id: true, title: true, dueDate: true, priority: true },
+        select: {
+          id: true,
+          title: true,
+          dueDate: true,
+          priority: true,
+          updatedAt: true,
+        },
       });
       const goals = await tx.goal.findMany({
         where: { userId, state: "active" },
@@ -115,19 +160,9 @@ export function readOverview(
         orderBy: [{ due: "asc" }, { id: "asc" }],
         take: 3,
       });
-      const blocks = await tx.$queryRaw<
-        { id: string; start: Date; end: Date; title: string }[]
-      >`
-      SELECT id,start,"end",title FROM time_block
-      WHERE "userId"=${userId} AND start<(${shiftDate(today, 1)}::timestamp AT TIME ZONE ${zone})
-        AND "end">(${today}::timestamp AT TIME ZONE ${zone})
-      ORDER BY start,id LIMIT 11`;
-      const rewards = await rewardSummary(tx, userId, today);
-      const achievements = await tx.earnedAchievement.findMany({
-        where: { userId },
-        orderBy: { earnedAt: "desc" },
-        take: 3,
-        select: { key: true, earnedAt: true },
+      const note = await tx.dailyNote.findUnique({
+        where: { userId_day: { userId, day: new Date(today) } },
+        select: { body: true, revision: true },
       });
       return {
         rows,
@@ -138,8 +173,8 @@ export function readOverview(
         goals,
         deadlines,
         blocks,
-        rewards,
-        achievements,
+        activeFocus,
+        note,
       };
     },
     { isolationLevel: "RepeatableRead" },
