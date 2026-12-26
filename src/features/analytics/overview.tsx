@@ -1,3 +1,5 @@
+import { NotePad } from "@/features/daily/note";
+import { Reminders } from "@/features/daily/reminders";
 import Link from "next/link";
 import { localDay } from "@/features/routines/schedule";
 import type { AccountSettings } from "@/features/account/settings";
@@ -11,16 +13,27 @@ import { DailyTasks } from "./daily-tasks";
 
 const link = "text-sm font-semibold text-primary hover:underline";
 export async function Overview({
+  marker,
   userId,
   settings,
 }: {
+  marker: string;
   userId: string;
   settings: AccountSettings;
 }) {
   const now = new Date(),
     zone = settings.timeZone;
-  const { today, day, tasks, goals, missions, blocks, activeFocus, deadlines } =
-    await readOverview(getDatabase(), userId, zone, now);
+  const {
+    note,
+    today,
+    day,
+    tasks,
+    goals,
+    missions,
+    blocks,
+    activeFocus,
+    deadlines,
+  } = await readOverview(getDatabase(), userId, zone, now);
   const progress = summarize([day]);
   const clock = new Intl.DateTimeFormat("en-GB", {
     timeZone: zone,
@@ -138,8 +151,11 @@ export async function Overview({
             </div>
             <QuickAdd today={today} />
             <DailyTasks
+              key={marker}
+              marker={marker}
               tasks={tasks.map((t) => ({
                 id: t.id,
+                updatedAt: t.updatedAt.toISOString(),
                 title: t.title,
                 due: t.dueDate?.toISOString().slice(0, 10) ?? null,
               }))}
@@ -160,6 +176,12 @@ export async function Overview({
               </div>
             )}
           </section>
+          <NotePad
+            key={marker + today}
+            marker={marker}
+            today={today}
+            saved={note ?? { body: "", revision: 0 }}
+          />
           {(goals.length > 0 || deadlines.length > 0) && (
             <section className="panel space-y-3">
               <h2 className="text-xl font-semibold">Active goals</h2>
@@ -207,6 +229,16 @@ export async function Overview({
               {booked} of {settings.dailyMinutes} minutes booked · {zone}
             </p>
           </div>
+          <Reminders
+            bookings={blocks
+              .slice(0, 10)
+              .filter((b) => b.start > now)
+              .map((b) => ({
+                id: b.id,
+                title: b.title,
+                start: b.start.getTime(),
+              }))}
+          />
           {blocks.length ? (
             <ol className="space-y-3">
               {blocks.slice(0, 10).map((b) => (

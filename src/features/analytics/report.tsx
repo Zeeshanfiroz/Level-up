@@ -1,3 +1,5 @@
+import { WeeklyCoach } from "@/features/coach/weekly";
+import { coachConfig } from "@/server/coach-provider";
 import Link from "next/link";
 import { TopicCoverage } from "@/features/challenges/coverage";
 import type { readAnalytics } from "@/server/analytics";
@@ -81,6 +83,25 @@ export function Analytics({
           minutes and seconds. Calendar blocks split at local midnight.
         </p>
       </section>
+      <WeeklyCoach available={Boolean(coachConfig())} />
+      {report.notes.length > 0 && (
+        <details className={panel}>
+          <summary className={heading}>
+            Daily notes · {report.notes.length}
+          </summary>
+          {report.notes.map((note) => (
+            <article
+              className="space-y-2 border-t border-line pt-3"
+              key={note.day.toISOString()}
+            >
+              <h3 className="text-sm font-semibold">
+                {note.day.toISOString().slice(0, 10)}
+              </h3>
+              <p className="whitespace-pre-wrap">{note.body}</p>
+            </article>
+          ))}
+        </details>
+      )}
       <div className="grid gap-4 md:grid-cols-2">
         <section className={panel}>
           <h2 className={heading}>Weekly review</h2>

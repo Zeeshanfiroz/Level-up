@@ -3,16 +3,59 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { changeTasks } from "@/features/tasks/actions";
 import { saveFocus } from "@/features/focus/actions";
+import { syncDaily } from "@/features/daily/actions";
+import { useOnline } from "@/features/daily/online";
 import { Icon } from "@/components/ui/identity";
 
-type Task = { id: string; title: string; due: string | null };
-export function DailyTasks({ tasks, today }: { tasks: Task[]; today: string }) {
+type Task = {
+  updatedAt: string;
+  id: string;
+  title: string;
+  due: string | null;
+};
+export function DailyTasks({
+  marker,
+  tasks,
+  today,
+}: {
+  marker: string;
+  tasks: Task[];
+  today: string;
+}) {
+  const online = useOnline();
+  const [queue, setQueue] = useState<Task[]>([]);
+  function remove(task: Task) {
+    setQueue((q) => q.filter((t) => t.id !== task.id));
+  }
+  function submit(task: Task) {
+    start(async () => {
+      try {
+        const issue = await syncDaily(marker, {
+          action: "complete",
+          id: task.id,
+          updatedAt: task.updatedAt,
+        });
+        if (!issue) {
+          remove(task);
+          setUndo(task);
+        }
+        setFeedback(issue ?? "Completion saved.");
+      } catch {
+        setFeedback("Unable to sync. Your pending task is still here.");
+      }
+    });
+  }
   const router = useRouter();
   const [pending, start] = useTransition();
   const [undo, setUndo] = useState<Task>();
   const [feedback, setFeedback] = useState("");
   function act(task: Task, action: "focus" | "complete" | "undo") {
     setFeedback("");
+    if (!navigator.onLine) {
+      if (action === "complete")
+        setQueue((q) => (q.some((t) => t.id === task.id) ? q : [...q, task]));
+      return;
+    }
     start(async () => {
       try {
         if (action === "focus") {
@@ -41,13 +84,37 @@ export function DailyTasks({ tasks, today }: { tasks: Task[]; today: string }) {
   }
   return (
     <>
+      {!online && (
+        <p className="text-sm text-muted">
+          Offline · Keep this page open to confirm pending completions after
+          reconnecting.
+        </p>
+      )}
+      {queue.map((task) => (
+        <div
+          key={task.id}
+          className="flex flex-wrap items-center gap-3 rounded-xl bg-accent p-3 text-sm"
+        >
+          <p className="min-w-0 flex-1">Pending · {task.title}</p>
+          <button
+            disabled={!online || pending}
+            className="font-semibold text-primary underline disabled:opacity-60"
+            onClick={() => submit(task)}
+          >
+            Confirm completion
+          </button>
+          <button disabled={pending} onClick={() => remove(task)}>
+            Discard
+          </button>
+        </div>
+      ))}
       {tasks.length ? (
         <ul className="divide-y divide-line">
           {tasks.map((t) => (
             <li className="flex items-center gap-2 py-2.5" key={t.id}>
               <button
                 type="button"
-                disabled={pending}
+                disabled={pending || queue.some((q) => q.id === t.id)}
                 aria-label={"Complete " + t.title}
                 className="grid size-9 shrink-0 place-items-center rounded-full text-primary hover:bg-accent"
                 onClick={() => act(t, "complete")}
@@ -62,7 +129,7 @@ export function DailyTasks({ tasks, today }: { tasks: Task[]; today: string }) {
               </div>
               <button
                 type="button"
-                disabled={pending}
+                disabled={pending || !online}
                 title="Start a 25-minute focus timer"
                 aria-label={"Focus on " + t.title}
                 className="rounded-xl p-2.5 text-primary hover:bg-accent"
@@ -86,7 +153,7 @@ export function DailyTasks({ tasks, today }: { tasks: Task[]; today: string }) {
         {undo && (
           <button
             type="button"
-            disabled={pending}
+            disabled={pending || !online}
             className="font-semibold text-primary underline"
             onClick={() => act(undo, "undo")}
           >

@@ -62,3 +62,7 @@ Desktop overview LCP and API read latency exceeded the initial targets in this r
 | Pixel 7 |  9.5 ms |       44 ms |       380 ms |     356 ms |            364 ms |             16 ms |                 0 |
 
 All four lab targets were met for the recorded samples. The separate overview and report navigation TTFB p95 values were 15.8 and 13.7 ms on desktop and 13.3 and 12.2 ms in mobile emulation. The measurements cover local HTTP on a hosted runner. They do not establish a production SLA. The slower Windows measurements remain relevant to low-resource environments. Neither run measures production concurrency or external identity latency.
+
+## Today · Local query measurement
+
+On the same Linux workspace with Node 24 and PostgreSQL 18, created 500 synthetic tasks due today with 495 completed. Timed 20 sequential calls to readOverview after five warm-ups, counting Prisma query events including transaction boundaries. Removing unused achievement and reward-summary reads and adding the daily note reduced 11 calls to 10. Median latency moved from 9.96 to 9.23 ms and nearest-rank p95 from 13.72 to 10.55 ms. This small local sample measures the server read only. Network and production concurrency remain unmeasured.

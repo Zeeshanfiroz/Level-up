@@ -157,3 +157,7 @@ The P0 application is ready for human beta review. No public deployment, paid pr
 ## M12 · Four sections and coached planning
 
 Today, Planner, AI Coach and Progress retain the private tools and the manual workflow. Profile contains settings. Goal creation and calendar changes require separate approval. The coach defaults to local suggestions. Approved providers require server configuration and user opt-in. The planner enforces due dates and breaks and can replan future task bookings in place. See the runbook for operating limits.
+
+## M13 · Daily tools
+
+Today supports a daily note, optional booking reminders and reconnect review for pending completions. Progress combines weekly review, notes and coach suggestions. The runbook describes tab lifetime, browser permissions and conflict handling. Saved notes use owner-scoped revisions and participate in export and account deletion.

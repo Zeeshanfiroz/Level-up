@@ -155,3 +155,9 @@ A local `npm run start` used the configured loopback development database and Go
 Targeted Vitest cases passed for provider contract, quota, fallback, dependencies, planning and stale edits. The first browser sweep found tablet overflow. After narrowing the header, `npm run verify` passed 38 unit, 17 PostgreSQL, 2 staging and 60 Chromium tests plus build and static gates. Inspected rendered desktop and mobile routes using synthetic data. Provider tests used a simulated transport.
 
 `npm run verify:security` first reported the Prisma CLI dependency mysql2 3.24.4. Pinning mysql2 3.27.0 cleared the audit. The secret scan and schema validation passed. No live model call, billing or release was performed.
+
+## M13 · Local verification
+
+The focused daily, analytics and account privacy PostgreSQL tests passed. Browser tests exercise a reminder, explicit offline note storage, completion after reconnect, note recovery, save and weekly review. See PERFORMANCE.md for the 500-task database comparison.
+
+Local `npm run verify` passed 38 unit, 18 database, 2 staging and 62 browser cases, schema and migration checks, formatting, lint, types and production build. `npm run verify:security` scanned 243 tracked files and 32 browser assets and reported zero vulnerabilities. Rendered checks at 390, 768 and 1360 pixels found no document overflow. The phone preview exposed long step names in single-line fields. A follow-up adjusts the editors to wrap titles.

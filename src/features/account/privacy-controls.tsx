@@ -1,4 +1,5 @@
 "use client";
+import { clearDrafts } from "@/features/daily/storage";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
@@ -54,6 +55,7 @@ export function PrivacyControls({
         return;
       }
       if (action === "delete") {
+        clearDrafts();
         window.location.replace("/");
         return;
       }

@@ -1,6 +1,13 @@
 # LevelUp
 
-Personal Growth OS. See docs/PRODUCT_SPEC.md for the approved product scope. The guest workspace is a limited development preview.
+LevelUp turns personal goals into daily tasks and a calendar you control.
+
+- **Today** shows priorities, one-click completion, focus, reminders and your daily note.
+- **Planner** brings together goals, tasks, habits, calendar and editable roadmaps.
+- **AI Coach** asks about your goal, proposes a path and reviews your last seven days. Approve the goal, edit the proposed schedule, then approve bookings separately.
+- **Progress** compares planned and actual work, with a weekly review and notes. Rewards remain optional.
+
+Open the profile menu for planning preferences, privacy and sign-out. Guest tasks stay in the current browser. The coach runs locally by default. See [provider configuration](docs/RUNBOOK.md#optional-ai-coach) and the [product specification](docs/PRODUCT_SPEC.md).
 
 ## Local development
 

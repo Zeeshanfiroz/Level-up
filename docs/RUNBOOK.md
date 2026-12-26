@@ -53,3 +53,9 @@ On an incident, record the UTC window, release commit and incident identifiers. 
 The local coach works without credentials. Leave `LEVELUP_AI_ENABLED=false` unless the owner approves a provider and its costs. For an approved OpenAI-compatible Chat Completions endpoint, supply the HTTPS URL, model and key from the server environment as listed in .env.example. Keep the key out of browser and build variables. Set a provider-side spending cap before opting in. This application does not configure billing.
 
 The user chooses whether to share goal text and answers, schedule edits and step titles, or seven-day totals. Notes, identity and account exports stay out of prompts. Failed calls count toward the atomic per-account UTC daily limit (default 10, maximum 50). Invalid JSON, timeout, exhausted quota or missing configuration uses the local coach. No provider may book a calendar block. The user approves a goal first and then approves the edited calendar preview separately. Replanning only moves eligible future, single-block task bookings and preserves their IDs.
+
+## Daily tools and reconnect
+
+Reminders run for visible upcoming bookings while Today stays open. Choose a lead time and optionally grant browser permission. The notification text is generic. Delivery depends on the browser and device. There is no background push service.
+
+While Today is loaded, offline completions stay pending in memory. Confirm each after reconnecting, before navigating away. A task that changed on another device must be reviewed again. A note can be kept in this tab’s session storage and recovered on the same day in the same session. Save it to sync. Conflicting saved text is shown for comparison after reload. Closing the tab or signing out can discard local drafts. Private pages are never cached for offline launch. Saved notes are included in export and account deletion.

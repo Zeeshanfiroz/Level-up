@@ -138,6 +138,6 @@ export async function reviewWeek(input: unknown) {
       booked +
       " min planned · " +
       completed +
-      " tasks completed",
+      (completed === 1 ? " task completed" : " tasks completed"),
   };
 }

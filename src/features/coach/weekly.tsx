@@ -51,8 +51,9 @@ export function WeeklyCoach({ available }: { available: boolean }) {
                   Plan with {result.value.breakMinutes}-minute breaks →
                 </Link>
                 <p className="text-xs text-muted">
-                  Applies to a new preview. Existing drafts and bookings stay
-                  intact.
+                  Choose Replan upcoming tasks to adjust existing bookings or
+                  Preview roadmap to fit new work around them. Review before
+                  approving.
                 </p>
               </div>
             )}

@@ -1,4 +1,5 @@
 "use client";
+import { clearDrafts } from "@/features/daily/storage";
 import { useRef } from "react";
 import Link from "next/link";
 import type { AccountSettings } from "./settings";
@@ -50,7 +51,7 @@ export function Profile({
           >
             Data and privacy
           </Link>
-          <form action={signOut}>
+          <form action={signOut} onSubmit={clearDrafts}>
             <Button variant="outline">Sign out</Button>
           </form>
         </div>

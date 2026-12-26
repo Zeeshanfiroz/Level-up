@@ -1,9 +1,11 @@
 "use client";
 import { useState, useTransition } from "react";
+import { useOnline } from "@/features/daily/online";
 import { Button } from "@/components/ui/button";
 import { changeTasks } from "@/features/tasks/actions";
 
 export function QuickAdd({ today }: { today: string }) {
+  const online = useOnline();
   const [pending, start] = useTransition();
   const [message, setMessage] = useState("");
   const [title, setTitle] = useState("");
@@ -48,7 +50,7 @@ export function QuickAdd({ today }: { today: string }) {
           placeholder="Add a task for today"
           className="min-w-0 flex-1 rounded-md border border-input bg-surface px-3 py-2"
         />
-        <Button disabled={pending || !title.trim()} type="submit">
+        <Button disabled={!online || pending || !title.trim()} type="submit">
           {pending ? "Adding…" : "Add task"}
         </Button>
       </div>
