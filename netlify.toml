@@ -5,6 +5,10 @@
 [build.environment]
   NEXT_TELEMETRY_DISABLED = "1"
 
+# Direct uploads can detect Next.js without installing its server handlers.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
 # These are prompts for the deploy button, never values or credentials.
 [template.environment]
   DATABASE_URL = "Pooled connection string from a new Neon Free project"

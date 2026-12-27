@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { isNetlify, parseServerEnv } from "../src/server/env-schema.ts";
 import { prepareDatabase } from "./prepare-database.mjs";
 
@@ -38,6 +39,9 @@ if (import.meta.main) {
     stage = "Next.js compilation";
     const build = spawnSync("npm", ["run", "build"], { stdio: "inherit" });
     if (build.status !== 0) throw new Error("Next build failed");
+    stage = "Next.js adapter verification";
+    if (!existsSync(".next/standalone/server.js"))
+      throw new Error("Missing Netlify Next.js server output");
     stage = "Neon connectivity and migration checks";
     const command = await prepareDatabase(
       plan.direct,
