@@ -9,6 +9,10 @@ LevelUp turns personal goals into daily tasks and a calendar you control.
 
 Open the profile menu for planning preferences, privacy and sign-out. Guest tasks stay in the current browser. The coach runs locally by default. See [provider configuration](docs/RUNBOOK.md#optional-ai-coach) and the [product specification](docs/PRODUCT_SPEC.md).
 
+## Netlify + Neon
+
+LevelUp runs on Netlify's Next.js runtime with a pooled Neon PostgreSQL connection. The [deployment guide](docs/RUNBOOK.md#netlify-and-neon) covers private settings, first deployment, verification and the optional free AI provider.
+
 ## Free Render preview
 
 [Deploy to Render](https://render.com/deploy?repo=https://github.com/Zeeshanfiroz/Level-up) creates a new web service and a private PostgreSQL database. Confirm both plans are Free in a workspace without a payment method. **The database expires after 30 days.** Use sample data. See the [setup and expiry instructions](docs/RUNBOOK.md#free-render-preview) for Google sign-in and optional free AI.

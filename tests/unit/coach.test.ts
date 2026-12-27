@@ -10,6 +10,29 @@ import {
 import { suggest, validateDraft, type Context } from "@/features/roadmap/model";
 
 const day = "2027-02-01";
+it("keeps Netlify coaching local unless the free router and quota are safe", () => {
+  const env = {
+    NODE_ENV: "test",
+    SITE_ID: "synthetic",
+    SITE_NAME: "test-site",
+    LEVELUP_AI_ENABLED: "true",
+    LEVELUP_AI_KEY: "synthetic",
+  } as const;
+  const config = coachConfig(env);
+  expect(config?.model).toBe("openrouter/free");
+  expect(config?.url.href).toBe(
+    "https://openrouter.ai/api/v1/chat/completions",
+  );
+  expect(config?.limit).toBe(5);
+  for (const override of [
+    { LEVELUP_AI_MODEL: "openrouter/auto" },
+    { LEVELUP_AI_ENDPOINT: "https://example.org" },
+    { LEVELUP_AI_DAILY_LIMIT: "6" },
+    { LEVELUP_AI_KEY: "" },
+    { LEVELUP_AI_ENABLED: "false" },
+  ])
+    expect(coachConfig({ ...env, ...override })).toBeNull();
+});
 const task = {
   key: "a",
   goalId: "goal",

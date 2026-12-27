@@ -12,6 +12,14 @@ To check the real provider round trip, open My workspace, select Continue with G
 
 Retain failed-check evidence and fix root causes. Do not bypass checks or reset databases to resolve failures. Production deployments require separate approval. Local restore evidence is in TEST_REPORT.md. The hosting owner needs to confirm recovery controls and alert destinations.
 
+## Netlify and Neon
+
+1. Use a Netlify Free project and a new Neon Free project near the Functions region. Leave billing upgrades off. Use the existing site for subsequent releases. Keep production variables out of previews and untrusted builds.
+2. In Netlify, mark the pooled Neon connection `DATABASE_URL` and a random 32-byte or longer `BETTER_AUTH_SECRET` as secrets for production. Select Builds, Functions and Runtime, excluding post-processing. Never commit values or use public prefixes. Netlify's site URL supplies the HTTPS auth origin.
+3. Set `LEVELUP_INITIALIZE_NEON=true` for the first deployment to an empty database only. Deploy the verified main revision with the built-in Next.js adapter. The build checks schema history through the direct endpoint and only initializes an empty public schema with that flag. Switch the flag off after success. Review and approve future migrations separately.
+4. Check `/api/health`, `/api/ready`, sign-in, guest persistence and anonymous redirects. For a failed deployment check Netlify build logs and Neon activity privately. Preserve the last working deploy and never reset the database to fix a failure.
+5. For private workspaces, set the Google credentials below as production secrets and register `https://<assigned-host>/api/auth/callback/google`. For remote coaching, use a billing-free OpenRouter account, store `LEVELUP_AI_KEY` as a production secret and set `LEVELUP_AI_ENABLED=true`. Netlify allows only `openrouter/free` and at most five attempts per user per UTC day. Redeploy after changes. Without those credentials guest tasks stay in the browser and remote coaching is unavailable.
+
 ## Free Render preview
 
 1. Use the README deploy link in a Hobby workspace **without a payment method** to avoid bandwidth or build overage charges. Confirm two new Free resources in Singapore and a zero estimate. Stop if Render requests billing, proposes a paid plan or already has a free database in that workspace. Never replace an existing database.

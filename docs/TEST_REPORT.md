@@ -169,3 +169,7 @@ The wrapping editor passed both roadmap cases. The coach test then found an ambi
 Validated `render.yaml` against Render's published JSON schema and checked both Free plans, private database binding and generated auth secret. The Blueprint start command on local PostgreSQL 18 applied all 16 migrations to an empty preview and ran only `db:status` on restart. Both readiness checks returned 200. Chromium showed a working 390 px guest landing page without overflow. Anonymous workspace access redirected with 307. Render, Google OAuth and live AI still require connected accounts.
 
 A clean checkout built with the Blueprint command without Google or AI credentials. Guest sign-in fallback and completion persistence after reload passed. Local `npm run verify` passed 38 unit, 18 database, 3 staging and 62 browser tests. `npm run verify:security` checked 245 tracked files and 32 browser assets and reported zero vulnerabilities.
+
+## Netlify and Neon
+
+`netlify build --offline --dry` detected the Next.js adapter. A direct local PostgreSQL connection to Neon was refused. The Neon connector replayed all 16 migrations in a transaction on a separate empty verification branch. The 87 statements succeeded, with 28 public tables, zero users and a successful schema probe. Provider sign-in and live AI require separate credentials.

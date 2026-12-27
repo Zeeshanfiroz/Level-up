@@ -165,3 +165,7 @@ Today supports a daily note, optional booking reminders and reconnect review for
 ## Render preview
 
 Added a free web and private PostgreSQL Blueprint, guarded startup and optional free-only AI. Local startup and restart passed. Hosted provisioning needs a connected Render workspace. Google sign-in and remote coaching need separate server credentials. See the [runbook](RUNBOOK.md#free-render-preview).
+
+## Netlify and Neon
+
+Selected Netlify Free and Neon Free for the hosted app. Created the projects and configured production secrets. The application uses the assigned HTTPS address, a small TLS connection pool and optional free-only AI. Verify releases with the [runbook](RUNBOOK.md#netlify-and-neon).
