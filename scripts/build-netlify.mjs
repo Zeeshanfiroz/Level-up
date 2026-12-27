@@ -3,11 +3,13 @@ import { isNetlify, parseServerEnv } from "../src/server/env-schema.ts";
 import { prepareDatabase } from "./prepare-database.mjs";
 
 export function neonDeployment(env) {
-  // A direct production upload has no linked Git repository or branch.
+  // Netlify can label a direct upload "master" even without a Git repository.
+  const upload =
+    !env.REPOSITORY_URL && (!env.BRANCH || env.BRANCH === "master");
   if (
     !isNetlify(env) ||
     env.CONTEXT !== "production" ||
-    ((env.BRANCH || env.REPOSITORY_URL) && env.BRANCH !== "main")
+    (!upload && env.BRANCH !== "main")
   )
     throw new Error("Only the production branch can initialize Neon");
   const parsed = parseServerEnv(env);
@@ -26,14 +28,17 @@ export function neonDeployment(env) {
 }
 
 if (import.meta.main) {
+  let stage = "production site configuration";
   try {
     const plan = neonDeployment(process.env);
     // Only the deployed Functions need third-party credentials.
     delete process.env.LEVELUP_AI_KEY;
     delete process.env.GOOGLE_CLIENT_ID;
     delete process.env.GOOGLE_CLIENT_SECRET;
+    stage = "Next.js compilation";
     const build = spawnSync("npm", ["run", "build"], { stdio: "inherit" });
     if (build.status !== 0) throw new Error("Next build failed");
+    stage = "Neon connectivity and migration checks";
     const command = await prepareDatabase(
       plan.direct,
       plan.initialize,
@@ -41,9 +46,7 @@ if (import.meta.main) {
     );
     console.log(`Neon passed ${command}.`);
   } catch {
-    console.error(
-      "Netlify build stopped. Check the production branch, site variables, build output and Neon migration status.",
-    );
+    console.error(`Netlify build stopped during ${stage}.`);
     process.exitCode = 1;
   }
 }
