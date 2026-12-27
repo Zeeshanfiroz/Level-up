@@ -1,5 +1,4 @@
-import { spawnSync } from "node:child_process";
-import { Client } from "pg";
+import { prepareDatabase } from "./prepare-database.mjs";
 import { serverEnvSchema } from "../src/server/env-schema.ts";
 
 export function renderDatabase(settings) {
@@ -29,31 +28,10 @@ export function renderDatabase(settings) {
   return env.DATABASE_URL;
 }
 
-// Free web services have no pre-deploy step. Initialize only a fresh preview.
-async function prepare() {
-  const db = new Client({
-    connectionString: renderDatabase(process.env),
-    connectionTimeoutMillis: 10000,
-  });
-  let command;
-  try {
-    await db.connect();
-    const result = await db.query(
-      "SELECT NOT EXISTS (SELECT FROM pg_tables WHERE schemaname = 'public') AS empty",
-    );
-    command = result.rows[0].empty === true ? "db:deploy" : "db:status";
-  } finally {
-    await db.end();
-  }
-  // On restart, refuse pending migrations until reviewed and applied separately.
-  const result = spawnSync("npm", ["run", command], { stdio: "ignore" });
-  if (result.status !== 0) throw new Error("Migration check failed");
-  console.log(`Render preview passed ${command}.`);
-}
-
 if (import.meta.main) {
   try {
-    await prepare();
+    const command = await prepareDatabase(renderDatabase(process.env), true);
+    console.log(`Render preview passed ${command}.`);
   } catch {
     console.error(
       "Preview startup stopped. Check Render variables, database access and migration history.",

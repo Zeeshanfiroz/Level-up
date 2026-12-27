@@ -1,0 +1,12 @@
+[build]
+  command = "node scripts/build-netlify.mjs"
+  publish = ".next"
+
+[build.environment]
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# These are prompts for the deploy button, never values or credentials.
+[template.environment]
+  DATABASE_URL = "Pooled connection string from a new Neon Free project"
+  BETTER_AUTH_SECRET = "Generate a private random 32-byte secret"
+  LEVELUP_INITIALIZE_NEON = "Enter true to initialize an empty Neon database"

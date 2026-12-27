@@ -1,17 +1,26 @@
 import "server-only";
 import { z } from "zod";
 import type { PrismaClient } from "@/generated/prisma/client";
+import { isNetlify } from "./env-schema";
 
 export function coachConfig(env: NodeJS.ProcessEnv = process.env) {
+  const freeOnly = isNetlify(env);
+  const freeEndpoint = "https://openrouter.ai/api/v1/chat/completions";
   const url = URL.parse(
-    env.LEVELUP_AI_ENDPOINT ?? "https://api.openai.com/v1/chat/completions",
+    env.LEVELUP_AI_ENDPOINT ??
+      (freeOnly ? freeEndpoint : "https://api.openai.com/v1/chat/completions"),
   );
   const key = env.LEVELUP_AI_KEY?.trim();
-  const model = env.LEVELUP_AI_MODEL ?? "gpt-4o-mini";
-  const limit = Number(env.LEVELUP_AI_DAILY_LIMIT ?? 10);
+  const model =
+    env.LEVELUP_AI_MODEL ?? (freeOnly ? "openrouter/free" : "gpt-4o-mini");
+  const limit = Number(env.LEVELUP_AI_DAILY_LIMIT ?? (freeOnly ? 5 : 10));
   if (
     env.LEVELUP_AI_ENABLED !== "true" ||
     !url ||
+    (freeOnly &&
+      (url.href !== freeEndpoint ||
+        model !== "openrouter/free" ||
+        limit > 5)) ||
     url.protocol !== "https:" ||
     url.username ||
     url.password ||
