@@ -103,6 +103,15 @@ test("Netlify uses the canonical URL and a TLS pool, with a direct migration con
   );
 });
 
+test("Netlify accepts the default upload label only without a linked repository", () => {
+  const upload = { ...site, BRANCH: "master", LEVELUP_INITIALIZE_NEON: "true" };
+  assert.equal(neonDeployment(upload).initialize, true);
+  assert.throws(() =>
+    neonDeployment({ ...upload, REPOSITORY_URL: "https://example.org/app" }),
+  );
+  assert.throws(() => neonDeployment({ ...upload, CONTEXT: "deploy-preview" }));
+});
+
 test("Netlify blocks previews, unexpected branches, spoofed databases and insecure connections", () => {
   for (const override of [
     { CONTEXT: "deploy-preview" },
