@@ -161,3 +161,7 @@ Today, Planner, AI Coach and Progress retain the private tools and the manual wo
 ## M13 · Daily tools
 
 Today supports a daily note, optional booking reminders and reconnect review for pending completions. Progress combines weekly review, notes and coach suggestions. The runbook describes tab lifetime, browser permissions and conflict handling. Saved notes use owner-scoped revisions and participate in export and account deletion.
+
+## Render preview
+
+Added a free web and private PostgreSQL Blueprint, guarded startup and optional free-only AI. Local startup and restart passed. Hosted provisioning needs a connected Render workspace. Google sign-in and remote coaching need separate server credentials. See the [runbook](RUNBOOK.md#free-render-preview).
