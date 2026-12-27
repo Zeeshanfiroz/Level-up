@@ -1,0 +1,45 @@
+# Hobby preview only. Use a workspace without a payment method.
+services:
+  - type: web
+    name: levelup-zeeshanfiroz
+    runtime: node
+    plan: free
+    region: singapore
+    autoDeployTrigger: "off"
+    buildCommand: >-
+      unset GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET LEVELUP_AI_KEY &&
+      npm ci --include=dev &&
+      BETTER_AUTH_URL="$RENDER_EXTERNAL_URL" npm run build
+    startCommand: >-
+      export BETTER_AUTH_URL="$RENDER_EXTERNAL_URL" &&
+      node scripts/prepare-render.mjs &&
+      exec ./node_modules/.bin/next start --hostname 0.0.0.0 --port "$PORT"
+    healthCheckPath: /api/ready
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: levelup-preview-db
+          property: connectionString
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      # Missing server key or user consent keeps coaching local.
+      - key: LEVELUP_AI_ENABLED
+        value: "true"
+      - key: LEVELUP_AI_ENDPOINT
+        value: https://openrouter.ai/api/v1/chat/completions
+      - key: LEVELUP_AI_MODEL
+        value: openrouter/free
+      - key: LEVELUP_AI_DAILY_LIMIT
+        value: "5"
+
+databases:
+  - name: levelup-preview-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "18"
+    databaseName: levelup_render
+    ipAllowList: []

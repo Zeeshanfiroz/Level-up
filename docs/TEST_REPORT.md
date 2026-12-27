@@ -163,3 +163,9 @@ The focused daily, analytics and account privacy PostgreSQL tests passed. Browse
 Local `npm run verify` passed 38 unit, 18 database, 2 staging and 62 browser cases, schema and migration checks, formatting, lint, types and production build. `npm run verify:security` scanned 243 tracked files and 32 browser assets and reported zero vulnerabilities. Rendered checks at 390, 768 and 1360 pixels found no document overflow. The phone preview exposed long step names in single-line fields. A follow-up adjusts the editors to wrap titles.
 
 The wrapping editor passed both roadmap cases. The coach test then found an ambiguous implicit textarea label. Explicit label association fixed it. Both coach cases passed on the rebuilt app. Inspected the wrapped draft at phone width and rechecked all three viewport sizes.
+
+## Render preview
+
+Validated `render.yaml` against Render's published JSON schema and checked both Free plans, private database binding and generated auth secret. The Blueprint start command on local PostgreSQL 18 applied all 16 migrations to an empty preview and ran only `db:status` on restart. Both readiness checks returned 200. Chromium showed a working 390 px guest landing page without overflow. Anonymous workspace access redirected with 307. Render, Google OAuth and live AI still require connected accounts.
+
+A clean checkout built with the Blueprint command without Google or AI credentials. Guest sign-in fallback and completion persistence after reload passed. Local `npm run verify` passed 38 unit, 18 database, 3 staging and 62 browser tests. `npm run verify:security` checked 245 tracked files and 32 browser assets and reported zero vulnerabilities.

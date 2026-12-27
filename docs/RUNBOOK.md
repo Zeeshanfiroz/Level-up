@@ -10,7 +10,16 @@ Register a Google OAuth **Web application** client with the exact local callback
 
 To check the real provider round trip, open My workspace, select Continue with Google, grant consent and confirm the return to the private workspace. Save a planning preference, sign out, then sign in again to confirm account continuity. Google handles identity verification and recovery. The guest workspace works independently of provider configuration.
 
-Retain failed-check evidence and fix root causes. Do not bypass checks or reset databases to resolve failures. No production deployment is authorized. Local restore evidence is in TEST_REPORT.md. The hosting owner needs to confirm recovery controls and alert destinations.
+Retain failed-check evidence and fix root causes. Do not bypass checks or reset databases to resolve failures. Production deployments require separate approval. Local restore evidence is in TEST_REPORT.md. The hosting owner needs to confirm recovery controls and alert destinations.
+
+## Free Render preview
+
+1. Use the README deploy link in a Hobby workspace **without a payment method** to avoid bandwidth or build overage charges. Confirm two new Free resources in Singapore and a zero estimate. Stop if Render requests billing, proposes a paid plan or already has a free database in that workspace. Never replace an existing database.
+2. Render supplies a private connection, generated auth secret and HTTPS origin. Startup runs the committed migrations on an empty preview database. On subsequent starts it checks migration status and stops on pending changes. Leave automatic deploys off. Review and approve migrations separately before updating a populated database.
+3. Check `/api/ready` for HTTP 200, then try the guest workspace. To enable private accounts, register the exact callback `https://<assigned-host>/api/auth/callback/google` and set both Google variables from the sign-in instructions in Render's Environment settings.
+4. For optional AI, set `LEVELUP_AI_KEY` there using an [OpenRouter key](https://openrouter.ai/settings/keys) from an account without billing or credits. The preview permits only [openrouter/free](https://openrouter.ai/openrouter/free), with five attempts per user per UTC day. Requests go to OpenRouter and a selected free model provider only after user opt-in. Missing credentials, timeouts and quota errors use local coaching. Save and redeploy, then verify sign-in and one opted-in request with sample data. Never share credentials in chat or Git.
+
+[Render Free limits](https://render.com/docs/free) include sleep after 15 idle minutes and one 1 GB database per workspace. Access ends 30 days after creation and there are no managed backups. Keep this preview separate from production. Export any needed workspace data before expiry. Do not rely on the post-expiry grace period for free recovery.
 
 ## Local restore and upgrade rehearsal
 

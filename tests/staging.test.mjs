@@ -2,6 +2,7 @@ import { test } from "node:test";
 import { spawnSync } from "node:child_process";
 import { strict as assert } from "node:assert";
 import { randomBytes } from "node:crypto";
+import { renderDatabase } from "../scripts/prepare-render.mjs";
 
 const staging = {
   DATABASE_URL: "postgresql://db.example.invalid/levelup_staging",
@@ -35,4 +36,29 @@ test("rejects a missing provider, an insecure origin and a test database", () =>
     { DATABASE_URL: "postgresql://localhost/levelup_test" },
   ])
     assert.equal(check(env), 1);
+});
+
+test("Render permits guest mode on the dedicated preview with free-only AI", () => {
+  const preview = {
+    RENDER: "true",
+    RENDER_EXTERNAL_URL: "https://preview.onrender.com",
+    BETTER_AUTH_URL: "https://preview.onrender.com",
+    BETTER_AUTH_SECRET: staging.BETTER_AUTH_SECRET,
+    DATABASE_URL: "postgresql://internal/levelup_render_ab12",
+    LEVELUP_AI_ENABLED: "true",
+    LEVELUP_AI_ENDPOINT: "https://openrouter.ai/api/v1/chat/completions",
+    LEVELUP_AI_MODEL: "openrouter/free",
+  };
+  assert.equal(renderDatabase(preview), preview.DATABASE_URL);
+  for (const override of [
+    { RENDER: undefined },
+    { BETTER_AUTH_URL: "https://other.onrender.com" },
+    { GOOGLE_CLIENT_ID: staging.GOOGLE_CLIENT_ID },
+    { DATABASE_URL: "postgresql://internal/levelup" },
+    { DATABASE_URL: "postgresql://internal/levelup_render?schema=other" },
+    { LEVELUP_AI_ENDPOINT: undefined },
+    { LEVELUP_AI_MODEL: "openrouter/auto" },
+  ]) {
+    assert.throws(() => renderDatabase({ ...preview, ...override }));
+  }
 });
