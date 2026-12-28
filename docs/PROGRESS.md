@@ -171,3 +171,7 @@ Added a free web and private PostgreSQL Blueprint, guarded startup and optional 
 Selected Netlify Free and Neon Free for the hosted app. Created the projects and configured production secrets. The application uses the assigned HTTPS address, a small TLS connection pool and optional free-only AI. Verify releases with the [runbook](RUNBOOK.md#netlify-and-neon).
 
 [LevelUp on Netlify](https://levelup-zeeshanfiroz.netlify.app) is live with Neon PostgreSQL. Guest tasks use local storage. The guest editor waits for browser storage before accepting input. Private sign-in and remote AI still need provider credentials. Use a verified main revision for subsequent uploads.
+
+## Sign-in and guest tasks
+
+Home and Guest now show Sign in in the header. Visitors can add a suggested task in one tap and return to it from the sign-in screen. Enable Google by registering the hosted callback and saving both Google credentials in Netlify before the next deploy.

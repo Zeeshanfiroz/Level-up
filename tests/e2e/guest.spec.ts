@@ -1,5 +1,27 @@
 import { expect, test } from "@playwright/test";
 
+test("visitors can find sign-in, start a guest task in one tap and return to it", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const signIn = page.getByRole("link", { name: "Sign in", exact: true });
+  const guest = page.getByRole("link", { name: "Continue as a guest" });
+  await expect(signIn).toBeInViewport();
+  await signIn.click();
+  await expect(page).toHaveURL(/\/sign-in$/);
+  await expect(
+    page.getByRole("button", { name: "Continue with Google" }),
+  ).toBeVisible();
+  await guest.click();
+  await expect(signIn).toBeInViewport();
+  await page.getByRole("button", { name: "Read 5 pages" }).click();
+  const task = page.getByRole("checkbox", { name: "Read 5 pages" });
+  await task.check();
+  await signIn.click();
+  await guest.click();
+  await expect(task).toBeChecked();
+});
+
 test("guest input waits for storage and submit handlers on a slow connection", async ({
   page,
 }) => {
