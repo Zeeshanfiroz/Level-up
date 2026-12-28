@@ -47,14 +47,20 @@ function writeTasks(update: (tasks: GuestTask[]) => GuestTask[]) {
 }
 
 export function GuestWorkspace() {
-  const raw = useSyncExternalStore(subscribe, readSnapshot, () => EMPTY);
+  // The HTML form must not submit a navigation before React can save the task.
+  const raw = useSyncExternalStore<string | null | undefined>(
+    subscribe,
+    readSnapshot,
+    () => undefined,
+  );
+  const loading = raw === undefined;
   const [title, setTitle] = useState("");
   const [error, setError] = useState("");
   let tasks: GuestTask[] = [];
   let storageError = "";
   try {
     if (raw === null) throw new Error("Browser storage is unavailable.");
-    tasks = parseTasks(raw);
+    tasks = parseTasks(raw ?? EMPTY);
   } catch {
     storageError =
       "Guest data could not be loaded. Existing data has not been overwritten.";
@@ -129,14 +135,21 @@ export function GuestWorkspace() {
               <div className="flex flex-col gap-2 sm:flex-row">
                 <input
                   id="task-title"
+                  disabled={loading}
                   required
                   maxLength={MAX_TASK_TITLE}
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
-                  placeholder="e.g. Practice guitar for 20 minutes"
+                  placeholder={
+                    loading
+                      ? "Loading tasks…"
+                      : "e.g. Practice guitar for 20 minutes"
+                  }
                   className="min-w-0 flex-1 rounded-md border border-input bg-background px-3 py-2"
                 />
-                <Button type="submit">Add task</Button>
+                <Button type="submit" disabled={loading}>
+                  Add task
+                </Button>
               </div>
             </form>
             {error && (
