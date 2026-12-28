@@ -1,5 +1,29 @@
 import { expect, test } from "@playwright/test";
 
+test("guest input waits for storage and submit handlers on a slow connection", async ({
+  page,
+}) => {
+  let resumeScripts: () => void = () => undefined;
+  const scripts = new Promise<void>((resolve) => {
+    resumeScripts = resolve;
+  });
+  await page.route("**/_next/static/**/*.js*", async (route) => {
+    await scripts;
+    await route.continue();
+  });
+  const input = page.getByLabel("New mission");
+  const add = page.getByRole("button", { name: "Add task" });
+  try {
+    await page.goto("/guest", { waitUntil: "commit" });
+    await expect(input).toBeDisabled();
+    await expect(add).toBeDisabled();
+  } finally {
+    resumeScripts();
+  }
+  await expect(input).toBeEnabled();
+  await expect(add).toBeEnabled();
+});
+
 test("guest missions persist after refresh and support undo", async ({
   page,
 }) => {
