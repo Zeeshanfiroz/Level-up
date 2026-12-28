@@ -179,3 +179,7 @@ The first hosted upload failed before schema initialization. The local Netlify b
 The next upload initialized all 16 migrations on Neon, but deployed no server or Edge Functions. The public health probe returned 404. Explicitly registering the Next.js adapter passed the isolated Netlify build with both handlers and a standalone server. Six staging checks and targeted lint passed. Database initialization has been turned off.
 
 The deployed adapter supplied one server function and one edge function. Health and database readiness returned 200, and anonymous workspace access redirected with 307. Guest persistence passed once scripts loaded. An early submit during script loading navigated away without saving. A delayed-script test reproduced the issue. After disabling input until the browser reads storage, `npm run build` and all four targeted desktop and mobile guest checks passed.
+
+## Sign-in and guest tasks
+
+`npm run build` and focused Playwright guest checks passed. Both synthetic Google redirects passed after switching the test server from the unmigrated default database to `levelup_test`. Rendered checks at 320, 390 and 1360 px covered both provider states, guest return and task persistence. Mobile axe checks found no violations. Live Google consent requires owner credentials.

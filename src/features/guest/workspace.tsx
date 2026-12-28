@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/identity";
 import {
   addTask,
   GUEST_TASKS_KEY as KEY,
@@ -81,23 +82,26 @@ export function GuestWorkspace() {
     }
   }
 
+  function createTask(name: string) {
+    return change((current) => addTask(current, crypto.randomUUID(), name));
+  }
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (change((current) => addTask(current, crypto.randomUUID(), title))) {
-      setTitle("");
-    }
+    if (createTask(title)) setTitle("");
   }
 
   return (
-    <div className="space-y-7">
+    <div className="mt-8 space-y-5 sm:mt-10">
       <section>
-        <p className="text-sm font-semibold text-primary">YOUR WORKSPACE</p>
+        <p className="eyebrow flex items-center gap-2">
+          <Icon name="today" size={18} /> Guest workspace
+        </p>
         <h1 className="mt-2 text-4xl font-semibold tracking-tight">
           Daily missions
         </h1>
-        <p className="mt-3 text-muted">
-          Create and complete tasks. Guest tasks stay in this browser; they are
-          not synced to an account.
+        <p className="mt-2 text-muted">
+          Your tasks are saved in this browser only.
         </p>
       </section>
       {storageError ? (
@@ -106,30 +110,31 @@ export function GuestWorkspace() {
         </p>
       ) : (
         <>
-          <section aria-label="Task progress" className={panelClass}>
-            <div className="flex items-end justify-between gap-3">
-              <div>
-                <p className="text-sm text-muted">Completed missions</p>
-                <p className="mt-2 text-3xl font-semibold tabular-nums">
-                  {stats.completed} / {stats.total}
-                </p>
+          {tasks.length > 0 && (
+            <section aria-label="Task progress" className="space-y-1">
+              <div className="flex items-center justify-between gap-3 text-sm font-medium">
+                <span className="tabular-nums">
+                  {stats.completed} of {stats.total} done
+                </span>
+                <span className="text-muted">{remainingLabel}</span>
+                <span className="font-semibold text-primary">
+                  {stats.percent}%
+                </span>
               </div>
-              <span className="text-sm font-semibold text-primary">
-                {stats.percent}%
-              </span>
-            </div>
-            <progress
-              aria-label="Task completion"
-              value={stats.percent}
-              max={100}
-              className="mt-4 h-2 w-full accent-primary"
-            />
-            <p className="mt-3 text-sm text-muted">{remainingLabel}</p>
-          </section>
+              <progress
+                aria-label="Task completion"
+                value={stats.percent}
+                max={100}
+                className="block h-2 w-full accent-primary"
+              />
+            </section>
+          )}
           <section className={panelClass}>
-            <h2 className="text-xl font-semibold">Task list</h2>
-            <form onSubmit={submit} className="mt-5 space-y-2">
-              <label htmlFor="task-title" className="text-sm font-medium">
+            <form onSubmit={submit} className="space-y-3">
+              <label
+                htmlFor="task-title"
+                className="block text-lg font-semibold"
+              >
                 New mission
               </label>
               <div className="flex flex-col gap-2 sm:flex-row">
@@ -141,13 +146,11 @@ export function GuestWorkspace() {
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   placeholder={
-                    loading
-                      ? "Loading tasks…"
-                      : "e.g. Practice guitar for 20 minutes"
+                    loading ? "Loading tasks…" : "What do you want to do today?"
                   }
-                  className="min-w-0 flex-1 rounded-md border border-input bg-background px-3 py-2"
+                  className="min-h-12 min-w-0 flex-1 rounded-xl border border-input bg-background px-3 py-2"
                 />
-                <Button type="submit" disabled={loading}>
+                <Button type="submit" className="h-12 px-6" disabled={loading}>
                   Add task
                 </Button>
               </div>
@@ -158,9 +161,26 @@ export function GuestWorkspace() {
               </p>
             )}
             {tasks.length === 0 ? (
-              <p className="mt-6 rounded-lg border border-dashed border-line p-6 text-center text-sm text-muted">
-                No missions yet. Add one meaningful action to get started.
-              </p>
+              <div className="mt-6 space-y-3 border-t border-line pt-5">
+                <p className="text-sm font-medium text-muted">
+                  Or tap a suggestion to add it
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {["Read 5 pages", "Walk for 10 minutes", "Plan tomorrow"].map(
+                    (name) => (
+                      <button
+                        type="button"
+                        key={name}
+                        disabled={loading}
+                        onClick={() => createTask(name)}
+                        className="flex min-h-11 items-center gap-2 rounded-full bg-accent px-4 text-sm font-medium text-accent-foreground hover:underline"
+                      >
+                        <span aria-hidden="true">+</span> {name}
+                      </button>
+                    ),
+                  )}
+                </div>
+              </div>
             ) : (
               <ul className="mt-5 divide-y divide-line">
                 {tasks.map((task) => (
@@ -206,8 +226,8 @@ export function GuestWorkspace() {
         </>
       )}
       <p className="text-xs leading-relaxed text-muted">
-        Guest mode is a limited preview. Clearing browser data removes your
-        tasks. Avoid entering sensitive information on a shared device.
+        Clearing browser data removes guest tasks. Avoid sensitive details on
+        shared devices.
       </p>
     </div>
   );
